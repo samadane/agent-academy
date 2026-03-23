@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 01: Get Started | Operative | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../operative/index.html">Operative</a> <span>/</span> Module 01: Get Started</div>
+    <h1 id="mission-01-get-started-with-the-hiring-agent">🚨 Mission 01: Get started with the Hiring Agent<a class="headerlink" href="#mission-01-get-started-with-the-hiring-agent" title="Permanent link">&para;</a></h1>
+<h2 id="codename-operation-talent-scout">🕵️‍♂️ CODENAME: <code>OPERATION TALENT SCOUT</code><a class="headerlink" href="#codename-operation-talent-scout" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>⏱️ Operation Time Window:</strong> <code>~45 minutes</code></p>
+</blockquote>
+<p>🎥 <strong>Watch the Walkthrough</strong></p>
+<p><a href="https://www.youtube.com/watch?v=VaEy6ux2sQs" title="Watch the walkthrough on YouTube"><img alt="Get started with the Hiring Agent" src="../../../operative/01-get-started/assets/01-get-started-thumbnail_PlayButton.png" /></a></p>
+<h2 id="mission-brief">🎯 Mission Brief<a class="headerlink" href="#mission-brief" title="Permanent link">&para;</a></h2>
+<p>Welcome, Agent. Your first assignment is <strong>Operation Talent Scout</strong> - establishing the foundational infrastructure for an AI-powered recruitment system that will transform how organizations identify and hire top talent.</p>
+<p>Your mission, should you choose to accept it, is to deploy and configure a comprehensive hiring management system using Microsoft Copilot Studio. You'll import a pre-built solution containing all the necessary data structures, then create your first AI agent - the <strong>Hiring Agent</strong> - which will serve as the central orchestrator for all future recruitment operations.</p>
+<p>This initial deployment establishes the solution that you'll enhance throughout the Agent Academy Operative course. Consider this your base of operations - the foundation upon which you'll build an entire network of specialized agents in subsequent missions.</p>
+<h2 id="objectives">🔎 Objectives<a class="headerlink" href="#objectives" title="Permanent link">&para;</a></h2>
+<p>In this mission, you'll learn:</p>
+<ol>
+<li>About the scenario and gain comprehensive knowledge of hiring automation challenges and solutions</li>
+<li>How to successfully import and configure the fundamentals of a hiring management system</li>
+<li>How to build a hiring agent that is the start of the scenario you're going to build as an Agent Academy Operative</li>
+</ol>
+<h2 id="prerequisites">🔍 Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>Before embarking on this mission, ensure you have:</p>
+<ul>
+<li>Copilot Studio license</li>
+<li>Access to a Microsoft Power Platform environment that is <strong>not</strong> a managed environment</li>
+<li>Administrative permissions to create solutions and agents</li>
+</ul>
+<blockquote>
+<p>[!TIP] Prerequisites help:
+If you need help getting a Copilot Studio license, please reference the <a href="./../../recruit/00-course-setup/index.html">Recruit Course Setup lab</a> which walks you through setting up a Power Platform environment with a Copilot Studio trial.</p>
+</blockquote>
+<h2 id="understanding-the-hiring-automation-scenario">🏢 Understanding the Hiring Automation Scenario<a class="headerlink" href="#understanding-the-hiring-automation-scenario" title="Permanent link">&para;</a></h2>
+<p>This scenario demonstrates how a company can use Microsoft Copilot Studio full to improve and automate its hiring process. It introduces a system of agents that work together to handle tasks like reviewing resumes, recommending job roles, preparing interview materials, and evaluating candidates.</p>
+<h3 id="business-value">Business Value<a class="headerlink" href="#business-value" title="Permanent link">&para;</a></h3>
+<p>The solution helps HR teams save time and make better decisions by:</p>
+<ul>
+<li>Automatically processing resumes received via email.</li>
+<li>Suggesting suitable job roles based on candidate profiles.</li>
+<li>Creating job applications and interview guides tailored to each candidate.</li>
+<li>Ensuring fair and compliant hiring practices through built-in safety and moderation features.</li>
+<li>Collecting feedback to improve the solution.</li>
+</ul>
+<h3 id="how-it-works">How It Works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A central <strong>Hiring Agent</strong> coordinates the process and stores data in Microsoft Dataverse.</li>
+<li>An <strong>Application Intake Agent</strong> reads resumes and creates job applications.</li>
+<li>An <strong>Interview Prep Agent</strong> generates interview questions and documents based on the candidate's background.</li>
+<li>The system can be published to a demo website, allowing stakeholders to interact with it.</li>
+</ul>
+<p>This scenario is ideal for organizations looking to modernize their recruitment workflows using AI-powered automation, while maintaining transparency, fairness, and efficiency.</p>
+<h2 id="lab-1-setup-the-hiring-agent">🧪 Lab 1: Setup the Hiring Agent<a class="headerlink" href="#lab-1-setup-the-hiring-agent" title="Permanent link">&para;</a></h2>
+<p>In this hands-on lab, you'll establish the foundation for your hiring automation system. You'll begin by importing a pre-configured solution that contains all the necessary Dataverse tables and data structure for managing candidates, job positions, and hiring workflows. Next, you'll populate these tables with sample data that will support your learning throughout this module and provide realistic scenarios for testing. Finally, you'll create the Hiring Agent in Copilot Studio, setting up the basic conversational interface that will serve as the cornerstone for all the other features you'll add in future missions.</p>
+<h3 id="lab-11-import-solution">🧪 Lab 1.1: Import solution<a class="headerlink" href="#lab-11-import-solution" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Go to <strong><a href="https://copilotstudio.microsoft.com">Copilot Studio</a></strong></li>
+<li>
+<p>Select the <strong>...</strong> in the left navigation and select <strong>Solutions</strong></p>
+<p><img alt="Solutions tab" src="../../../operative/01-get-started/assets/01-solutionstab.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Import Solution</strong> button on the top</p>
+<p><img alt="Import Solution" src="../../../operative/01-get-started/assets/01-importsolution.png" /></p>
+</li>
+<li>
+<p><strong><a href="https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/operative/01-get-started/assets/Operative_1_0_0_0.zip">Download</a></strong> the prepared solution</p>
+</li>
+<li>Select <strong>Browse</strong> and select the downloaded solution from the previous step</li>
+<li>
+<p>Select <strong>Next</strong></p>
+<p><img alt="Browse Solution" src="../../../operative/01-get-started/assets/01-nextsolution.png" /></p>
+</li>
+<li>
+<p>Select <strong>Import</strong></p>
+<p><img alt="Import Solution" src="../../../operative/01-get-started/assets/01-import.png" /></p>
+<blockquote>
+<p>[!NOTE]
+On success, you will see a green notification bar with the following message when it's done: "Solution "Operative" imported successfully."</p>
+</blockquote>
+</li>
+<li>
+<p>Once you see the "imported successfully" message, take a look at what you imported by selecting the display name of the solution (<code>Operative</code>) in the solutions list.</p>
+</li>
+</ol>
+<p><img alt="Open Solution" src="../../../operative/01-get-started/assets/01-selectsolution.png" /></p>
+<p>Review the solution and ensure that the following components are imported:</p>
+<p><img alt="Imported tables" src="../../../operative/01-get-started/assets/components.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Display Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Candidate</td>
+<td>Table</td>
+<td>Candidate information</td>
+</tr>
+<tr>
+<td>Evaluation Criteria</td>
+<td>Table</td>
+<td>Evaluation criteria for the role</td>
+</tr>
+<tr>
+<td>Hiring Hub</td>
+<td>Model-Driven App</td>
+<td>Application for managing the hiring process</td>
+</tr>
+<tr>
+<td>Hiring Hub</td>
+<td>Site Map</td>
+<td>Navigation structure for the Hiring Hub app</td>
+</tr>
+<tr>
+<td>Job Application</td>
+<td>Table</td>
+<td>Job applications</td>
+</tr>
+<tr>
+<td>Job Role</td>
+<td>Table</td>
+<td>Job roles</td>
+</tr>
+<tr>
+<td>Resume</td>
+<td>Table</td>
+<td>Resumes of the candidates</td>
+</tr>
+</tbody>
+</table>
+<p>As the last task for this lab, Select the <strong>Publish all customizations</strong> button at the top of the page.</p>
+<p><img alt="Publish Customizations" src="../../../operative/01-get-started/assets/01-pubcustomizations.png" /></p>
+<h3 id="lab-12-import-sample-data">🧪 Lab 1.2: Import sample data<a class="headerlink" href="#lab-12-import-sample-data" title="Permanent link">&para;</a></h3>
+<p>In this lab, you will add sample data to some of the tables that you imported in lab 1.1.</p>
+<h4 id="download-the-files-to-import">Download the files to import<a class="headerlink" href="#download-the-files-to-import" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong><a href="https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/operative/01-get-started/assets/evaluation-criteria.csv">Download</a></strong> the CSV-file with the evaluation criteria</li>
+<li><strong><a href="https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/operative/01-get-started/assets/job-roles.csv">Download</a></strong> the CSV-file with the job roles</li>
+</ol>
+<h4 id="import-the-job-role-sample-data">Import the Job Role sample data<a class="headerlink" href="#import-the-job-role-sample-data" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Go back to the solution you just imported in the last lab</li>
+<li>Select the <strong>Hiring Hub</strong> Model-Driven App by selecting the checkmark in front of the row</li>
+<li>
+<p>Select the <strong>Play</strong> button at the top</p>
+<p><img alt="Play App" src="../../../operative/01-get-started/assets/01-playhiringhubapp.png" /></p>
+<blockquote>
+<p>[!WARNING]
+You might be prompted to login again. Make sure to do that. After doing that, you should see the Hiring Hub app.</p>
+</blockquote>
+</li>
+<li>
+<p>Select <strong>Job Roles</strong> in the left navigation</p>
+</li>
+<li>Select the <strong>More</strong> icon (three dots below each other) in the command bar</li>
+<li>
+<p>Select the <strong>right arrow</strong> next to <em>Import from Excel</em></p>
+<p><img alt="Import from Excel" src="../../../operative/01-get-started/assets/import-from-excel.png" /></p>
+</li>
+<li>
+<p>Select <strong>Import from CSV</strong></p>
+<p><img alt="Import from CSV" src="../../../operative/01-get-started/assets/import-from-csv.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Choose File</strong> button, select the <strong>job-roles.csv</strong> file you just downloaded and then select <strong>Open</strong></p>
+</li>
+<li>Select <strong>Next</strong></li>
+<li>
+<p>Leave the next step as is and select <strong>Review Mapping</strong></p>
+<p><img alt="Review mapping" src="../../../operative/01-get-started/assets/import-from-csv-job-roles.png" /></p>
+</li>
+<li>
+<p>Make sure the mapping is correct and select <strong>Finish Import</strong></p>
+<blockquote>
+<p>[!NOTE]
+This will start an import and you will be able to track progress or finish the process immediately by selecting <strong>Done</strong></p>
+</blockquote>
+</li>
+<li>
+<p>Select <strong>Done</strong></p>
+</li>
+</ol>
+<p>This can take a little while, but you can hit the <strong>Refresh</strong> button to see if the import has succeeded.</p>
+<p><img alt="Job roles import successful" src="../../../operative/01-get-started/assets/job-roles-import-successful.png" /></p>
+<h4 id="import-the-evaluation-criteria-sample-data">Import the Evaluation Criteria sample data<a class="headerlink" href="#import-the-evaluation-criteria-sample-data" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Select <strong>Evaluation Criteria</strong> in the left navigation</li>
+<li>Select the <strong>More</strong> icon (three dots below each other) in the command bar</li>
+<li>
+<p>Select the <strong>right arrow</strong> next to <em>Import from Excel</em></p>
+<p><img alt="Import from Excel" src="../../../operative/01-get-started/assets/import-from-excel.png" /></p>
+</li>
+<li>
+<p>Select <strong>Import from CSV</strong></p>
+<p><img alt="Import from CSV" src="../../../operative/01-get-started/assets/import-from-csv.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Choose File</strong> button, select the <strong>evaluation-criteria.csv</strong> file you just downloaded and then select <strong>Open</strong></p>
+</li>
+<li>Select <strong>Next</strong></li>
+<li>
+<p>Leave the next step as is and select <strong>Review Mapping</strong></p>
+<p><img alt="Review mapping" src="../../../operative/01-get-started/assets/import-from-csv-evaluation-criteria.png" /></p>
+</li>
+<li>
+<p>Now we have to do a bit more work for the mapping. Select the magnifying glass(🔎 icon) next to the Job Role field</p>
+<p><img alt="Job Role" src="../../../operative/01-get-started/assets/01-jobrolemag.png" /></p>
+</li>
+<li>
+<p>Make sure <strong>Job Title</strong> is selected here, and if not - add it</p>
+</li>
+<li>
+<p>Select <strong>OK</strong></p>
+<p><img alt="Job Title" src="../../../operative/01-get-started/assets/01-jobtitle.png" /></p>
+</li>
+<li>
+<p>Make sure the rest of the mapping is correct too and select <strong>Finish Import</strong></p>
+<blockquote>
+<p>[!NOTE]
+This will start an import again and you will be able to track progress or finish the process immediately by selecting <strong>Done</strong></p>
+</blockquote>
+</li>
+<li>
+<p>Select <strong>Done</strong></p>
+</li>
+</ol>
+<p>This can take a little while, but you can hit the <strong>Refresh</strong> button to see if the import has succeeded.</p>
+<p><img alt="Evaluation Criteria import successful" src="../../../operative/01-get-started/assets/evaluation-criteria-import-successful.png" /></p>
+<h3 id="lab-13-create-the-hiring-agent">🧪 Lab 1.3: Create the hiring agent<a class="headerlink" href="#lab-13-create-the-hiring-agent" title="Permanent link">&para;</a></h3>
+<p>Now you are done with the setup of the prerequisites, it's time for the actual work! Let's add our Hiring Agent first!</p>
+<ol>
+<li>Go to <strong><a href="https://copilotstudio.microsoft.com">Copilot Studio</a></strong> and make sure you are in the same environment as where you imported the solution and the data</li>
+<li>
+<p>Select <strong>Agents</strong> in the left navigation</p>
+<p><img alt="Agent Tab" src="../../../operative/01-get-started/assets/01-agenttab.png" /></p>
+</li>
+<li>
+<p>Select the chevron down icon (arrow down) next to <em>Create blank agent</em> and select <strong>Advanced create</strong></p>
+<p><img alt="New Agent" src="../../../operative/01-get-started/assets/01-newagent.png" /></p>
+</li>
+<li>
+<p>For <em>solution</em>, select <strong>Operative</strong> (this is the solution you just imported)</p>
+</li>
+<li>
+<p>For <em>schema name</em>, enter <strong>hiringagent</strong> behind the <em>ppa_</em> prefix</p>
+<p><img alt="Agent settings" src="../../../operative/01-get-started/assets/01-agentsettings.png" /></p>
+</li>
+<li>
+<p>Select <strong>Confirm and create</strong></p>
+<p>This should create your agent in the <em>Operative</em> solution. It will create an agent named <em>Agent 1</em>. This is not a very useful name, so let's change that!</p>
+</li>
+<li>
+<p>In the <em>Details</em> card at the top, select <strong>Edit</strong></p>
+</li>
+<li>
+<p>For <strong>Name</strong>, enter:</p>
+<p><code>text
+Hiring Agent</code></p>
+</li>
+<li>
+<p>For <strong>Description</strong>, enter:</p>
+<p><code>text
+Central orchestrator for all hiring activities</code></p>
+<p><img alt="Configuration" src="../../../operative/01-get-started/assets/01-editdetails.png" /></p>
+</li>
+<li>
+<p>Select <strong>Save</strong> to save the agent (it might take a while before the changes are visible)</p>
+</li>
+</ol>
+<p>This agent you will use in other missions in the Operative course!</p>
+<h2 id="mission-complete">🎉 Mission Complete<a class="headerlink" href="#mission-complete" title="Permanent link">&para;</a></h2>
+<p>Mission 01 is completed! You now have mastered the following skills:</p>
+<p>✅ <strong>Scenario Understanding</strong>: Comprehensive knowledge of hiring automation challenges and the solution you will be building<br />
+✅ <strong>Solution Deployment</strong>: Successfully imported and configured the building blocks of the hiring management system<br />
+✅ <strong>Agent Creation</strong>: Built an hiring agent that is the start of the scenario you're going to build as an Agent Academy Operative  </p>
+<p>Next up is <a href="../02-agent-instructions/index.html">Mission 02</a>: Agent Instructions</p>
+<h2 id="tactical-resources">📚 Tactical Resources<a class="headerlink" href="#tactical-resources" title="Permanent link">&para;</a></h2>
+<p>📖 <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-first-bot">Microsoft Copilot Studio - Create an agent</a><br />
+📖 <a href="https://learn.microsoft.com/power-apps/maker/data-platform">Microsoft Dataverse Documentation</a></p>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/operative/01-get-started" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

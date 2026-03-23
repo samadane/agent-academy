@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 12: Understanding Licensing | Recruit | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../recruit/index.html">Recruit</a> <span>/</span> Module 12: Understanding Licensing</div>
+    <h1 id="mission-12-understanding-licensing">🚨 Mission 12: Understanding Licensing<a class="headerlink" href="#mission-12-understanding-licensing" title="Permanent link">&para;</a></h1>
+<h2 id="codename-operation-know-what-you-owe">🕵️‍♂️ CODENAME: <code>OPERATION KNOW WHAT YOU OWE</code><a class="headerlink" href="#codename-operation-know-what-you-owe" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>⏱️ Operation Time Window:</strong> <code>~15 minutes – intel only, no fieldwork required</code>  </p>
+</blockquote>
+<h2 id="mission-brief">🎯 Mission Brief<a class="headerlink" href="#mission-brief" title="Permanent link">&para;</a></h2>
+<p>Welcome, Recruit. Before you deploy agents into production, you need more than working prompts and polished responses. You need a clear picture of how those agents are measured and billed. Licensing surprises tend to show up <em>after</em> an agent goes live, when usage scales and costs climb faster than expected.</p>
+<p>This mission exists to prevent that moment. You'll learn how Copilot Studio usage is tracked, how different deployment choices affect cost, and why planning before publishing matters. Get this right and you'll design agents that are not only effective, but sustainable.</p>
+<p>Think of it as your cost-control briefing.</p>
+<h2 id="objectives">🔎 Objectives<a class="headerlink" href="#objectives" title="Permanent link">&para;</a></h2>
+<p>In this lesson, you'll learn:</p>
+<ol>
+<li>How Copilot Studio licensing works using the Copilot Credits consumption model</li>
+<li>How Copilot Credits are acquired through pay-as-you-go, capacity packs, and prepaid commitments</li>
+<li>What Microsoft 365 Copilot user licenses include and where Copilot Studio credits are still required</li>
+<li>How different agent scenarios (internal, external, automated, and integrated) affect credit consumption</li>
+<li>How to plan, estimate, and monitor usage to avoid unexpected costs when deploying agents at scale</li>
+</ol>
+<h2 id="what-are-copilot-credits">🔎 What are Copilot Credits?<a class="headerlink" href="#what-are-copilot-credits" title="Permanent link">&para;</a></h2>
+<p>Copilot Credits are the <strong>currency used to measure usage</strong> in Copilot Studio. Think of them like a utility meter: the more work your agent does, the more the meter runs.</p>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Copilot Credits measure the time and effort your agent needs to retrieve information, respond to prompts, and use any actions or custom skills.</a> Credits are consumed whenever an agent looks up information, answers a question, or runs workflows and actions. Every topic invocation, tool call, grounding operation, and custom skill uses Copilot Credits. Simple answers cost less than complex multi-step actions.</p>
+<p>With the exception of testing in the embedded test chat, every time your agent does real work, it uses Copilot Credits.</p>
+<blockquote>
+<p><strong>Note:</strong> <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Starting September 1, 2025, the common currency for agents changed from <em>messages</em> to <em>Copilot Credits</em>. There is no change in the quantity per prepaid pack or to the pay-as-you-go rate.</a></p>
+</blockquote>
+<h2 id="how-copilot-studio-licensing-works">How Copilot Studio Licensing Works<a class="headerlink" href="#how-copilot-studio-licensing-works" title="Permanent link">&para;</a></h2>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Copilot Credits are available through pay-as-you-go meters, pre-purchase plans, and Copilot Credit prepaid pack subscriptions.</a></p>
+<h3 id="1-copilot-studio-pay-as-you-go-paygo-meter">1. Copilot Studio Pay-As-You-Go (PAYGO) Meter<a class="headerlink" href="#1-copilot-studio-pay-as-you-go-paygo-meter" title="Permanent link">&para;</a></h3>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Pay-as-you-go is a way to pay for Copilot Studio using an Azure subscription, which allows you to get started building agents without any license commitment or upfront purchasing.</a> At the end of each month, your organization pays only for the actual Copilot Credits its agents used.</p>
+<ul>
+<li>No upfront commitment</li>
+<li>Billed at <strong>$0.01 per Copilot Credit</strong> via Azure</li>
+<li>Requires an active <strong>Azure subscription</strong> linked to your Power Platform environment via a billing policy</li>
+<li>Good fit for early development, variable usage, or when you are not ready to predict monthly volume</li>
+</ul>
+<h3 id="2-copilot-studio-license-copilot-credit-capacity-pack">2. Copilot Studio License (Copilot Credit Capacity Pack)<a class="headerlink" href="#2-copilot-studio-license-copilot-credit-capacity-pack" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Monthly subscription: <strong>25,000 Copilot Credits per pack</strong> at <strong>$200/pack/month</strong></li>
+<li>Capacity pools at the tenant level; multiple packs can be purchased and stacked</li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Unused credits do not roll over month to month</a></li>
+<li>Works best for predictable, production-level usage</li>
+<li>Microsoft strongly recommends also setting up PAYGO as a backup, so agents keep running if you exceed pack capacity mid-month</li>
+</ul>
+<h3 id="3-copilot-credit-pre-purchase-plan-p3">3. Copilot Credit Pre-Purchase Plan (P3)<a class="headerlink" href="#3-copilot-credit-pre-purchase-plan-p3" title="Permanent link">&para;</a></h3>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">This is a one-year, prepaid option for Copilot Credits. A pool of Copilot Credit Commit Units (CCCUs) is usable across Microsoft eligible products.</a> This includes Copilot Studio, Dynamics 365 first-party agents, and Copilot Chat.</p>
+<ul>
+<li>Credits are purchased as <strong>Copilot Credit Commit Units (CCCUs)</strong></li>
+<li>Each CCCU is worth <strong>$1 and converts to 100 Copilot Credits</strong></li>
+<li>Annual tiered discounts make this the most cost-effective option at scale</li>
+<li>Unused CCCUs <strong>expire at the end of the annual term</strong> (different from capacity packs, which expire monthly)</li>
+<li>Best for large agent fleets or organizations that want simplified governance across multiple workloads</li>
+</ul>
+<h2 id="copilot-studio-user-licenses">📌 Copilot Studio User Licenses<a class="headerlink" href="#copilot-studio-user-licenses" title="Permanent link">&para;</a></h2>
+<p>Even with capacity in place, your makers need the right access:</p>
+<ul>
+<li><strong>Copilot Studio Tenant License</strong> (credit capacity pack or pay-as-you-go) enables Copilot Studio in your tenant</li>
+<li><strong>Copilot Studio User License</strong> (no cost) must be assigned to any person who will create or manage agents</li>
+</ul>
+<p>This separation lets admins control capacity while individual makers build agents independently.</p>
+<blockquote>
+<p><strong>Note for P3 customers:</strong> When using the Pre-Purchase Plan, builder access is granted through the <strong>Copilot Studio Author</strong> setting in the Power Platform Admin Center. You create a security group in Azure/Entra, assign your makers to it, and then assign that group to the Copilot Studio Author setting. No individual user licenses are assigned.</p>
+</blockquote>
+<h2 id="what-microsoft-365-copilot-licenses-include">🧠 What Microsoft 365 Copilot Licenses Include<a class="headerlink" href="#what-microsoft-365-copilot-licenses-include" title="Permanent link">&para;</a></h2>
+<p>Microsoft 365 Copilot ($30/user/month) gives licensed users:</p>
+<ul>
+<li>Copilot access in Word, Teams, Outlook, Excel, and other Microsoft 365 apps</li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Agent capabilities in Copilot Studio when used in Microsoft 365 Copilot, Teams, or SharePoint</a> at no additional cost, subject to fair use limits</li>
+</ul>
+<h3 id="when-is-usage-actually-free-for-m365-copilot-licensed-users">When is usage actually free for M365 Copilot licensed users?<a class="headerlink" href="#when-is-usage-actually-free-for-m365-copilot-licensed-users" title="Permanent link">&para;</a></h3>
+<p>The billing rates table on Microsoft Learn shows "No charge" across every feature type — classic answers, generative answers, agent actions, agent flows, AI tools, all of it. That might look like a blanket free pass, but there is an important footnote attached to that column.</p>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">The "No charge" rate applies to employee-facing (Business to Employee) scenarios when <strong>both</strong> of the following are true: the user interacting with the agent is licensed with Microsoft 365 Copilot, and the agent is operating using that user's authenticated Microsoft 365 Copilot identity.</a> Usage is also subject to fair use limits.</p>
+<p>So the question is not "what feature is being used?" but "who is using the agent, and under what identity?"</p>
+<p><strong>Copilot Studio credits are consumed when:</strong></p>
+<ul>
+<li>The user interacting with the agent does <strong>not</strong> have an M365 Copilot license</li>
+<li>The agent is published to an <strong>external channel</strong> (a website, app, or social platform) where it cannot operate under an authenticated M365 Copilot user identity</li>
+<li>The agent is running <strong>autonomously</strong> (not triggered by a licensed user's interaction)</li>
+</ul>
+<p><strong>No Copilot Studio credits are consumed when:</strong></p>
+<ul>
+<li>An M365 Copilot-licensed user is interacting with the agent through Teams, SharePoint, or Microsoft 365 Copilot Chat, using their authenticated identity — regardless of whether the agent uses classic answers, generative answers, agent flows, or AI tools</li>
+</ul>
+<h3 id="simple-rule-of-thumb">Simple rule of thumb<a class="headerlink" href="#simple-rule-of-thumb" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>M365 Copilot-licensed user, authenticated, internal channel</strong> → no Copilot Studio credits (fair use applies)</li>
+<li><strong>Unlicensed user, external channel, or autonomous trigger</strong> → consumes Copilot Studio credits</li>
+</ul>
+<h2 id="credit-billing-rates-at-a-glance">💰 Credit Billing Rates at a Glance<a class="headerlink" href="#credit-billing-rates-at-a-glance" title="Permanent link">&para;</a></h2>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">The number of Copilot Credits an agent consumes depends on the design of the agent, how often customers interact with it, and the features they use.</a> Here is what each feature type costs:</p>
+<table>
+<thead>
+<tr>
+<th>Agent Feature</th>
+<th>Cost</th>
+<th>M365 Copilot Licensed User</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classic answer</td>
+<td>1 credit</td>
+<td>No charge</td>
+</tr>
+<tr>
+<td>Generative answer</td>
+<td>2 credits</td>
+<td>No charge</td>
+</tr>
+<tr>
+<td>Agent action</td>
+<td>5 credits</td>
+<td>No charge</td>
+</tr>
+<tr>
+<td>Tenant graph grounding</td>
+<td>10 credits</td>
+<td>No charge</td>
+</tr>
+<tr>
+<td>Agent flow actions (per 100 actions)</td>
+<td>13 credits</td>
+<td>No charge</td>
+</tr>
+<tr>
+<td>AI tools: basic (per 10 responses)</td>
+<td>1 credit</td>
+<td>No charge</td>
+</tr>
+<tr>
+<td>AI tools: standard (per 10 responses)</td>
+<td>15 credits</td>
+<td>No charge</td>
+</tr>
+<tr>
+<td>AI tools: premium / reasoning (per 10 responses)</td>
+<td>100 credits</td>
+<td>No charge</td>
+</tr>
+<tr>
+<td>Content processing tools (per page)</td>
+<td>8 credits</td>
+<td>No charge</td>
+</tr>
+</tbody>
+</table>
+<p>A single agent interaction can hit multiple billing lines at once. For example, <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">an agent grounded in a tenant graph could use 12 Copilot Credits (10 for tenant graph grounding and 2 for a generative answer) to respond to a single complex prompt.</a></p>
+<blockquote>
+<p><strong>Note on reasoning models:</strong> When an agent uses a reasoning-capable model, <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">billing applies two meters: the standard feature rate for the action performed, plus the premium AI tools rate (100 credits per 10 responses) for the additional compute required for deep reasoning and multi-step inference.</a>
+<strong>Note on bring-your-own models:</strong> Azure Foundry (custom) models are billed separately and are not covered by these rates.</p>
+</blockquote>
+<h2 id="overage-enforcement">⚠️ Overage Enforcement<a class="headerlink" href="#overage-enforcement" title="Permanent link">&para;</a></h2>
+<p>Capacity is enforced monthly. If you exceed your purchased credits:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">Enforcement is triggered when a tenant reaches 125% of their prepaid capacity.</a></li>
+<li>Custom agents are disabled. Active conversations finish, but all subsequent invocations are rejected until capacity is increased or reset.</li>
+<li>End users see a message like "This agent is currently unavailable. It has reached its usage limit."</li>
+<li>The tenant admin receives an email notification and a notice in the Power Platform Admin Center.</li>
+</ul>
+<p>The fix: reallocate existing tenant capacity, purchase more packs, or set up PAYGO as a safety net so overages are billed rather than blocked.</p>
+<h2 id="capacity-planning-tips">📊 Capacity Planning Tips<a class="headerlink" href="#capacity-planning-tips" title="Permanent link">&para;</a></h2>
+<p>Before you launch an agent:</p>
+<ul>
+<li><strong>Estimate consumption</strong> using the <a href="https://aka.ms/copilotstudioestimator">Copilot Studio Agent Usage Estimator</a> to forecast credits per agent per month</li>
+<li><strong>Disable unused tools</strong>: tools you are not using still cost credits if left enabled</li>
+<li><strong>Combine credit packs + PAYGO</strong> to avoid service interruptions if a pack runs dry mid-month</li>
+<li><strong>Assign Copilot Studio User Licenses</strong> to all builders before they try to access the tool</li>
+<li><strong>Monitor consumption</strong> in the Power Platform Admin Center under Billing &gt; Licenses &gt; Copilot Studio</li>
+</ul>
+<blockquote>
+<p>[!TIP]
+✅ Run the Usage Estimator early in planning, then again after building your agent to compare projected vs. actual usage. The gap is usually instructive.</p>
+</blockquote>
+<h2 id="real-world-licensing-scenarios">🧠 Real-World Licensing Scenarios<a class="headerlink" href="#real-world-licensing-scenarios" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Licensing / Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M365 Copilot-licensed user interacting with an internal Teams agent (classic or generative answers, tenant graph grounding)</td>
+<td>Covered by M365 Copilot license (fair use limits apply)</td>
+</tr>
+<tr>
+<td>Agent with Power Automate/connector actions, used by M365 Copilot-licensed user in internal channel</td>
+<td>No charge (fair use applies)</td>
+</tr>
+<tr>
+<td>Agent with Power Automate/connector actions, used by unlicensed user or on external channel</td>
+<td>Uses Copilot Credits</td>
+</tr>
+<tr>
+<td>Autonomous agents (no authenticated M365 Copilot user identity)</td>
+<td>Uses Copilot Credits</td>
+</tr>
+<tr>
+<td>Published on external web or system</td>
+<td>Uses Copilot Credits</td>
+</tr>
+<tr>
+<td>Non-M365 Copilot licensed users interacting with any agent</td>
+<td>Uses Copilot Credits</td>
+</tr>
+<tr>
+<td>Agent using a reasoning model</td>
+<td>Uses standard feature rate + premium AI tools rate</td>
+</tr>
+<tr>
+<td>Maker building agents</td>
+<td>Requires Copilot Studio User License (no cost)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mission-complete">🏁 Mission Complete<a class="headerlink" href="#mission-complete" title="Permanent link">&para;</a></h2>
+<p>You now understand:</p>
+<ul>
+<li>How <strong>Copilot Credits</strong> work and what changed in September 2025</li>
+<li>What Microsoft 365 Copilot licenses include and where they stop</li>
+<li>How to choose between capacity packs, pay-as-you-go, and the Pre-Purchase Plan</li>
+<li>What each feature type costs and how overage enforcement works</li>
+</ul>
+<p>With this in place, you can design agents with cost in mind from the start, not after the bill arrives.</p>
+<h2 id="tactical-resources">📚 Tactical Resources<a class="headerlink" href="#tactical-resources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>📄 <a href="https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing?WT.mc_id=power-170631-apdunnam">Copilot Studio Licensing &amp; Billing</a></li>
+<li>📄 <a href="https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management?WT.mc_id=power-170631-apdunnam">Billing Rates and Management</a></li>
+<li>📘 <a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/bizapps/Power-Platform-Licensing-Guide-November-2025.pdf?WT.mc_id=power-170631-apdunnam">Power Platform Licensing Guide (November 2025)</a></li>
+<li>📊 <a href="https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-messages-capacity?WT.mc_id=power-170631-apdunnam">Message Management &amp; Capacity Monitoring</a></li>
+</ul>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/recruit/12-understanding-licensing" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

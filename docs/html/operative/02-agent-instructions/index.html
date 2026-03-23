@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 02: Agent Instructions | Operative | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../operative/index.html">Operative</a> <span>/</span> Module 02: Agent Instructions</div>
+    <h1 id="mission-02-authoring-agent-instructions">🕵️‍♂️ Mission 02: Authoring Agent Instructions<a class="headerlink" href="#mission-02-authoring-agent-instructions" title="Permanent link">&para;</a></h1>
+<h2 id="codename-operation-secret-directive">🕵️‍♂️ CODENAME: <code>OPERATION SECRET DIRECTIVE</code><a class="headerlink" href="#codename-operation-secret-directive" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>⏱️ Operation Time Window:</strong> <code>~20 minutes – intel only, no fieldwork required</code></p>
+</blockquote>
+<p>🎥 <strong>Watch the Walkthrough</strong></p>
+<p><a href="https://www.youtube.com/watch?v=h_pgKSKHlIU" title="Watch the walkthrough on YouTube"><img alt="Authoring Agent Instructions video thumbnail" src="../../../operative/02-agent-instructions/assets/02-instructions-thumbnail_PlayButton.png" /></a></p>
+<h2 id="mission-brief">🎯 Mission Brief<a class="headerlink" href="#mission-brief" title="Permanent link">&para;</a></h2>
+<p>Agent, your next assignment is <strong>Operation Secret Directive</strong>, a focused training mission on agent communication and control.</p>
+<p>This mission is not a hands-on lab. Instead, it gives you the foundational knowledge you’ll need to write clear, effective instructions for your agents in later exercises. You’ll learn how well-written instructions influence agent behavior, decision-making, and tool usage, and why small wording choices can dramatically change outcomes.</p>
+<p>Your objective is to understand how to author precise, actionable instructions and high-quality descriptions that help agents interpret their role, select the right tools and knowledge sources, and respond accurately to user queries. These skills form the backbone of every successful agent you’ll build going forward.</p>
+<p>Think of this as advanced training in agent behavior and intent shaping. Just as a field operative relies on clear mission parameters, AI agents depend on carefully crafted instructions to act with clarity, consistency, and purpose in real-world scenarios.</p>
+<h2 id="objectives">🔎 Objectives<a class="headerlink" href="#objectives" title="Permanent link">&para;</a></h2>
+<p>In this mission, you'll learn:</p>
+<ol>
+<li>The art and science of writing agent instructions in Copilot Studio</li>
+<li>How to direct agents to use tools, knowledge sources, and collaborate with other agents</li>
+<li>How to ensure your agents act with precision, transparency, and efficiency</li>
+</ol>
+<h2 id="writing-agent-instructions">📝 Writing Agent Instructions<a class="headerlink" href="#writing-agent-instructions" title="Permanent link">&para;</a></h2>
+<p>Writing effective agent instructions is the key to successful agent behavior. Instructions are used by agents to:</p>
+<ul>
+<li>Decide which tool, topic, or knowledge source to use for a user query or autonomous trigger</li>
+<li>Fill in inputs for any tool based on the available context</li>
+<li>Generate a response to the end user</li>
+</ul>
+<h3 id="how-instructions-work">How Instructions Work<a class="headerlink" href="#how-instructions-work" title="Permanent link">&para;</a></h3>
+<p>Instructions must be grounded in the tools, topics, and knowledge sources configured for your agent. Agents cannot act on instructions for resources they do not have. For example, if you instruct your agent to search a website FAQ, you must add that FAQ as a knowledge source.</p>
+<p>You can reference specific tools, topics, variables, or Power Fx expressions using <code>/</code> in your instructions. This helps the agent know exactly what to use and when.</p>
+<h3 id="what-to-include-in-instructions">What to Include in Instructions<a class="headerlink" href="#what-to-include-in-instructions" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add instructions for cases where you want to guide the agent’s choices, especially when ambiguity is possible.</li>
+<li>Use instructions to set guardrails, such as restricting topics or specifying response formats.</li>
+<li>Give hints for filling tool inputs, e.g., "Use the email address from the contact field of the lead when helping the user to draft an email."</li>
+<li>Specify how responses should be formatted, e.g., "Always give responses about order status in a table format."</li>
+<li>Use constraints to limit agent actions, e.g., "Only respond to requests about employee benefits."</li>
+</ul>
+<h3 id="practical-examples">Practical Examples<a class="headerlink" href="#practical-examples" title="Permanent link">&para;</a></h3>
+<ul>
+<li>"Use the FAQ documents only if the question is not relevant to Hours, Appointments, or Billing."</li>
+<li>"Only use the ticket creation topic for creating tickets; for other requests related to fixing issues, use the troubleshooting topic."</li>
+<li>"Always give responses about order status in a table format."</li>
+</ul>
+<h3 id="testing-and-refining">Testing and Refining<a class="headerlink" href="#testing-and-refining" title="Permanent link">&para;</a></h3>
+<ul>
+<li>After editing instructions, use the test pane to validate agent behavior.</li>
+<li>Update and publish changes as needed.</li>
+</ul>
+<h3 id="advanced-guidance">Advanced Guidance<a class="headerlink" href="#advanced-guidance" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Number or bullet list your instructions and specify that they must be followed in order.</li>
+<li>Use markdown formatting for readability and to help generative AI process your instructions.</li>
+<li>If you want your agent to be highly specific, consider creating a topic for that use case.</li>
+<li>Use exact names for tools and topics in instructions to avoid confusion.</li>
+</ul>
+<h3 id="safety-and-moderation">Safety and Moderation<a class="headerlink" href="#safety-and-moderation" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Limit what tools the agent should use when referencing knowledge sources.</li>
+<li>Limit what parameters should be used for tools (e.g., only email a specified list of individuals).</li>
+<li>Use instructions to protect against unwanted behavior or content filtering issues.</li>
+</ul>
+<h2 id="authoring-descriptions-for-tools-topics-and-agents">✍️ Authoring Descriptions for Tools, Topics, and Agents<a class="headerlink" href="#authoring-descriptions-for-tools-topics-and-agents" title="Permanent link">&para;</a></h2>
+<p>High-quality descriptions are essential for generative orchestration. Your agent uses these descriptions to select the right tools, topics, and agents to respond to user queries and triggers. Follow these best practices:</p>
+<ul>
+<li><strong>Use Simple, Direct Language</strong>: Avoid jargon, slang, or overly technical terms. Write in active voice and present tense.</li>
+<li><strong>Be Specific and Relevant</strong>: Include keywords related to the functionality and user intent. Make sure descriptions clearly differentiate similar tools or topics to avoid ambiguity.</li>
+<li><strong>Keep It Short and Informative</strong>: Limit descriptions to one or two sentences. Summarize what the tool, topic, or agent does and how it benefits the user.</li>
+<li><strong>Use Unique, Descriptive Names</strong>: Avoid generic names. For example, use "Weather Forecast for Tomorrow" instead of just "Weather".</li>
+<li><strong>List Actions or Considerations</strong>: Use bulleted or numbered lists for clarity when describing multiple features or steps.</li>
+<li><strong>Test for Overlap</strong>: If multiple topics have similar descriptions, your agent may invoke them all. Test and revise to prevent overlap.</li>
+</ul>
+<p>!!! example "Good and Bad Description Examples"
+    <strong>Good:</strong> This topic provides weather information for any location in the world for the next day. It provides the temperature. It doesn't get the current weather for today.
+    <strong>Bad:</strong> This tool can answer questions. <em>(Too vague)</em></p>
+<h2 id="best-practices-for-instructions-and-descriptions">🛠️ Best Practices for Instructions and Descriptions<a class="headerlink" href="#best-practices-for-instructions-and-descriptions" title="Permanent link">&para;</a></h2>
+<p>To make your instructions and descriptions truly effective, keep these principles in mind:</p>
+<ul>
+<li>Use active voice and present tense (e.g., "This tool provides weather information").</li>
+<li>Avoid jargon, slang, or unnecessary technical terms unless necessary for the audience.</li>
+<li>Use bulleted or numbered lists to separate actions, features, or considerations.</li>
+<li>Include keywords that match the user's intent and the tool or topic's functionality.</li>
+<li>Ensure distinct names and descriptions for similar resources to avoid confusion and overlap.</li>
+</ul>
+<h2 id="example-instruction-structure">🗂️ Example Instruction Structure<a class="headerlink" href="#example-instruction-structure" title="Permanent link">&para;</a></h2>
+<p>When writing instructions, consider the following structure for clarity and completeness:</p>
+<ol>
+<li><strong>Overview</strong>: Briefly describe the agent’s mission and role</li>
+<li><strong>Process Steps</strong>: List the main steps the agent should follow</li>
+<li><strong>Collaboration Points</strong>: Indicate when to call other agents or use specific tools</li>
+<li><strong>Safety and Moderation</strong>: Include any compliance or safety requirements</li>
+<li><strong>Feedback Loop</strong>: Specify how the agent should collect feedback or escalate issues</li>
+</ol>
+<h2 id="mission-complete">🎉 Mission Complete<a class="headerlink" href="#mission-complete" title="Permanent link">&para;</a></h2>
+<p>Mission 02 is completed! You now have:</p>
+<p>✅ <strong>Instruction Mastery</strong>: Learned how to write clear, actionable agent instructions<br />
+✅ <strong>Strategic Guidance</strong>: Directed agents to use tools and collaborate effectively<br />
+✅ <strong>Operational Clarity</strong>: Ensured agents act with precision and transparency</p>
+<p>You will put your new instruction skills to practice in the upcoming lessons.</p>
+<p>Next up is <a href="../03-multi-agent/index.html">Mission 03</a>: Building multi-agent systems.</p>
+<h2 id="tactical-resources">📚 Tactical Resources<a class="headerlink" href="#tactical-resources" title="Permanent link">&para;</a></h2>
+<p>📖 <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-instructions">Microsoft Copilot Studio - Authoring Instructions</a>
+📖 <a href="https://learn.microsoft.com/microsoft-copilot-studio/guidance/generative-mode-guidance">Guidance for Generative Mode</a></p>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/operative/02-agent-instructions" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

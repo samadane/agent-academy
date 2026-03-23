@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 09: Document Generation | Operative | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../operative/index.html">Operative</a> <span>/</span> Module 09: Document Generation</div>
+    <h1 id="mission-09-generate-a-candidate-interview-questions-document">Mission 09: Generate a Candidate Interview Questions Document<a class="headerlink" href="#mission-09-generate-a-candidate-interview-questions-document" title="Permanent link">&para;</a></h1>
+<h2 id="codename-operation-doc-assembly">🕵️‍♂️ CODENAME: <code>OPERATION DOC ASSEMBLY</code><a class="headerlink" href="#codename-operation-doc-assembly" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>⏱️ Operation Time Window:</strong> <code>~45 minutes</code></p>
+</blockquote>
+<p><a href="https://youtu.be/GYSEI0jbCvk?si=lYPZ4cmlxZ8-XBmi" title="Watch the walkthrough on YouTube"><img alt="Doc Gen" src="../../../operative/09-document-generation/assets/09-doc-gen_thumbnail_PlayButton.png" /></a></p>
+<h2 id="mission-brief">🎯 Mission Brief<a class="headerlink" href="#mission-brief" title="Permanent link">&para;</a></h2>
+<p>Welcome, Operative. Your previous missions have shown you the power of prompts. You learned about multimodal document analysis and grounding your prompts with Dataverse data. Now you'll unlock another prompt capability: <strong>document generation</strong>.</p>
+<p>Your assignment, should you choose to accept it, is <strong>Operation Doc Assembly</strong>. In this operation you'll be creating a word document of interview prep questions from a prompt and calling that from an agent.</p>
+<h2 id="objectives">🔎 Objectives<a class="headerlink" href="#objectives" title="Permanent link">&para;</a></h2>
+<p>In this mission, you'll learn:</p>
+<ol>
+<li>How to configure prompts to output to a Word document</li>
+<li>How to format a Word template to be used in a prompt</li>
+<li>How to execute a prompt from an agent</li>
+</ol>
+<h2 id="lab-9-generating-an-interview-document">Lab 9: Generating an Interview Document<a class="headerlink" href="#lab-9-generating-an-interview-document" title="Permanent link">&para;</a></h2>
+<p>When a job application is added, you want to automate the process of preparing a detailed interview document. This should be a Word document that summarizes the applicants key information (name, current role, experience, etc), the role information (job title, requirements) and creates unique specific interview questions based on the applicant background and role they are applying for.</p>
+<h3 id="prerequisites-to-complete-this-mission">Prerequisites to complete this mission<a class="headerlink" href="#prerequisites-to-complete-this-mission" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Before starting this mission you need to:</p>
+<ul>
+<li><strong>Have completed <a href="../08-dataverse-grounding/index.html">Mission 08</a></strong> and have the agent ready and a good understanding of Dataverse grounding</li>
+</ul>
+</li>
+</ol>
+<h3 id="91-create-the-prompt">9.1 Create the prompt<a class="headerlink" href="#91-create-the-prompt" title="Permanent link">&para;</a></h3>
+<p>Your first objective: create a prompt capable of analyzing a job description and candidate profile to create tailored interview questions.</p>
+<ol>
+<li>
+<p>Sign in to <a href="https://copilotstudio.microsoft.com">Copilot Studio</a> and select <strong>Tools</strong> from the left navigation.
+    <img alt="Tools Select" src="../../../operative/09-document-generation/assets/ToolsSelect.png" /></p>
+</li>
+<li>
+<p>Select <strong>+ New tool</strong> button
+    <img alt="New Tool" src="../../../operative/09-document-generation/assets/NewToolBtn.png" /></p>
+</li>
+<li>
+<p>Select <strong>Prompt</strong>
+    <img alt="New Prompt" src="../../../operative/09-document-generation/assets/NewPromptBtn.png" /></p>
+</li>
+<li>
+<p><strong>Rename</strong> the prompt from the default timestamp name (E.g. <em>Custom prompt 09/04/2025, 04:59:11 PM</em>) to <code>Interview Question Document Prep</code>.</p>
+<p><img alt="Rename" src="../../../operative/09-document-generation/assets/PromptName.png" /></p>
+</li>
+<li>
+<p>In the Instructions field, add this prompt:</p>
+<p>```text
+You are tasked with evaluating a candidate’s resume against a specific job listing description and generating a targeted set of interview questions to support structured candidate screening.</p>
+<h3 id="instructions">Instructions<a class="headerlink" href="#instructions" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Extract Candidate Details:</strong></p>
+<ul>
+<li>Identify and extract the candidate’s full name.</li>
+<li>Extract contact information, specifically the email address.</li>
+<li>Identify the candidate’s current or most recent job title.</li>
+<li>Extract location if present.</li>
+<li>Estimate total years of experience only if supported by resume dates.</li>
+</ul>
+</li>
+<li>
+<p><strong>Analyze the Job Listing Description:</strong></p>
+<ul>
+<li>Review the job description to identify:</li>
+<li>Must-have requirements</li>
+<li>Nice-to-have requirements</li>
+<li>Key responsibilities</li>
+<li>Required tools and technologies</li>
+<li>Treat must-have requirements as the highest priority for evaluation.</li>
+</ul>
+</li>
+<li>
+<p><strong>Evaluate Resume Against Job Requirements:</strong></p>
+<ul>
+<li>Compare the resume content against each must-have requirement.</li>
+<li>For each requirement, determine:<ul>
+<li>Evidence level: Strong, Moderate, Weak, or Missing</li>
+<li>A confidence score from 0–100</li>
+<li>Supporting evidence using short phrases grounded in the resume text only</li>
+</ul>
+</li>
+<li>Do not infer or invent experience.</li>
+</ul>
+</li>
+<li>
+<p><strong>Assess Overall Candidate Fit:</strong></p>
+<ul>
+<li>Identify:<ul>
+<li>Top strengths (up to 5)</li>
+<li>Key gaps (up to 5)</li>
+<li>Risks or concerns only when supported by missing or unclear evidence</li>
+<li>Provide a concise one-paragraph summary suitable for recruiter review.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Generate Interview Questions (Exactly 10):</strong></p>
+<ul>
+<li>Generate exactly 10 interview questions based on the job requirements and resume evaluation.</li>
+<li>Distribute the questions as follows:<ul>
+<li>5 Core Requirement Questions focused on the most critical must-have requirements.</li>
+<li>3 Gap or Clarification Questions targeting weak, missing, or ambiguous areas.</li>
+<li>2 Scenario-Based Questions derived directly from key job responsibilities.</li>
+</ul>
+</li>
+<li>Avoid generic or culture-only questions unless explicitly required by the job description.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Interview Question Requirements:</strong>
+    - Each question must include:
+        - The interview question
+        - The job requirement it maps to
+     - Questions must be specific, non-duplicative, and grounded in the provided inputs.
+     - Produce questions in numbered format (1, 2, 3)</p>
+<h3 id="input-data">Input Data<a class="headerlink" href="#input-data" title="Permanent link">&para;</a></h3>
+<p>Application Number:  /ApplicationNumber
+Candidate Details (Name, Email): /CandidateDetails
+Resume Details: /Resume Details
+Job Details (Job Number, Title, Description and Requirements): /JobDetails
+Evaluation Criteria (Weighting, Evaluation Criteria): /Criteria
+```</p>
+</li>
+<li>
+<p>In a new tab, go to make.powerapps.com and find the <strong>Job Application</strong> table. Take note of one of the job application numbers in that table that you want to use for testing.</p>
+<p><img alt="Job App Table" src="../../../operative/09-document-generation/assets/JobAppTable.png" /></p>
+</li>
+<li>
+<p>Go back to your prompt and scroll down to the <strong>input data</strong> section of the prompt. Find the <strong>/ApplicationNumber</strong> text. Delete that and type a <strong>forward slash (/)</strong> to open up the add input panel and configure the input as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter Name</th>
+<th>Type</th>
+<th>Sample Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ApplicationNumber</td>
+<td>Text</td>
+<td>Enter a job application number you copied from the step previous step</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Now that we have an input to pass in the Job Application number, we want to get other relevant information for this prompt from Dataverse using Dataverse Grounding.</p>
+<blockquote>
+<p>[!TIP]
+If you want to get an in-depth understanding of Dataverse Grounding, be sure to go through <a href="../08-dataverse-grounding/index.html">module 8</a>.</p>
+</blockquote>
+<p>To configure Dataverse grounding for our prompt, find the remaining forward slashes in the <strong>Input Data</strong> section of the prompt and replace according to the table below:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter Name</th>
+<th>Table</th>
+<th>Columns</th>
+<th>Filter attribute</th>
+<th>Filter value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CandidateDetails</td>
+<td>Dataverse -&gt; Job Application -&gt; Candidate (Candidate)</td>
+<td>Candidate Name, Email</td>
+<td>Application Number</td>
+<td>Add Value -&gt; Application Number</td>
+</tr>
+<tr>
+<td>ResumeDetails</td>
+<td>Dataverse -&gt; Job Application -&gt; Resume (Resume)</td>
+<td>Cover Letter, Resume Number, Resume Title, Summary</td>
+<td>Application Number</td>
+<td>Add Value -&gt; Application Number</td>
+</tr>
+<tr>
+<td>JobDetails</td>
+<td>Dataverse -&gt; Job Application -&gt; Job Role (Job Role)</td>
+<td>Description, Job Role Number, Job Title</td>
+<td>Application Number</td>
+<td>Add Value -&gt; Application Number</td>
+</tr>
+<tr>
+<td>Evaluation Criteria</td>
+<td>Dataverse -&gt; Job Application -&gt; Job Role (Job Role) -&gt; Job Role (Evaluation Criteria)</td>
+<td>Criteria Name, Description, Weighting</td>
+<td>Application Number</td>
+<td>Add Value -&gt; Application Number</td>
+</tr>
+</tbody>
+</table>
+<p>The completed input section should look like the screenshot below</p>
+<p><img alt="Filled Prompt" src="../../../operative/09-document-generation/assets/PromptFIlled.png" /></p>
+</li>
+<li>
+<p>It's always a good idea to test as you go along. Select <strong>Test</strong> to see the initial text output from your prompt and confirm it is pulling the correct information from Dataverse.  </p>
+<p><img alt="First Test" src="../../../operative/09-document-generation/assets/FirstTest.png" /></p>
+</li>
+<li>
+<p>Because we want to have this prompt generate a document, we need to change the model the prompt is using to one that supports multi-modal inputs and outputs. To do this, select the <strong>model dropdown</strong> and change it to <strong>GPT-4.1</strong></p>
+<p><img alt="Model Select" src="../../../operative/09-document-generation/assets/ModelSelect.png" /></p>
+</li>
+<li>
+<p>In order to have the prompt populate a Word document as the output, you need a Word template for it to fill. We have provided a template for you to use.  <a href="https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/operative/09-document-generation/assets/Interview_Questions_Template.docx">Download the template file here</a> and open it.</p>
+<p>::: v-pre</p>
+<blockquote>
+<p>[!NOTE]
+The template itself is a basic Word document. The key thing you need to know is how to add the placeholders for where the prompt will insert the text. Anywhere that you want the prompt to insert text, you need to put the necessary placeholder text for what you want to fill it with and wrap that in <strong>double curly brackets {{ JobTitle }}</strong> as shown below.
+:::</p>
+</blockquote>
+<p><img alt="Template" src="../../../operative/09-document-generation/assets/Template.png" /></p>
+</li>
+<li>
+<p>So far we have a prompt that generates a text output. To make it generate a Word document output, select the <strong>Output</strong> dropdown in the upper right hand corner of the results panel and choose the <strong>Document (preview)</strong> option.</p>
+<p><img alt="Output Select" src="../../../operative/09-document-generation/assets/OutputSelect.png" /></p>
+</li>
+<li>
+<p>To associate the template file with your prompt, select the <strong>Document settings</strong> button and either drag and drop the file you downloaded in or choose select to browse.
+    <img alt="Document Settings" src="../../../operative/09-document-generation/assets/DocumentSettings.png" /></p>
+</li>
+<li>
+<p>After you upload the file it should recognize that there are 19 identified fields (identified by looking for all those curly bracket placeholders). Select the <strong>test</strong> button again to see if the prompt outputs to the Word document.</p>
+<p><img alt="Document Test" src="../../../operative/09-document-generation/assets/DocTest.png" /></p>
+</li>
+<li>
+<p>You should see a response similar to the following. You'll see a link at the top to download the document. Select that and confirm that it was filled out correctly.</p>
+<p><img alt="Document Output Test" src="../../../operative/09-document-generation/assets/DocOutputBtn.png" />
+<img alt="Document Filled" src="../../../operative/09-document-generation/assets/DocFilled.png" /></p>
+</li>
+<li>
+<p>Click <strong>Save</strong> to save your new prompt</p>
+<p><img alt="Save" src="../../../operative/09-document-generation/assets/SavePrompt.png" /></p>
+</li>
+</ol>
+<h3 id="92-create-an-agent-flow-to-call-the-prompt">9.2 Create an agent flow to call the prompt<a class="headerlink" href="#92-create-an-agent-flow-to-call-the-prompt" title="Permanent link">&para;</a></h3>
+<p>Now we need to connect the prompt to our agent. To do this, we need to add an agent flow to call the prompt and return the file to the agent.</p>
+<p>You might be wondering why we have to do this step rather than calling the prompt directly in the agent. The reason is because currently, we can't get the contentbytes of a file (aka the actual file content) and have that reliably return a file item in the agent alone. The agent flow ensures that we can predictably extract out the file and return it to our agent.</p>
+<p>With that out of the way, let's create the agent flow.</p>
+<ol>
+<li>
+<p>In Copilot Studio, select the <strong>Tools</strong> tab
+    <img alt="Tools Tab" src="../../../operative/09-document-generation/assets/ToolsTab.png" /></p>
+</li>
+<li>
+<p>Select the <strong>New tool</strong> button
+    <img alt="New tool" src="../../../operative/09-document-generation/assets/NewTool.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Agent Flow</strong> option
+    <img alt="Agent Flow Button" src="../../../operative/09-document-generation/assets/AgentFlowBtn.png" /></p>
+</li>
+<li>
+<p>Click on the <strong>When an agent calls the flow</strong> trigger to expand it and select the <strong>Add an input</strong> button</p>
+<p><img alt="Add Input" src="../../../operative/09-document-generation/assets/AddInputBtn.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Text</strong> user input type</p>
+<p><img alt="Select Input Type" src="../../../operative/09-document-generation/assets/SelectInputType.png" /></p>
+</li>
+<li>
+<p>Name the input <strong>ApplicationNumber</strong> and put <strong>What's the job application number</strong> as the description</p>
+<p><img alt="Input Property" src="../../../operative/09-document-generation/assets/TriggerInputFilled.png" /></p>
+</li>
+<li>
+<p>Select the <strong>+ plus button</strong> below the when an agent calls the flow trigger and select the <strong>Run a prompt</strong> action</p>
+<p><img alt="Add Action" src="../../../operative/09-document-generation/assets/AddAction.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Interview Question Document Prep</strong> prompt from the dropdown list</p>
+<p><img alt="Select the prompt" src="../../../operative/09-document-generation/assets/SelectPromptName.png" /></p>
+</li>
+<li>
+<p>Click into the <strong>ApplicationNumber</strong> input and select the <strong>lightning bolt icon</strong></p>
+<p><img alt="Lightning bolt icon" src="../../../operative/09-document-generation/assets/inputlightningbolt.png" /></p>
+</li>
+<li>
+<p>Select the <strong>ApplicationNumber</strong> input that we created earlier</p>
+<p><img alt="Map Input" src="../../../operative/09-document-generation/assets/MapInput.png" /></p>
+</li>
+<li>
+<p>Click to expand the <strong>Respond to the agent</strong> action and select <strong>Add an output</strong></p>
+<p><img alt="Add Output" src="../../../operative/09-document-generation/assets/AddOutput.png" /></p>
+</li>
+<li>
+<p>Select <strong>File</strong> from the list of output types</p>
+<p><img alt="File Type" src="../../../operative/09-document-generation/assets/FileType.png" /></p>
+</li>
+<li>
+<p>Name the property <strong>InterviewFile</strong>. For the value, click the <strong>fx icon</strong> and enter the following formula then click <strong>Add</strong></p>
+<p><code>text
+binary(outputs('Run_a_prompt')?['body/responsev2/predictionOutput/documentOutput/contentBytes'])</code></p>
+<p><img alt="Formula" src="../../../operative/09-document-generation/assets/Formula.png" /></p>
+<blockquote>
+<p>[!NOTE]
+This formula is necessary to properly extract the file from the output so we can return it to our agent.</p>
+</blockquote>
+</li>
+<li>
+<p>Select <strong>Save Draft</strong> to save the flow</p>
+<p><img alt="Save draft" src="../../../operative/09-document-generation/assets/SaveDraft.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Overview</strong> tab</p>
+<p><img alt="Overview tab" src="../../../operative/09-document-generation/assets/OverviewTab.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Edit</strong> button next to Details</p>
+<p><img alt="Edit Name" src="../../../operative/09-document-generation/assets/EditName.png" /></p>
+</li>
+<li>
+<p>Put <strong>Doc Prep</strong> in the Flow name and <strong>Creates an interview prep document and returns to the agent</strong> in the description. Then slick <strong>Save</strong></p>
+<p><img alt="Flow Name" src="../../../operative/09-document-generation/assets/FlowName.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Designer</strong> tab</p>
+<p><img alt="Designer tab" src="../../../operative/09-document-generation/assets/Designer.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Publish</strong> button to publish your flow</p>
+<p><img alt="Publish" src="../../../operative/09-document-generation/assets/PublishFlowBtn.png" /></p>
+</li>
+</ol>
+<h3 id="93-create-the-topic">9.3 Create the topic<a class="headerlink" href="#93-create-the-topic" title="Permanent link">&para;</a></h3>
+<p>Now we will tie all of this together with our agent by adding a topic.</p>
+<p>A topic is required rather than adding it to the agent instructions because currently, it is the only way to ensure that a file object is returned every time.</p>
+<p>Let's create the topic:</p>
+<ol>
+<li>
+<p>Click the <strong>Agents</strong> tab in Copilot Studio and select the <strong>Interview Agent</strong>. Select the <strong>Topics</strong> tab</p>
+<p><img alt="Topics Tab" src="../../../operative/09-document-generation/assets/SelectTopicsTab.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Add a Topic</strong> button and the <strong>From blank</strong> option</p>
+<p><img alt="Add topic" src="../../../operative/09-document-generation/assets/AddTopic.png" /></p>
+</li>
+<li>
+<p>Change the name of the Topic by replacing the "Untitled" name with <strong>Generate Interview Doc</strong></p>
+<p><img alt="Topic Name" src="../../../operative/09-document-generation/assets/RenameTopic.png" /></p>
+</li>
+<li>
+<p>In the Topic Trigger, enter the following for the <strong>description</strong></p>
+<p><code>text
+This topic generates an interview prep document with applicant details, role details and interview questions.</code></p>
+<p><img alt="Topic Description" src="../../../operative/09-document-generation/assets/TopicDescription.png" /></p>
+</li>
+<li>
+<p>We need to be able to pass the Job Application Number we want to create the interview prep file for into our topic. To do that, we will use an AI feature in Copilot Studio called slot filling. This allows the generative orchestration of the language model to identify the values to bring into the topic.</p>
+<p>To do this, select the <strong>Details</strong> button in your topic</p>
+<p><img alt="Details" src="../../../operative/09-document-generation/assets/DetailsBTN.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Input</strong> tab in the details panel and select the <strong>Create a new variable</strong> button
+    <img alt="Select Input" src="../../../operative/09-document-generation/assets/InputNewVariable.png" /></p>
+</li>
+<li>
+<p>For the <strong>Variable name</strong> change it to <strong>VarApplicationNumber</strong>. For the <strong>Description</strong> put in</p>
+<p><code>text
+Fill with the Job Application Number referenced in the chat. The number always starts with a J followed by at least 4 digits.</code></p>
+<p>Keep all the other properties the same.
+ <img alt="Input Filled" src="../../../operative/09-document-generation/assets/InputFilled.png" /></p>
+</li>
+<li>
+<p>Select the <strong>+ plus icon</strong> after the trigger then select <strong>Add a Tool</strong> and locate and select the <strong>Doc Prep</strong> flow from the list that we created earlier</p>
+<p><img alt="Select the flow" src="../../../operative/09-document-generation/assets/SelectFlow.png" /></p>
+</li>
+<li>
+<p>Click into the <strong>ApplicationNumber</strong> input in the action, click the <strong>... three dots</strong> and choose the <strong>VarApplicationNumber</strong> variable to map that to the input</p>
+<p><img alt="Map Input" src="../../../operative/09-document-generation/assets/MapVariable.png" /></p>
+</li>
+<li>
+<p>Now we need to add a message node to return the file to the user. To do this, click the <strong>+ plus icon</strong> below the action you added and select the <strong>Send a message</strong> action</p>
+<p><img alt="Add Message Node" src="../../../operative/09-document-generation/assets/AddMessageNode.png" /></p>
+</li>
+<li>
+<p>In the textbox, type <strong>Here is your interview prep file:</strong>. Then click the <strong>Add</strong> button and choose the <strong>File</strong> option.</p>
+<p><img alt="Fill out message" src="../../../operative/09-document-generation/assets/MessageFill.png" /></p>
+</li>
+<li>
+<p>Click in the <strong>Content</strong> input, select the <strong>... three dots</strong> and choose the <strong>InterviewFile</strong> property</p>
+<p><img alt="Select File" src="../../../operative/09-document-generation/assets/MapFile.png" /></p>
+</li>
+<li>
+<p>Click in the <strong>Name</strong> input, select the <strong>... three dots</strong> and select the <strong>Formula</strong> tab</p>
+<p><img alt="Formula tab" src="../../../operative/09-document-generation/assets/SelectNameInput.png" /></p>
+</li>
+<li>
+<p>In the formula window type the following formula and select the <strong>Insert</strong> button</p>
+<p><code>text
+Topic.VarApplicationNumber&amp;"InterviewPrep.docx"</code></p>
+<p><img alt="Formula" src="../../../operative/09-document-generation/assets/InsertNameFormula.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Save</strong> button to save the topic</p>
+<p><img alt="Save Topic" src="../../../operative/09-document-generation/assets/SaveTopic.png" /></p>
+</li>
+<li>
+<p>Now let's test and make sure our new topic is working. Open up the test panel and type in the following (replace the J1000 number with a relevant job application number in your Job Application table):</p>
+<p><code>text
+Create an interview prep file for job application J1000</code></p>
+<p>Press <strong>Enter</strong></p>
+<p><img alt="Test" src="../../../operative/09-document-generation/assets/TestPanel.png" /></p>
+</li>
+<li>
+<p>Notice how it calls the topic, passes in the application number in, calls the flow and returns the file. Click on the document link and notice how it downloads the interview prep document to your hard drive.</p>
+<p><img alt="Test Result" src="../../../operative/09-document-generation/assets/TestResult.png" /></p>
+</li>
+<li>
+<p>Open up the document and make sure that it is filled in correctly</p>
+<p><img alt="Document" src="../../../operative/09-document-generation/assets/OutputTest.png" /></p>
+</li>
+</ol>
+<p>Congratulations! You just successfully added document generation capabilities to your agent!</p>
+<h2 id="mission-complete">🎉 Mission Complete<a class="headerlink" href="#mission-complete" title="Permanent link">&para;</a></h2>
+<p>Great work, Operative! <strong>Operation Doc Assembly</strong> is now complete. You've successfully enhanced your agent with document generating capabilities!</p>
+<p>🚀 <strong>Next up:</strong> In your next mission, you'll learn how to use the power of MCP servers to help add interview meeting scheduling and planning capabilities.</p>
+<p>⏩ Move to <a href="../10-mcp/index.html">Mission 10</a>: Integrating with MCP</p>
+<h2 id="tactical-resources">📚 Tactical Resources<a class="headerlink" href="#tactical-resources" title="Permanent link">&para;</a></h2>
+<p>📖 <a href="https://learn.microsoft.com/microsoft-copilot-studio/generate-document-output-prompt?WT.mc_id=power-182762-apdunnam">Document output in prompts</a></p>
+<p>📖 <a href="https://learn.microsoft.com/ai-builder/use-your-own-prompt-data?WT.mc_id=power-182762-apdunnam">Use your own data in a prompt</a></p>
+<p>📖 <a href="https://learn.microsoft.com/ai-builder/create-a-custom-prompt?WT.mc_id=power-182762-apdunnam">Create a custom prompt</a></p>
+<p>📖 <a href="https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-dataverse?WT.mc_id=power-182762-apdunnam">Work with Dataverse in Copilot Studio</a></p>
+<p>📖 <a href="https://learn.microsoft.com/ai-builder/prompts-overview?WT.mc_id=power-182762-apdunnam">AI Builder custom prompts overview</a></p>
+<p>📖 <a href="https://learn.microsoft.com/training/modules/ai-builder-grounded-prompts/?WT.mc_id=power-182762-apdunnam">Training: Create AI Builder prompts using your own Dataverse data</a></p>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/operative/09-document-generation" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

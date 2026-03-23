@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pac Cli Mcp | Special Ops | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../special-ops/index.html">Special Ops</a> <span>/</span> Pac Cli Mcp</div>
+    <h1 id="power-platform-cli-mcp-server">⚡ Power Platform CLI MCP Server<a class="headerlink" href="#power-platform-cli-mcp-server" title="Permanent link">&para;</a></h1>
+<!-- markdownlint-disable-next-line MD033 -->
+<p align="center"><img src="../../../special-ops/assets/CommandLine_Badge.png" alt="Command Line Badge" width="220" /></p>
+
+<blockquote>
+<p><strong>Difficulty</strong>: ⭐⭐⭐ | <strong>Time</strong>: ~30 min</p>
+</blockquote>
+<p>Welcome, agent. Your mission — should you choose to accept it — is to establish a <strong>secure command channel</strong> between the Power Platform CLI and your AI copilot using the <strong>Model Context Protocol (MCP)</strong>. Forget memorizing cryptic command syntax. You'll be issuing orders in plain language while your AI handler translates them into precision strikes across environments, tenant settings, and governance policies. 🎯</p>
+<p><strong>Mission objectives:</strong></p>
+<ul>
+<li>Establish the Power Platform CLI MCP server as your command relay in Visual Studio Code &amp; GitHub Copilot</li>
+<li>Deploy AI-powered natural language operations across your Power Platform tenant</li>
+<li>Run reconnaissance on your tenant configuration and extract strategic governance intel</li>
+<li>Enforce enterprise-grade governance best practices across the organization</li>
+</ul>
+<p><strong>Prerequisites:</strong> Power Platform admin access, Visual Studio Code, and GitHub Copilot extension.</p>
+<h2 id="what-is-microsoft-power-platform-cli">❓ What is Microsoft Power Platform CLI?<a class="headerlink" href="#what-is-microsoft-power-platform-cli" title="Permanent link">&para;</a></h2>
+<p>Every agent needs a trusty sidearm. The Microsoft Power Platform CLI is your command-line weapon of choice — a powerful interface that empowers developers and ISVs to execute operations across the entire Microsoft Power Platform battlefield. This tool enables you to manage and automate tasks related to:</p>
+<ul>
+<li><strong>Environment lifecycle</strong> - Create, manage, and configure Power Platform environments</li>
+<li><strong>Authentication</strong> - Handle secure connections and auth profiles for multiple tenants</li>
+<li><strong>Microsoft Dataverse environments</strong> - Work with data, tables, and configurations</li>
+<li><strong>Solution packages</strong> - Import, export, and manage Power Platform solutions</li>
+<li><strong>Power Pages</strong> - Configure and deploy Power Pages websites</li>
+<li><strong>Code components</strong> - Create and manage custom Power Apps Component Framework (PCF) controls</li>
+<li><strong>And much more</strong> - Additional capabilities for comprehensive Power Platform development</li>
+</ul>
+<p>The CLI provides a consistent interface on Windows — an essential tool in every Power Platform operative's arsenal.</p>
+<h2 id="installing-power-platform-cli-with-net-tool">💾 Installing Power Platform CLI with .NET Tool<a class="headerlink" href="#installing-power-platform-cli-with-net-tool" title="Permanent link">&para;</a></h2>
+<p>Time to gear up. The .NET Tool installation method enables you to deploy Power Platform CLI commands within PowerShell and CMD shells on Windows.</p>
+<h3 id="prerequisites">✅ Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h3>
+<p>Before arming yourself with the Power Platform CLI, ensure you have:</p>
+<ul>
+<li><strong>.NET 10.0 or later (preferably install the latest version)</strong> installed on your system (<a href="https://dotnet.microsoft.com/download">Download .NET</a>)</li>
+<li>An <strong>internet connection</strong> for downloading the NuGet package</li>
+</ul>
+<h3 id="installation-steps">🚀 Installation Steps<a class="headerlink" href="#installation-steps" title="Permanent link">&para;</a></h3>
+<p>There are a couple of ways to use the Power Platform CLI MCP server:</p>
+<ul>
+<li>You can install the CLI globally on your system, which allows you to run <code>pac</code> commands from any directory in your command prompt or PowerShell</li>
+<li>
+<p>Alternatively, you can run the MCP server directly without a global installation by using the <code>dnx</code> command, but for the full operational experience, we recommend installing the CLI globally.</p>
+</li>
+<li>
+<p><strong>Deploy the CLI globally</strong> using the .NET tool install command:</p>
+</li>
+</ul>
+<p><code>bash
+   dotnet tool install --global Microsoft.PowerApps.CLI.Tool</code></p>
+<ol>
+<li><strong>Confirm the deployment</strong> by checking the version:</li>
+</ol>
+<p><code>bash
+   pac</code></p>
+<p>You should see output similar to:</p>
+<p><code>text
+   Microsoft PowerPlatform CLI
+   Version: 2.4.1+g3799f3e (.NET 10.0.0)</code></p>
+<h3 id="managing-your-arsenal">🔧 Managing Your Arsenal<a class="headerlink" href="#managing-your-arsenal" title="Permanent link">&para;</a></h3>
+<p><strong>Upgrade to the latest version:</strong></p>
+<pre class="highlight"><code class="language-bash">dotnet tool update --global Microsoft.PowerApps.CLI.Tool
+</code></pre>
+
+<p><strong>Decommission if needed:</strong></p>
+<pre class="highlight"><code class="language-bash">dotnet tool uninstall --global Microsoft.PowerApps.CLI.Tool
+</code></pre>
+
+<h3 id="file-locations">📁 File Locations<a class="headerlink" href="#file-locations" title="Permanent link">&para;</a></h3>
+<p>The Power Platform CLI executable is deployed to:</p>
+<ul>
+<li><code>%USERPROFILE%\.dotnet\tools</code></li>
+</ul>
+<p>This location is automatically added to your system PATH, allowing you to run <code>pac</code> commands from any directory.</p>
+<h2 id="power-platform-cli-mcp">🤖 Power Platform CLI MCP<a class="headerlink" href="#power-platform-cli-mcp" title="Permanent link">&para;</a></h2>
+<p>Here's where things get interesting, agent. The Power Platform CLI (version 1.44+) includes a built-in <strong>Model Context Protocol (MCP) server</strong> — your direct comm link between AI assistants and Power Platform environments. This integration allows you to issue orders using natural language in supported AI tools like VS Code Copilot, Visual Studio, and other MCP-compatible applications.</p>
+<h3 id="what-is-mcp-integration">🚀 What is MCP Integration?<a class="headerlink" href="#what-is-mcp-integration" title="Permanent link">&para;</a></h3>
+<p>The MCP server exposes Power Platform CLI commands as tools that AI assistants can invoke on your behalf. Instead of memorizing classified CLI syntax, you simply describe your mission objectives in natural language, and the AI executes the appropriate commands.</p>
+<p><strong>Key Benefits:</strong></p>
+<ul>
+<li><strong>Natural Language Interface</strong> - Issue commands in plain English instead of remembering classified CLI syntax</li>
+<li><strong>Intelligent Command Selection</strong> - Your AI handler selects the right commands based on your intent</li>
+<li><strong>Contextual Assistance</strong> - Get operational support without leaving your command center</li>
+<li><strong>Selective Tool Access</strong> - Control which CLI commands are exposed for operational security</li>
+</ul>
+<h3 id="supported-operations">📋 Supported Operations<a class="headerlink" href="#supported-operations" title="Permanent link">&para;</a></h3>
+<p>The MCP server currently supports <strong>20+ Power Platform CLI commands</strong> in its arsenal:</p>
+<ul>
+<li><strong>Environment Management</strong> - List, create, and manage Power Platform environments</li>
+<li><strong>Solution Operations</strong> - Import, export, and package solutions</li>
+<li><strong>Authentication</strong> - Handle auth profiles and tenant connections</li>
+<li><strong>Dataverse Operations</strong> - Work with tables, data, and configurations</li>
+<li><strong>Power Pages</strong> - Manage website deployments and configurations</li>
+<li><strong>Component Management</strong> - Handle PCF controls and other components</li>
+</ul>
+<h3 id="setting-up-pac-cli-mcp">⚙️ Setting Up PAC CLI MCP<a class="headerlink" href="#setting-up-pac-cli-mcp" title="Permanent link">&para;</a></h3>
+<h4 id="establish-the-mcp-connection-in-visual-studio-code">Establish the MCP Connection in Visual Studio Code<a class="headerlink" href="#establish-the-mcp-connection-in-visual-studio-code" title="Permanent link">&para;</a></h4>
+<p>To wire up the Power Platform CLI MCP server in Visual Studio Code:</p>
+<ol>
+<li>Open Visual Studio Code command palette (<code>ctrl</code> + <code>shift</code> + <code>P</code> on Windows/Linux or <code>cmd</code> + <code>shift</code> + <code>P</code> on Mac)</li>
+<li>Search for "MCP" and select <code>MCP: Add Server</code></li>
+<li>Select <code>Command (stdio)</code></li>
+<li>
+<p>Paste the following command:</p>
+<p><code>text
+pac copilot mcp --run</code></p>
+</li>
+<li>
+<p>Name the server something like for instance:</p>
+<p><code>text
+Power Platform CLI MCP</code></p>
+</li>
+</ol>
+<p>This should add the MCP server to your MCP configuration in Visual Studio Code. It should also be running. If it's not — activate it. No dormant assets on this mission.</p>
+<p><img alt="Power Platform CLI MCP running in Visual Studio Code" src="../../../special-ops/pac-cli-mcp/assets/powerplatform-cli-mcp-added-vs-code.png" /></p>
+<h3 id="security-and-tool-selection">🛡️ Security and Tool Selection<a class="headerlink" href="#security-and-tool-selection" title="Permanent link">&para;</a></h3>
+<p>Operational security is paramount. The MCP integration allows you to <strong>selectively enable</strong> specific CLI commands, giving you full control over which operations the AI can perform. This ensures your perimeter stays tight by limiting access to only the tools required for the mission.</p>
+<p><strong>Best Practices:</strong></p>
+<ul>
+<li>Enable only the commands your mission requires</li>
+<li>Review tool permissions before granting access — trust but verify</li>
+<li>Use environment-specific configurations for different operations</li>
+<li>Monitor MCP server logs for all executed commands</li>
+</ul>
+<h3 id="troubleshooting">🔧 Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h3>
+<p>If things go sideways, here's your field manual:</p>
+<p><strong>Common Issues:</strong></p>
+<ol>
+<li><strong>MCP Server Not Found</strong></li>
+<li>Verify the path to <code>pac-mcp.exe</code> using <code>pac copilot mcp</code></li>
+<li>
+<p>Ensure Power Platform CLI version 1.44+ is installed</p>
+</li>
+<li>
+<p><strong>Authentication Errors</strong></p>
+</li>
+<li>Run <code>pac auth list</code> to verify your authentication profiles</li>
+<li>
+<p>Set up authentication using <code>pac auth create</code> if needed</p>
+</li>
+<li>
+<p><strong>Tool Access Warnings</strong></p>
+</li>
+<li>Check the Output window in VS Code for MCP-related messages</li>
+<li>Verify tool permissions in MCP server configuration</li>
+</ol>
+<h2 id="mission-get-advice-about-best-practices-for-tenant-settings">💪 Mission: Get advice about best practices for tenant settings<a class="headerlink" href="#mission-get-advice-about-best-practices-for-tenant-settings" title="Permanent link">&para;</a></h2>
+<p>Time to go deeper, agent. Your tenant settings are the backbone of your organization's Power Platform security posture. In this mission, you'll use Visual Studio Code and GitHub Copilot combined with the Power Platform CLI MCP Server to run reconnaissance on your tenant and get strategic governance intel.</p>
+<h3 id="prerequisites_1">✅ Prerequisites<a class="headerlink" href="#prerequisites_1" title="Permanent link">&para;</a></h3>
+<p>Before deploying into the field, ensure you have the following assets installed and configured:</p>
+<h4 id="required-equipment">Required Equipment<a class="headerlink" href="#required-equipment" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Power Platform CLI (version 1.44+)</strong> - Follow the deployment steps in the <a href="#-installing-power-platform-cli-with-net-tool">Installing Power Platform CLI with .NET Tool</a> section above</li>
+<li><strong>Visual Studio Code</strong> - Download from <a href="https://code.visualstudio.com/">code.visualstudio.com</a></li>
+<li><strong>GitHub Copilot extension</strong> - Install from the VS Code Extensions marketplace</li>
+</ul>
+<h4 id="authentication-setup">Authentication Setup<a class="headerlink" href="#authentication-setup" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Power Platform authentication profile</strong> - Establish a secure connection using <code>pac auth create</code> to link up with your Power Platform tenant</li>
+<li><strong>Admin permissions</strong> - Ensure your credentials have Power Platform administrator clearance to view and modify tenant settings</li>
+</ul>
+<h4 id="mcp-configuration">MCP Configuration<a class="headerlink" href="#mcp-configuration" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Power Platform CLI MCP Server</strong> - Follow the complete setup instructions in the <a href="#️-setting-up-pac-cli-mcp">⚙️ Setting Up PAC CLI MCP</a> section above to:</li>
+<li>Locate your <code>pac-mcp.exe</code> executable path</li>
+<li>Wire the MCP server into Visual Studio Code</li>
+<li>Verify the server is active and operational</li>
+</ul>
+<h4 id="verification-steps">Verification Steps<a class="headerlink" href="#verification-steps" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Verify Power Platform CLI deployment:</strong></li>
+</ol>
+<p><code>bash
+   pac --version</code></p>
+<ol>
+<li><strong>Check authentication status:</strong></li>
+</ol>
+<p><code>bash
+   pac auth list</code></p>
+<ol>
+<li><strong>Confirm MCP server location:</strong></li>
+</ol>
+<p><code>bash
+   pac copilot mcp</code></p>
+<ol>
+<li><strong>Test your command center:</strong></li>
+<li>Open VS Code</li>
+<li>Check that the Power Platform CLI MCP server appears in your MCP configuration</li>
+<li>Ensure GitHub Copilot is active and standing by</li>
+</ol>
+<p>Once all assets are in place, you're cleared to leverage natural language commands to manage your Power Platform tenant settings.</p>
+<p>Managing tenant settings through the Power Platform CLI offers several tactical advantages over using the Power Platform Admin Center alone:</p>
+<h3 id="tactical-advantages-of-cli-based-tenant-settings-management">🎯 Tactical Advantages of CLI-Based Tenant Settings Management<a class="headerlink" href="#tactical-advantages-of-cli-based-tenant-settings-management" title="Permanent link">&para;</a></h3>
+<p>Here are the key advantages you'll gain by managing tenant settings through the CLI instead of the admin center. Each advantage demonstrates how the CLI strengthens your operational capabilities.</p>
+<h4 id="comprehensive-settings-access">Comprehensive Settings Access<a class="headerlink" href="#comprehensive-settings-access" title="Permanent link">&para;</a></h4>
+<p>The Power Platform Admin Center doesn't expose all available tenant settings through its user interface. Using <code>pac admin list-tenant-settings</code>, you can access the complete set of tenant configurations — including classified settings that aren't visible in the web portal.</p>
+<h4 id="bulk-operations">Bulk Operations<a class="headerlink" href="#bulk-operations" title="Permanent link">&para;</a></h4>
+<p>Instead of manually clicking through dozens of settings in the admin center, the CLI allows you to update multiple tenant settings in a single sweep. This is mission-critical when configuring new tenants, standardizing settings across multiple environments, or rolling out organization-wide policy changes.</p>
+<h4 id="version-control-documentation">Version Control &amp; Documentation<a class="headerlink" href="#version-control-documentation" title="Permanent link">&para;</a></h4>
+<p>By downloading tenant settings to JSON files using <code>pac admin list-tenant-settings --settings-file</code>, you can:</p>
+<ul>
+<li>Track changes over time with version control systems like Git</li>
+<li>Maintain configuration snapshots for compliance audits</li>
+<li>Document your tenant configuration as code</li>
+<li>Compare settings between different environments or points in time</li>
+</ul>
+<h4 id="automation-devops-integration">Automation &amp; DevOps Integration<a class="headerlink" href="#automation-devops-integration" title="Permanent link">&para;</a></h4>
+<p>CLI commands can be integrated into automated deployment pipelines, enabling you to:</p>
+<ul>
+<li>Apply consistent tenant configurations across development, staging, and production</li>
+<li>Include tenant settings as part of your infrastructure-as-code strategy</li>
+<li>Automate compliance checks and policy enforcement</li>
+<li>Eliminate human error from configuration management</li>
+</ul>
+<h4 id="disaster-recovery">Disaster Recovery<a class="headerlink" href="#disaster-recovery" title="Permanent link">&para;</a></h4>
+<p>Having your tenant settings documented in JSON format provides a reliable fallback that can be rapidly restored if things go south — ensuring operational continuity and minimizing downtime.</p>
+<h3 id="bringing-in-the-ai-handler">🤖 Bringing in the AI Handler<a class="headerlink" href="#bringing-in-the-ai-handler" title="Permanent link">&para;</a></h3>
+<p>The Power Platform CLI MCP Server transforms tenant settings management by eliminating the need to memorize complex command syntax and parameter combinations. Instead of having to remember commands like <code>pac admin list-tenant-settings --settings-file "config.json"</code> or struggling to recall which specific parameters control environment creation policies, you simply tell your AI handler what you need done.</p>
+<h4 id="example-1-recon-viewing-current-tenant-settings">Example 1: Recon — Viewing Current Tenant Settings<a class="headerlink" href="#example-1-recon-viewing-current-tenant-settings" title="Permanent link">&para;</a></h4>
+<p>Instead of remembering the exact CLI syntax to extract tenant settings, you can simply request specific intel:</p>
+<pre class="highlight"><code class="language-text">Show me the current tenant settings for trial environment creation
+</code></pre>
+
+<p>This will give you an output like this:</p>
+<p><img alt="Show trial environment creation setting" src="../../../special-ops/pac-cli-mcp/assets/show-trial-env-creation-setting.png" /></p>
+<h4 id="example-2-execution-updating-tenant-settings">Example 2: Execution — Updating Tenant Settings<a class="headerlink" href="#example-2-execution-updating-tenant-settings" title="Permanent link">&para;</a></h4>
+<p>Rather than looking up the correct parameters for environment creation restrictions, describe the policy change you want to deploy:</p>
+<pre class="highlight"><code class="language-text">Update my tenant to restrict developer environment creation to admins only
+</code></pre>
+
+<p>This will give you an output like this:</p>
+<p><img alt="Restrict developer environment creation to admins only" src="../../../special-ops/pac-cli-mcp/assets/restrict-developer-environments-to-admins-only.png" /></p>
+<p>GitHub Copilot will execute the appropriate CLI commands on your behalf — making Power Platform administration accessible to operatives who may not be fluent in command-line interfaces while still leveraging the full firepower of the CLI tools.</p>
+<h3 id="get-strategic-advice-on-tenant-settings">💡 Get strategic advice on tenant settings<a class="headerlink" href="#get-strategic-advice-on-tenant-settings" title="Permanent link">&para;</a></h3>
+<p>While updating individual tenant settings one at a time can be useful for learning the ropes, the real power of combining Power Platform CLI with AI comes when you need to develop comprehensive governance strategies for your organization or clients. Instead of manually researching best practices across dozens of intel sources, you can leverage AI to analyze your current tenant configuration and produce a strategic roadmap.</p>
+<p>Ask GitHub Copilot to give you a detailed battle plan on how to enforce Power Platform best practices across your organization. GitHub Copilot can analyze your current settings, identify vulnerabilities, and provide a phased implementation plan spanning the upcoming weeks and months. This approach transforms tenant management from reactive patching into proactive governance strategy.</p>
+<p>Try this prompt — and watch your AI handler go to work:</p>
+<pre class="highlight"><code class="language-text">Analyze my current Power Platform tenant settings and provide a strategic governance improvement plan. Please provide:
+
+1. An assessment of my current tenant configuration against Microsoft's recommended best practices
+2. A prioritized list of settings that should be updated for better security, governance, and user experience  
+3. A phased implementation roadmap for the next 3-6 months with:
+   - Priority levels (Critical/High/Medium/Low) for each change
+   - Risk assessment and business impact for each setting
+   - Recommended implementation sequence
+   - Communication considerations for stakeholders
+4. Specific CLI commands I can use to implement each recommended change
+5. Key monitoring points to track after implementation
+
+Focus on enterprise governance, security compliance, and developer productivity optimization. Provide the plan as structured guidance rather than creating files or executing commands.
+</code></pre>
+
+<h3 id="field-report-tenant-analysis-results">📊 Field Report: Tenant Analysis Results<a class="headerlink" href="#field-report-tenant-analysis-results" title="Permanent link">&para;</a></h3>
+<p>When we executed this comprehensive prompt against a live Power Platform tenant, GitHub Copilot generated a detailed strategic governance improvement plan. The complete field report has been saved as a markdown document that you can review: <strong><a href="./power-platform-plan/index.html">View the Power Platform Governance Plan</a></strong>.</p>
+<p>This field report demonstrates the operational value of combining Power Platform CLI with AI assistance:</p>
+<ul>
+<li><strong>Full Reconnaissance</strong>: Complete analysis of 16 environments and dozens of tenant settings</li>
+<li><strong>Prioritized Targets</strong>: Critical, High, Medium, and Low priority changes with specific timelines</li>
+<li><strong>Implementation Roadmap</strong>: 4-phase campaign spanning 3-6 months with stakeholder communication plans</li>
+<li><strong>Ready-to-Execute Commands</strong>: Specific CLI commands for each recommended change</li>
+<li><strong>Monitoring Strategy</strong>: KPIs, success metrics, and ongoing governance tracking</li>
+</ul>
+<blockquote>
+<p>[!WARNING]
+While the generated plan may require refinement and validation against your specific organizational requirements, it provides a tactical foundation that would typically require hours of research, documentation review, and strategic planning. This demonstrates how AI can compress governance planning from days to minutes.</p>
+</blockquote>
+<h2 id="claim-your-completion-badge">🏅 Claim your completion badge<a class="headerlink" href="#claim-your-completion-badge" title="Permanent link">&para;</a></h2>
+<!-- markdownlint-disable-next-line MD033 -->
+<p align="center"><img src="../../../special-ops/pac-cli-mcp/assets/CommandLine_Badge.png" alt="Command Line Badge" width="220" /></p>
+
+<p>Congrats, agent - mission accomplished! Now it's time to claim your badge.</p>
+<p>Simply submit the badge request form and answer all required questions:</p>
+<p><a href="https://aka.ms/agent-academy-special-ops/cli-mcp/form">https://aka.ms/agent-academy-special-ops/cli-mcp/form</a></p>
+<p>Once your submission is reviewed, you will receive an email from Global AI Community with instructions to claim your badge.</p>
+<blockquote>
+<p>[!TIP]
+If you do not see the email, check your spam or junk folder.</p>
+</blockquote>
+<h2 id="tactical-resources">📚 Tactical Resources<a class="headerlink" href="#tactical-resources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>🧪 <a href="./power-platform-plan/index.html">Power Platform Governance Plan Example</a> — Field report: strategic governance improvement plan generated using AI</li>
+<li>📖 <a href="https://code.visualstudio.com/docs/copilot/customization/mcp-servers">Adding an MCP server in Visual Studio Code</a></li>
+<li>📖 <a href="https://learn.microsoft.com/power-platform/developer/cli/introduction">Power Platform CLI Documentation</a></li>
+<li>📖 <a href="https://github.com/microsoft/powerplatform-build-tools/discussions/1182">GitHub Discussion: PAC CLI MCP Preview</a></li>
+</ul>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/special-ops/pac-cli-mcp" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

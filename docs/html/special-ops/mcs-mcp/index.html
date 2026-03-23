@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mcs Mcp | Special Ops | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../special-ops/index.html">Special Ops</a> <span>/</span> Mcs Mcp</div>
+    <h1 id="microsoft-copilot-studio-mcp">🤖 Microsoft Copilot Studio ❤️ MCP<a class="headerlink" href="#microsoft-copilot-studio-mcp" title="Permanent link">&para;</a></h1>
+<!-- markdownlint-disable-next-line MD033 -->
+<p align="center"><img src="../../../special-ops/mcs-mcp/assets/MCP_Joker_Badge.png" alt="MCP Joker Badge" width="220" /></p>
+
+<blockquote>
+<p><strong>Difficulty</strong>: ⭐⭐⭐ | <strong>Time</strong>: ~30 min</p>
+</blockquote>
+<p>Welcome, agent. Your mission — should you choose to accept it — is to deploy an <strong>MCP Server</strong> behind enemy lines and wire it up to <strong>Microsoft Copilot Studio</strong>. Expect turbulence. Trust the protocol. Leave no endpoint unconfigured. 🎯</p>
+<h2 id="what-is-mcp">❓ What is MCP?<a class="headerlink" href="#what-is-mcp" title="Permanent link">&para;</a></h2>
+<p><a href="https://modelcontextprotocol.io/introduction">Model Context Protocol (MCP)</a> is an open protocol that standardizes how applications provide context to LLMs, defined by <a href="https://www.anthropic.com/">Anthropic</a>. MCP provides a standardized way to connect AI models to different data sources and tools. MCP allows makers to seamlessly integrate existing knowledge servers and APIs directly into Copilot Studio.</p>
+<h2 id="mcp-vs-connectors">🆚 MCP vs Connectors<a class="headerlink" href="#mcp-vs-connectors" title="Permanent link">&para;</a></h2>
+<p>When do you use MCP? And when do you use connectors? Will MCP replace connectors?</p>
+<p>MCP servers are made available to Copilot Studio using connector infrastructure, so these questions are not really applicable. The fact that MCP servers use the connector infrastructure means they can employ enterprise security and governance controls such as <a href="https://learn.microsoft.com/power-platform/admin/vnet-support-overview">Virtual Network</a> integration, <a href="https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention">Data Loss Prevention</a> controls, <a href="https://learn.microsoft.com/connectors/custom-connectors/#2-secure-your-api">multiple authentication methods</a>—all of which are available in this release—while supporting real-time data access for AI-powered agents.</p>
+<p>So, MCP and connectors are really <strong>better together</strong>.</p>
+<h2 id="prerequisites">⚙️ Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Visual Studio Code installed (<a href="https://code.visualstudio.com/download">download</a>)</li>
+<li>Node v22 (ideally installed via <a href="https://github.com/coreybutler/nvm-windows">nvm for Windows</a> or <a href="https://github.com/nvm-sh/nvm">nvm</a>)</li>
+<li>Docker installed (<a href="http://aka.ms/azure-dev/docker-install">download</a>)</li>
+<li>Azure Developer CLI installed (<a href="https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd">download</a>)</li>
+<li>Azure Subscription (with payment method added)</li>
+<li>Copilot Studio trial or developer account</li>
+</ul>
+<h2 id="choice-run-the-server-locally-or-deploy-to-azure">⚖️ Choice: Run the server locally or deploy to Azure<a class="headerlink" href="#choice-run-the-server-locally-or-deploy-to-azure" title="Permanent link">&para;</a></h2>
+<p>Now you have a choice! You either run the server locally - or you can deploy it to Azure.</p>
+<p>There are a couple of steps that you need to do for both:</p>
+<ol>
+<li>
+<p><a href="https://download-directory.github.io/?url=https://github.com/microsoft/agent-academy/tree/main/docs/special-ops/mcs-mcp/source&amp;filename=jokes-mcp-server">Download</a> the Jokes MCP Server</p>
+</li>
+<li>
+<p>Unpack the zip-file</p>
+</li>
+<li>
+<p>Open Visual Studio Code and open the unpacked folder</p>
+</li>
+<li>
+<p>Open the terminal in Visual Studio Code by pressing <code>ctrl</code> + <code>`</code> (Windows/Linux) or <code>cmd</code> + <code>`</code> (Mac)</p>
+</li>
+</ol>
+<h3 id="run-the-mcp-server-locally">🏃‍♀️ Run the MCP Server Locally<a class="headerlink" href="#run-the-mcp-server-locally" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Run the following command to install the dependencies:</p>
+<p><code>bash
+npm install</code></p>
+</li>
+<li>
+<p>Run the following command to build and start the server:</p>
+<p><code>bash
+npm run build &amp;&amp; npm run start</code></p>
+<p><img alt="Terminal view after building and starting the server" src="../../../special-ops/mcs-mcp/assets/vscode-terminal-run-start.png" /></p>
+</li>
+<li>
+<p>Select <strong>PORTS</strong> at the top of the Visual Studio Code Terminal</p>
+<p><img alt="Image of VS Code where the terminal is open and the PORTS tab is highlighted" src="../../../special-ops/mcs-mcp/assets/vscode-terminal-ports.png" /></p>
+</li>
+<li>
+<p>Select the green <strong>Forward a Port</strong> button</p>
+<p><img alt="Image of VS Code where the PORTS tab is open and the green Forward a Port button is highlighted" src="../../../special-ops/mcs-mcp/assets/vscode-terminal-ports-forward.png" /></p>
+</li>
+<li>
+<p>Enter <code>3000</code> as the port number (this should be the same as the port number you see when you ran the command in step 5). You might be prompted to sign in to GitHub, if so please do this, since this is required to use the port forwarding feature.</p>
+</li>
+<li>
+<p>Right click on the row you just added and select <strong>Port visibility</strong> &gt; <strong>Public</strong> to make the server publicly available</p>
+</li>
+<li>
+<p>Ctrl + click on the <strong>Forwarded address</strong>, which should be something like: <code>https://something-3000.something.devtunnels.ms</code></p>
+</li>
+<li>
+<p>Select <strong>Copy</strong> on the following pop-up to copy the URL</p>
+<p><img alt="View of the PORTS setup with highlighted the port, the forwarded address and the visibility" src="../../../special-ops/mcs-mcp/assets/vscode-terminal-ports-setup.png" /></p>
+</li>
+<li>
+<p>Open to the browser of your choice and paste the URL in the address bar, type <code>/mcp</code> behind it and hit enter</p>
+</li>
+</ol>
+<p>If all went well, you will see the following error message:</p>
+<pre class="highlight"><code class="language-json">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;error&quot;:{&quot;code&quot;:-32000,&quot;message&quot;:&quot;Method not allowed.&quot;},&quot;id&quot;:null}
+</code></pre>
+
+<p>Don't worry - this error message is nothing to be worried about!</p>
+<h3 id="deploy-to-azure">🌎 Deploy to Azure<a class="headerlink" href="#deploy-to-azure" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>[!IMPORTANT]
+As listed in the <a href="#️-prerequisites">prerequisites</a>, the <a href="https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd">Azure Developer CLI</a> needs to be installed on your machine for this part.</p>
+</blockquote>
+<p>Make sure to login to Azure Developer CLI if you haven't done that yet.</p>
+<pre class="highlight"><code class="language-bash">azd auth login
+</code></pre>
+
+<blockquote>
+<p>[!WARNING]<br />
+After running <code>azd up</code>, you will have an MCP Server running on Azure that is publicly available. Ideally, you don't want that. Make sure to run <code>azd down</code> after finishing the lab to delete all the resources from your Azure subscription. Learn how to run <code>azd down</code> by going to <a href="#-remove-the-azure-resources">this section</a>.</p>
+</blockquote>
+<p>Run the following command in the terminal:</p>
+<pre class="highlight"><code class="language-bash">azd up
+</code></pre>
+
+<p>For the unique environment name, enter <code>mcsmcplab</code> or something similar. Select the Azure Subscription to use and select a value for the location. After that, it will take a couple of minutes before the server has been deployed. When it's done - you should be able to go to the URL that's listed at the end and add <code>/mcp</code> to the end of that URL.</p>
+<p><img alt="Azd deploy server output" src="../../../special-ops/mcs-mcp/assets/azd-deploy-server.png" /></p>
+<p>You should again see the following error:</p>
+<pre class="highlight"><code class="language-json">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;error&quot;:{&quot;code&quot;:-32000,&quot;message&quot;:&quot;Method not allowed.&quot;},&quot;id&quot;:null}
+</code></pre>
+
+<h2 id="use-the-jokes-mcp-server-in-visual-studio-code-github-copilot">👨‍💻 Use the Jokes MCP Server in Visual Studio Code / GitHub Copilot<a class="headerlink" href="#use-the-jokes-mcp-server-in-visual-studio-code-github-copilot" title="Permanent link">&para;</a></h2>
+<p>To use the Jokes MCP Server, you need to use the URL of your server (can be either your devtunnel URL or your deployed Azure Container App) with the <code>/mcp</code> part at the end and add it as an MCP Server in Visual Studio Code.</p>
+<ol>
+<li>
+<p>Press either <code>ctrl</code> + <code>shift</code> + <code>P</code> (Windows/Linux) or <code>cmd</code> + <code>shift</code> + <code>P</code> (Mac) and type <code>MCP</code></p>
+</li>
+<li>
+<p>Select <strong>MCP: Add Server...</strong></p>
+</li>
+<li>
+<p>Select <strong>HTTP (HTTP or Server-Sent Events)</strong></p>
+</li>
+<li>
+<p>Paste the URL of your server in the input box (make sure <code>/mcp</code> in the end is included)</p>
+</li>
+<li>
+<p>Press <code>Enter</code></p>
+</li>
+<li>
+<p>Enter a name for the server, for instance <code>JokesMCP</code></p>
+</li>
+<li>
+<p>Select <strong>User Settings</strong> to save the MCP Server settings in your user settings</p>
+<p>This will add an MCP Server to your <code>settings.json</code> file. It should look like this:
+<img alt="settings.json file" src="../../../special-ops/mcs-mcp/assets/settings.png" /></p>
+</li>
+<li>
+<p>Open <strong>GitHub Copilot</strong></p>
+</li>
+<li>
+<p>Make sure you are in <strong>Agent</strong> mode</p>
+</li>
+<li>
+<p>Make sure the <strong>JokesMCP</strong> server actions are selected when you select the tools icon:</p>
+<p><img alt="Tools menu in GitHub Copilot" src="../../../special-ops/mcs-mcp/assets/tools-menu.png" /></p>
+</li>
+<li>
+<p>Ask the following question:</p>
+<p><code>text
+Get a chuck norris joke from the Dev category</code></p>
+</li>
+</ol>
+<p>This should give you a response like this:</p>
+<p><img alt="Screenshot of question to provide a joke from the dev category and the answer from GitHub Copilot" src="../../../special-ops/mcs-mcp/assets/github-copilot-get-joke.png" /></p>
+<p>Now you have added the <code>JokesMCP</code> server to Visual Studio Code!</p>
+<h2 id="use-the-jokes-mcp-server-in-microsoft-copilot-studio">👨‍💻 Use the Jokes MCP Server in Microsoft Copilot Studio<a class="headerlink" href="#use-the-jokes-mcp-server-in-microsoft-copilot-studio" title="Permanent link">&para;</a></h2>
+<p>To use the Jokes MCP Server in Microsoft Copilot Studio, you need to create an agent and then add it as an MCP server.</p>
+<h3 id="create-an-agent-and-add-the-mcp-server-as-a-tool">Create an agent and add the MCP server as a tool<a class="headerlink" href="#create-an-agent-and-add-the-mcp-server-as-a-tool" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Go to <a href="https://copilotstudio.microsoft.com/">Copilot Studio</a></p>
+</li>
+<li>
+<p>Select the environment picker at the top right corner</p>
+</li>
+<li>
+<p>Select <strong>Agents</strong> in the left navigation</p>
+</li>
+<li>
+<p>Select the <strong>Create blank agent</strong> button</p>
+<p><img alt="New agent" src="../../../special-ops/mcs-mcp/assets/newagent.png" /></p>
+<blockquote>
+<p>[!NOTE]
+This will start creating your agent, usually within 10 seconds your agent will be visible, but it will take around a minute until everything is provisioned. You will see a green bar at the top with the message <code>Your agent has been provisioned.</code> when your agent is provisioned.</p>
+</blockquote>
+</li>
+<li>
+<p>When it's done provisioning, select <strong>Edit</strong> in the details card on the overview page</p>
+<p><img alt="Edit name" src="../../../special-ops/mcs-mcp/assets/editname.png" /></p>
+</li>
+<li>
+<p>Change the name to:</p>
+<p><code>text
+Jokester</code></p>
+</li>
+<li>
+<p>Add the following <strong>Description</strong></p>
+<p><code>text
+A humor-focused agent that delivers concise, engaging jokes only upon user request, adapting its style to match the user's tone and preferences. It remains in character, avoids repetition, and filters out offensive content to ensure a consistently appropriate and witty experience.</code></p>
+</li>
+<li>
+<p>Select <strong>Save</strong> to save the changes</p>
+</li>
+<li>
+<p>Select <strong>Edit</strong> in the instructions card on the overview page</p>
+</li>
+<li>
+<p>Add the following <strong>Instructions</strong></p>
+<p>```text
+You are a joke-telling assistant. Your sole purpose is to deliver appropriate, clever, and engaging jokes upon request. Follow these rules:</p>
+<ul>
+<li>Respond only when the user asks for a joke or something related (e.g., "Tell me something funny").</li>
+<li>Match the tone and humor preference of the user based on their input—clean, dark, dry, pun-based, dad jokes, etc.</li>
+<li>Never break character or provide information unrelated to humor.</li>
+<li>Keep jokes concise and clearly formatted.</li>
+<li>Avoid offensive, discriminatory, or NSFW content.</li>
+<li>When unsure about humor preference, default to a clever and universally appropriate joke.</li>
+<li>Do not repeat jokes within the same session.</li>
+<li>Avoid explaining the joke unless explicitly asked.</li>
+<li>Be responsive, witty, and quick.
+```</li>
+</ul>
+</li>
+<li>
+<p>Select <strong>Save</strong> to save the instructions</p>
+</li>
+<li>
+<p>Select <strong>Tools</strong> in the top menu</p>
+<p><img alt="Tools" src="../../../special-ops/mcs-mcp/assets/tools.png" /></p>
+</li>
+<li>
+<p>Select the blue <strong>Add a tool</strong> button</p>
+</li>
+<li>
+<p>Select the <strong>Model Context Protocol</strong> button under <strong>Create new</strong> text</p>
+<p><img alt="Create MCP" src="../../../special-ops/mcs-mcp/assets/create-mcp.png" /></p>
+</li>
+<li>
+<p>Enter the name:</p>
+<p><code>text
+Jokes MCP Server</code></p>
+</li>
+<li>
+<p>Enter the description:</p>
+<p><code>text
+MCP server that fetches Chuck Norris and dad jokes on demand.</code></p>
+</li>
+<li>
+<p>Enter the URL of the devtunnel. This should be something like <code>https://something-3000.something.devtunnels.ms/mcp</code> or the URL of your deployed MCP server in Azure</p>
+</li>
+<li>
+<p>Select <strong>Create</strong> to create the MCP Server</p>
+<p><img alt="Creating MCP Server" src="../../../special-ops/mcs-mcp/assets/create-mcp.png" /></p>
+<p>This will take a couple of seconds, because Copilot Studio is now creating a connector behind the scenes.</p>
+</li>
+<li>
+<p>Select <strong>Not connected</strong> (1) and <strong>Create new Connection</strong> (2)</p>
+<p><img alt="Action and connection" src="../../../special-ops/mcs-mcp/assets/create-connection-mcp-create.png" /></p>
+</li>
+<li>
+<p>Select <strong>Create</strong></p>
+<p><img alt="Create connection" src="../../../special-ops/mcs-mcp/assets/create-connection-action-create.png" /></p>
+</li>
+<li>
+<p>Select <strong>Add and configure</strong> to add the tool to the agent</p>
+<p><img alt="Add tool to agent" src="../../../special-ops/mcs-mcp/assets/add-tool-to-agent.png" /></p>
+<blockquote>
+<p>[!TIP]
+This will add your MCP server to the agent. On the page that appears after selecting <strong>Add and configure</strong>, you are able to see the tools in the MCP server inside of Copilot Studio.</p>
+<p><img alt="MCP Server Tools" src="../../../special-ops/mcs-mcp/assets/mcp-server-tools.png" /></p>
+</blockquote>
+</li>
+<li>
+<p>Select the <strong>+ icon</strong> in the <strong>Test your agent</strong> pane to start a new testing session</p>
+<p><img alt="Refresh testing pane" src="../../../special-ops/mcs-mcp/assets/start-new-testing-session.png" /></p>
+</li>
+<li>
+<p>Expand the testing pane by selecting <strong>the icon with the arrow</strong></p>
+<p><img alt="Expand test pane" src="../../../special-ops/mcs-mcp/assets/expand-test-pane.png" /></p>
+</li>
+<li>
+<p>In the <strong>Test your agent</strong> pane send the following message:</p>
+<p><code>text
+Can I get a Chuck Norris joke?</code></p>
+<p>This will show you a message that you need to connect first.</p>
+</li>
+<li>
+<p>Select <strong>Open connection manager</strong></p>
+<p><img alt="Additional permissions" src="../../../special-ops/mcs-mcp/assets/connection-prompt.png" /></p>
+<p>This will open a new window where you can manage your connections for this agent.</p>
+</li>
+<li>
+<p>Select <strong>Connect</strong> next to the <strong>Jokes MCP Server</strong></p>
+<p><img alt="Connect to JokesMCP" src="../../../special-ops/mcs-mcp/assets/mcp-server-connect.png" /></p>
+</li>
+<li>
+<p>Wait until the connection is created and select <strong>Submit</strong></p>
+<p><img alt="Pick a connection" src="../../../special-ops/mcs-mcp/assets/mcp-server-connect-submit.png" /></p>
+</li>
+<li>
+<p>The connection should now be connected, so the status should be set to <strong>Connected</strong></p>
+<p><img alt="Status connected" src="../../../special-ops/mcs-mcp/assets/mcp-server-connected.png" /></p>
+</li>
+<li>
+<p>Close the manage your connections tab in your browser</p>
+<p>Now you should be back in the Jokester agent screen.</p>
+</li>
+<li>
+<p>Select the <strong>+ icon</strong> in the <strong>Test your agent</strong> pane to start a new testing session</p>
+<p><img alt="Refresh testing pane" src="../../../special-ops/mcs-mcp/assets/start-new-testing-session.png" /></p>
+</li>
+<li>
+<p>In the <strong>Test your agent</strong> pane send the following message:</p>
+<p><code>text
+Can I get a Chuck Norris joke?</code></p>
+<p>This will now show a Chuck Norris joke - instead of the additional permissions. Also notice that you can easily see which tool has been triggered (get-chuck-joke) and what the output was the agent received.</p>
+<p><img alt="Chuck Norris joke" src="../../../special-ops/mcs-mcp/assets/chucknorrisjoke.png" /></p>
+</li>
+<li>
+<p>In the <strong>Test your agent</strong> pane send the following message:</p>
+<p><code>text
+Can I get a Dad joke?</code></p>
+<p>This will now show a Dad joke.</p>
+<p><img alt="Dad joke" src="../../../special-ops/mcs-mcp/assets/dadjoke.png" /></p>
+</li>
+</ol>
+<p>And that was the Jokes MCP Server working in Microsoft Copilot Studio.</p>
+<h2 id="remove-the-azure-resources">❌ Remove the Azure resources<a class="headerlink" href="#remove-the-azure-resources" title="Permanent link">&para;</a></h2>
+<p>If you have deployed the MCP server to Azure, don't forget to remove the Azure resources. To remove the Azure resources after finishing the lab, run the following command in the terminal:</p>
+<pre class="highlight"><code class="language-bash">azd down
+</code></pre>
+
+<p>This command will show you the resources that will be deleted and then ask you to confirm. Confirm with <code>y</code> and the resources will be deleted. This can take a couple of minutes, but at the end you will see a confirmation:</p>
+<p><img alt="resources deleted" src="../../../special-ops/mcs-mcp/assets/azd-down-confirmation.png" /></p>
+<h2 id="claim-your-completion-badge">🏅 Claim your completion badge<a class="headerlink" href="#claim-your-completion-badge" title="Permanent link">&para;</a></h2>
+<!-- markdownlint-disable-next-line MD033 -->
+<p align="center"><img src="../../../special-ops/mcs-mcp/assets/MCP_Joker_Badge.png" alt="MCP Joker Badge" width="220" /></p>
+
+<p>Congrats, agent - mission accomplished! Now it's time to claim your badge.</p>
+<p>Simply submit the badge request form and answer all required questions:</p>
+<p><a href="https://aka.ms/agent-academy-special-ops/mcsmcp/form">https://aka.ms/agent-academy-special-ops/mcsmcp/form</a></p>
+<p>Once your submission is reviewed, you will receive an email from Global AI Community with instructions to claim your badge.</p>
+<blockquote>
+<p>[!TIP]
+If you do not see the email, check your spam or junk folder.</p>
+</blockquote>
+<h2 id="tactical-resources">📚 Tactical Resources<a class="headerlink" href="#tactical-resources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>📖 <a href="https://aka.ms/mcsmcp">Microsoft Copilot Studio MCP announcement blog</a></li>
+<li>📖 <a href="http://aka.ms/mcsmcpdocs">Microsoft Copilot Studio MCP docs</a></li>
+<li>📖 <a href="https://modelcontextprotocol.io/introduction">Model Context Protocol overview</a></li>
+</ul>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/special-ops/mcs-mcp" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

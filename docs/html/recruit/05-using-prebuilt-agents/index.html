@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 05: Using Prebuilt Agents | Recruit | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../recruit/index.html">Recruit</a> <span>/</span> Module 05: Using Prebuilt Agents</div>
+    <h1 id="mission-05-using-a-pre-built-agent">🧰 Mission 05: Using a Pre-Built Agent<a class="headerlink" href="#mission-05-using-a-pre-built-agent" title="Permanent link">&para;</a></h1>
+<h2 id="codename-operation-safe-travels">🕵️‍♂️ CODENAME: <code>OPERATION SAFE TRAVELS</code><a class="headerlink" href="#codename-operation-safe-travels" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>⏱️ Operation Time Window:</strong> <code>~30 minutes</code></p>
+</blockquote>
+<p>🎥 <strong>Watch the Walkthrough</strong></p>
+<p><a href="https://www.youtube.com/watch?v=NmXsx8WjWuM" title="Watch the walkthrough on YouTube"><img alt="Pre-built agent video thumbnail" src="../../../recruit/05-using-prebuilt-agents/images/video-thumbnail.jpg" /></a></p>
+<h2 id="mission-brief">🎯 Mission Brief<a class="headerlink" href="#mission-brief" title="Permanent link">&para;</a></h2>
+<p>Welcome to your next mission in the Copilot Studio Agent Academy. You're about to explore the world of <strong>pre-built agents</strong>—intelligent, purpose-driven agents created by Microsoft to accelerate your deployment and reduce time to value.</p>
+<p>Rather than building from scratch, pre-built agents (also called <strong>agent templates</strong>) give you a head start by providing ready-to-use scenarios that you can customize and deploy in minutes.</p>
+<p>In this mission, you’ll deploy the <strong>Safe Travels</strong> agent—an agent that helps your users prepare for business travel, understand company policies, and streamline planning.</p>
+<h2 id="objectives">🧭 Objectives<a class="headerlink" href="#objectives" title="Permanent link">&para;</a></h2>
+<p>Your goals for this mission are:</p>
+<ol>
+<li>Understand what pre-built agents are and why they matter  </li>
+<li>Deploy the <strong>Safe Travels</strong> agent template  </li>
+<li>Customize the agent’s responses and content  </li>
+<li>Test and publish the agent  </li>
+</ol>
+<h2 id="what-are-pre-built-agents">🧠 What Are Pre-Built Agents?<a class="headerlink" href="#what-are-pre-built-agents" title="Permanent link">&para;</a></h2>
+<p>Pre-built agents are turnkey AI agents created by Microsoft that:</p>
+<ul>
+<li>Address common business needs (like travel, HR, IT support)</li>
+<li>Include fully functioning topics, trigger phrases, instructions and sample knowledge.</li>
+<li>Can be edited, extended, and grounded with your own data</li>
+</ul>
+<p>These agents are perfect for getting started quickly or learning how agents are structured.</p>
+<h2 id="lab-05-quickly-get-started-with-a-pre-built-agent">🧪 Lab 05: Quickly get started with a pre-built agent<a class="headerlink" href="#lab-05-quickly-get-started-with-a-pre-built-agent" title="Permanent link">&para;</a></h2>
+<p>We're now going to learn how to select a pre-built agent and customize it.</p>
+<p>We're going to stick with the example from earlier, where we're going to create a solution in the dedicated Copilot Studio environment to build our IT helpdesk agent in.</p>
+<p>Let's begin!</p>
+<h3 id="51-launch-copilot-studio">5.1 Launch Copilot Studio<a class="headerlink" href="#51-launch-copilot-studio" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Navigate to <a href="https://copilotstudio.microsoft.com">https://copilotstudio.microsoft.com</a></p>
+</li>
+<li>
+<p>Sign in with your Microsoft 365 work or school account</p>
+</li>
+</ol>
+<blockquote>
+<p>[!WARNING]
+You must be in a tenant where Copilot Studio is enabled. If you don’t see Copilot Studio, revisit <a href="../00-course-setup/index.html">Mission 00</a> to complete your setup.</p>
+</blockquote>
+<h3 id="52-choose-the-safe-travels-agent-template">5.2 Choose the Safe Travels Agent Template<a class="headerlink" href="#52-choose-the-safe-travels-agent-template" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>From the Copilot Studio homepage, click <strong>+ Create</strong>
+    <img alt="Create an agent" src="../../../recruit/05-using-prebuilt-agents/images/create.png" /></p>
+</li>
+<li>
+<p>Scroll down to the <strong>Start with an agent template</strong> section</p>
+</li>
+<li>
+<p>Find and select <strong>Safe Travels</strong></p>
+<p><img alt="Choose safe travels template" src="../../../recruit/05-using-prebuilt-agents/images/choose_template.png" /></p>
+</li>
+<li>
+<p>Notice that the template comes pre-loaded with a description, instructions and knowledge.</p>
+<p><img alt="Review the template" src="../../../recruit/05-using-prebuilt-agents/images/template-setup.png" /></p>
+</li>
+<li>
+<p>Click <strong>Create</strong></p>
+<p><img alt="Create an agent" src="../../../recruit/05-using-prebuilt-agents/images/create-agent-setup.png" /></p>
+</li>
+</ol>
+<p>This will create a new agent in your environment based on the Safe Travels configuration.</p>
+<h3 id="53-customize-the-agent">5.3 Customize the Agent<a class="headerlink" href="#53-customize-the-agent" title="Permanent link">&para;</a></h3>
+<p>Now that the agent is created, let’s tailor it to your organization:</p>
+<ol>
+<li>
+<p>Now we'll equip the agent with an additional knowledge source so it can answer questions about Europe travel. To do this, scroll down to the <strong>knowledge</strong> section and select <strong>Add knowledge</strong></p>
+<p><img alt="Add Knowledge" src="../../../recruit/05-using-prebuilt-agents/images/knowledge.png" /></p>
+</li>
+<li>
+<p>Select <strong>Public websites</strong></p>
+<p><img alt="Add a public website" src="../../../recruit/05-using-prebuilt-agents/images/public-website.png" /></p>
+</li>
+<li>
+<p>In the text input, paste <strong><a href="https://european-union.europa.eu/">https://european-union.europa.eu/</a></strong> and select <strong>Add</strong></p>
+<p><img alt="Add the website" src="../../../recruit/05-using-prebuilt-agents/images/paste-add.png" /></p>
+</li>
+<li>
+<p>Select <strong>Add to agent</strong></p>
+<p><img alt="Add to Agent" src="../../../recruit/05-using-prebuilt-agents/images/add-to-agent.png" /></p>
+</li>
+</ol>
+<h3 id="54-test-and-publish">5.4 Test and Publish<a class="headerlink" href="#54-test-and-publish" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Click <strong>Test</strong> in the top-right to launch the test window  </p>
+</li>
+<li>
+<p>Try phrases like:</p>
+<ul>
+<li><code>“Do I need a visa to travel from the US to Amsterdam?”</code></li>
+<li><code>“How long does it take to get a US Passport?”</code></li>
+<li><code>“Where is the closest US embassy in Valencia, Spain?”</code></li>
+</ul>
+</li>
+<li>
+<p>Confirm the agent responds with accurate and helpful information and observe the Activity Map to see where it retrieved the information.</p>
+<p><img alt="Add to Agent" src="../../../recruit/05-using-prebuilt-agents/images/response-passport.png" /></p>
+</li>
+<li>
+<p>When ready, click <strong>Publish</strong></p>
+<p><img alt="Add to Agent" src="../../../recruit/05-using-prebuilt-agents/images/publish-1.png" /></p>
+</li>
+<li>
+<p>Select <strong>Publish</strong> again in the dialog box
+    <img alt="Add to Agent" src="../../../recruit/05-using-prebuilt-agents/images/publish-2.png" /></p>
+</li>
+<li>
+<p>Optionally, add the agent to Microsoft Teams using the built-in <strong>Channels</strong> feature.</p>
+</li>
+</ol>
+<blockquote>
+<p>[!NOTE] 🧳 Bonus Objective
+Try grounding the Safe Travels agent with a SharePoint site or FAQ file to make it more relevant to your company’s travel policies.</p>
+</blockquote>
+<h2 id="mission-complete">✅ Mission Complete<a class="headerlink" href="#mission-complete" title="Permanent link">&para;</a></h2>
+<p>You've now successfully:</p>
+<ul>
+<li>Deployed a Microsoft pre-built agent  </li>
+<li>Customized the agent</li>
+<li>Tested and published your own version of the <strong>Safe Travels</strong> agent template</li>
+</ul>
+<p>⏭️ <a href="../06-create-agent-from-conversation/index.html">Move to <strong>Creating a custom agent from scratch</strong> lesson</a>.</p>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/recruit/05-using-prebuilt-agents" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

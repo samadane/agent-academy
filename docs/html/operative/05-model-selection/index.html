@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 05: Model Selection | Operative | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../operative/index.html">Operative</a> <span>/</span> Module 05: Model Selection</div>
+    <h1 id="understanding-agent-models-and-response-formatting">Understanding Agent Models and Response Formatting<a class="headerlink" href="#understanding-agent-models-and-response-formatting" title="Permanent link">&para;</a></h1>
+<h2 id="codename-operation-archetype">🕵️‍♂️ CODENAME: <code>OPERATION ARCHETYPE</code><a class="headerlink" href="#codename-operation-archetype" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>⏱️ Operation Time Window:</strong> <code>~45 minutes</code></p>
+</blockquote>
+<p><a href="https://youtu.be/c5rqNQt2Mmc?si=zrJ7nQYoto9UlHFj" title="Watch the walkthrough on YouTube"><img alt="Model-Selection" src="../../../operative/05-model-selection/assets/05-model-selection_Thumbnail_PlayButton.png" /></a></p>
+<h2 id="mission-brief">🎯 Mission Brief<a class="headerlink" href="#mission-brief" title="Permanent link">&para;</a></h2>
+<p>Welcome back, Agent. In <a href="../02-agent-instructions/index.html">Mission 02</a>, you learned how strong instructions shape agent behavior.</p>
+<p>Now it’s time to choose the brain.</p>
+<p>In <strong>Operation Archetype</strong>, you’ll learn how to select the right AI model for your agent and how to test model changes to see the impact on response quality, structure, and depth. Different models can respond faster or slower, be more concise or more detailed, and handle complex reasoning differently. You'll also learn about crafting response formats that resonate with users on a human level.</p>
+<p>By the end of this mission, you’ll be able to confidently choose a model based on your scenario and validate that choice by comparing results.</p>
+<h2 id="objectives">🔎 Objectives<a class="headerlink" href="#objectives" title="Permanent link">&para;</a></h2>
+<p>In this mission, you'll learn:</p>
+<ol>
+<li>How to understand and select the optimal AI model for your agent's use case</li>
+<li>How to compare different model capabilities and performance characteristics</li>
+<li>How to switch your agent’s model</li>
+<li>How to configure response formatting to enhance readability and user experience</li>
+<li>How to test and evaluate differences in output when you change models</li>
+</ol>
+<h2 id="what-is-the-agent-model">🤔 What is the Agent Model?<a class="headerlink" href="#what-is-the-agent-model" title="Permanent link">&para;</a></h2>
+<p>The <em>agent model</em> is the underlying generative AI engine powering your Copilot agent’s responses. Copilot Studio lets you select which model your agent uses, enabling you to leverage different strengths (speed, output quality, cost, etc.) depending on your scenario. The model you choose determines how your agent thinks and responds, for example, one model may respond faster, another may produce more detailed answers, while another might excel at complex reasoning.</p>
+<h3 id="why-it-matters">🎭 Why it matters<a class="headerlink" href="#why-it-matters" title="Permanent link">&para;</a></h3>
+<p>Selecting the appropriate model ensures your agent performs optimally for your use case. Each available model has distinct capabilities and specializations, so aligning the model with your requirements (such as quick replies vs. deep analysis) can improve user satisfaction and manage costs.</p>
+<h3 id="available-models">🪁 Available models<a class="headerlink" href="#available-models" title="Permanent link">&para;</a></h3>
+<p>Copilot Studio supports OpenAI models and Anthropic models. Each model will have a category tag and an availability tag.</p>
+<h4 id="model-use-categories">Model use categories<a class="headerlink" href="#model-use-categories" title="Permanent link">&para;</a></h4>
+<p>Different models are designed for specific tasks. Selecting the right model improves your agent’s performance. For instance, use a Deep model for complex decision-making or a General model for broad, conversational topics.</p>
+<p>The table below outlines model tags, their strengths, and key considerations - <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-select-agent-model#model-use-categories">source</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+<th>Strengths</th>
+<th>Latency</th>
+<th>Cost</th>
+<th>Reasoning depth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deep</strong></td>
+<td>Optimized for deliberate, multi-step reasoning and tool-supported workflows.</td>
+<td>Complex analytics, multi-hop reasoning, policy and contract analysis, troubleshooting with multi-system steps, and synthesis of long documents with citations</td>
+<td>Highest</td>
+<td>Highest</td>
+<td>Multi-step, tool-rich</td>
+</tr>
+<tr>
+<td><strong>Auto</strong></td>
+<td>Optimized for coverage across mixed workloads; routes queries dynamically.</td>
+<td>Helpdesk and employee agents with mixed intents, blending knowledge and actions, and tier‑0 customer support with unpredictable complexity</td>
+<td>Variable</td>
+<td>Variable</td>
+<td>Multi-step, tool-rich</td>
+</tr>
+<tr>
+<td><strong>General</strong></td>
+<td>Optimized for speed and cost on everyday chat and light grounding.</td>
+<td>Drafting, rewriting, summarizing, and translation, FAQ-style grounded answers, and simple action automation</td>
+<td>Lowest</td>
+<td>Lowest</td>
+<td>Shallow-to-moderate</td>
+</tr>
+</tbody>
+</table>
+<h4 id="model-availability">Model availability<a class="headerlink" href="#model-availability" title="Permanent link">&para;</a></h4>
+<p>Models are released in stages. You can explore cutting-edge options like Experimental or Preview models, or stick with a stable, fully tested Generally Available model.</p>
+<p>The table below explains the availability tags - <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-select-agent-model#model-use-categories">source</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Experimental</strong></td>
+<td>Used for experimentation, and not recommended for production use. Subject to preview terms, and can have limitations on availability and quality. See <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-select-agent-model#limitations-of-experimental-and-preview-models">Limitations of experimental and preview models.</a></td>
+</tr>
+<tr>
+<td><strong>Preview</strong></td>
+<td>Will eventually become a generally available model, but currently not recommended for production use. Subject to preview terms, and can have limitations on availability and quality. See <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-select-agent-model#limitations-of-experimental-and-preview-models">Limitations of experimental and preview models.</a></td>
+</tr>
+<tr>
+<td><strong>No tag</strong></td>
+<td>Generally available. You can use this model for scaled and production use. In most cases, generally available models have no limitations on availability and quality, but some might still have some limitations, like regional availability.</td>
+</tr>
+<tr>
+<td><strong>Default</strong></td>
+<td>The default model for all agents, and usually the best performing generally available model. The default model is periodically upgraded as new, more capable models become generally available. Agents also use the default model as a fallback if a selected model is turned off or unavailable.</td>
+</tr>
+<tr>
+<td><strong>Retired</strong></td>
+<td>When a new model becomes the default model, the old default model is retired. You can still use the retired model for up to one month after retirement. For more information, see <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-retired-model">Continue using a retired AI model</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>It's always a good idea to review the <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model#public-availability">list of public availability of models</a> supported by Copilot Studio.</p>
+<h4 id="openai-models">OpenAI models<a class="headerlink" href="#openai-models" title="Permanent link">&para;</a></h4>
+<p>AI capabilities evolve rapidly, and Copilot Studio keeps up by offering a range of Azure OpenAI models. As of 2025, the primary models to choose from include OpenAI's GPT-4.1, and the latest GPT-5 models. The following table summarizes the main choices and what each is best suited for:</p>
+<table>
+<thead>
+<tr>
+<th>Model Version</th>
+<th>Category</th>
+<th>Availability (United States)</th>
+<th>Key Strengths</th>
+<th>Ideal Use Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GPT-4.1</strong></td>
+<td>General</td>
+<td>Default</td>
+<td>Higher accuracy and reasoning than GPT-4o; excellent at complex text analysis (text-only model).</td>
+<td>Analyzing detailed documents (policies, reports); complex knowledge-base Q&A; scenarios where precision is critical.</td>
+</tr>
+<tr>
+<td><strong>GPT‑5 Chat</strong></td>
+<td>General</td>
+<td>GA</td>
+<td>Advanced conversational abilities with strong context retention; produces human-like dialogue.</td>
+<td>Employee self-service chatbots; IT/HR helpdesk assistants; interactive agents requiring natural, human-like responses.</td>
+</tr>
+<tr>
+<td><strong>GPT‑5 Auto</strong></td>
+<td>Auto</td>
+<td>Preview</td>
+<td>Optimized for orchestrating multi-step workflows; can automate actions across systems (not just chit-chat).</td>
+<td>End-to-end process automation (e.g. ticket creation to resolution); multi-step task sequences across apps; "digital project manager" scenarios.</td>
+</tr>
+<tr>
+<td><strong>GPT‑5 Reasoning</strong></td>
+<td>Deep</td>
+<td>Preview</td>
+<td>- Latest model optimized for complex reasoning (trained up to Oct 2024) - High scores in document understanding and response accuracy</td>
+<td>Advanced reasoning tasks where top-tier analytical capability is required (such as extensive planning, interpreting complex data). Again, use cautiously in testing since it’s a preview model.</td>
+</tr>
+<tr>
+<td><strong>GPT‑5.2 Chat</strong></td>
+<td>General</td>
+<td>Experimental</td>
+<td>Latest experimental conversational model with further improved context awareness; broad task proficiency.</td>
+<td>General-purpose Q&amp;A and dialogue tasks leveraging the newest model's capabilities; complex chatbot interactions where enhanced performance is beneficial.</td>
+</tr>
+<tr>
+<td><strong>GPT‑5.2 Reasoning</strong></td>
+<td>Deep</td>
+<td>Experimental</td>
+<td>Experimental top-tier reasoning model offering maximum depth and accuracy for complex tasks.</td>
+<td>Ultra-complex analytical queries or decision support requiring the highest precision (e.g. intricate strategic planning, high-stakes data analysis).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!WARNING]</p>
+<ul>
+<li>Experimental/preview models (like GPT-5 Auto) are accessible for testing new capabilities before they’re production-ready. They may have limited testing and higher variability in performance.</li>
+<li>They are not recommended for production use because of possible instability (variable quality, latency, or even time-outs). Always review any <em>Preview</em> model’s limitations and consider using them only in non-critical environments. Use them in <em>Sandbox</em> or <em>Developer</em> environments. If you do publish an agent with an experimental model, usage will still be billed at that model’s established rate.</li>
+</ul>
+</blockquote>
+<h4 id="anthropic-models-external">Anthropic models (external)<a class="headerlink" href="#anthropic-models-external" title="Permanent link">&para;</a></h4>
+<p>There are two Anthropic models available.</p>
+<ul>
+<li><strong>Claude Sonnet 4.5</strong> is Anthropic's newest, coding and agent-focused model.</li>
+<li><strong>Claude Opus 4.1</strong> is a reasoning-focused model.</li>
+</ul>
+<p>OpenAI remains as the default model for new agents in Copilot Studio and you have the flexibility in selecting either of these models.</p>
+<p>Both are available in Microsoft Copilot Studio as opt-in preview (Frontier Program) models rather than General Availability (GA), meaning they’re for early experimental use only. The table below compares their status, strengths, and ideal use cases in the Copilot Studio context:</p>
+<table>
+<thead>
+<tr>
+<th>Model Version</th>
+<th>Category</th>
+<th>Availability (United States)</th>
+<th>Key Strengths</th>
+<th>Ideal Use Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude Sonnet 4.5</strong></td>
+<td>General</td>
+<td>Preview</td>
+<td>Excels at code-related tasks and complex “agent” workflows; strong at tool use and step-by-step reasoning.</td>
+<td>Advanced software development assistance (code generation &amp; debugging); building multi-step autonomous agents; tasks requiring integration with external tools or systems.</td>
+</tr>
+<tr>
+<td><strong>Claude Opus 4.1</strong></td>
+<td>Deep</td>
+<td>Experimental</td>
+<td>Specialized for intensive analysis and structured problem-solving.</td>
+<td>In-depth data analysis and research projects; complex reasoning scenarios (e.g. compliance auditing, elaborate planning) where thoroughness is paramount.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!WARNING]</p>
+<ul>
+<li>It's important to note that these are external models. Anthropic models are hosted outside Microsoft and are subject to Anthropic terms and data handling, which need to be reviewed and accepted before makers can use them. These models are available before an official release so that you can get early access and <a href="https://community.powerplatform.com/forums/thread/?groupid=db8f53c2-767d-47d6-a1ae-fe4c828a6553">provide feedback</a>. Therefore, it is not recommended to use these models for Production purposes.</li>
+<li>Please note that you could also experience slowdowns or timeouts due to limited capacity and availability, and these models might not be supported in the future. Admins can control access to this feature (more of this soon as you progress from here!).</li>
+</ul>
+</blockquote>
+<h4 id="context-length-and-data-training">🔢 Context length and data training<a class="headerlink" href="#context-length-and-data-training" title="Permanent link">&para;</a></h4>
+<p>All the above models are capable with large context windows. For instance, GPT-4.1 supports up to 128K tokens of context. They are all trained on data up to mid-2024 (GPT-5 on slightly later data). This means they <em>know</em> information up to those cut-off dates, which is useful for understanding their knowledge limitations when they generate answers.</p>
+<h3 id="changing-and-updating-the-model-of-your-agent">🔧 Changing and updating the model of your agent<a class="headerlink" href="#changing-and-updating-the-model-of-your-agent" title="Permanent link">&para;</a></h3>
+<p>By default, a new Copilot agent starts on the GPT-4.1 model, which is optimized as a balanced choice for most scenarios.</p>
+<p>You can switch the agent’s primary model anytime via the agent’s <strong>Overview</strong> tab, using a simple dropdown to pick from available models in the <strong>Select your agent's model</strong> section.</p>
+<p><img alt="Agent models available" src="../../../operative/05-model-selection/assets/5.0_01_AgentModels.png" /></p>
+<p>This flexibility allows you to experiment with different models even after your agent is built. For example, switching to an experimental model to evaluate if it improves answer quality for your use case.</p>
+<h2 id="model-updates-and-retired-models">📶 Model updates and retired models<a class="headerlink" href="#model-updates-and-retired-models" title="Permanent link">&para;</a></h2>
+<p>Microsoft periodically upgrades the available models to newer versions. Notably, in December 2025, several models were made available in early release cycle environments:</p>
+<ul>
+<li>GPT-5.2 Chat</li>
+<li>GPT-5.2 Reasoning</li>
+</ul>
+<p>Agents that were running on GPT-5.1 were automatically moved to GPT-5.2. For more details, refer to the <a href="https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/11/available-today-gpt-5-2-in-microsoft-365-copilot/">announcement blog post</a>.</p>
+<blockquote>
+<p>[!NOTE]</p>
+<p>Refer to <a href="https://learn.microsoft.com/ai-builder/prompt-modelsettings#model-updates">Model updates</a> periodically to understand model updates made by Microsoft.</p>
+</blockquote>
+<p>If your agent was using the retired GPT-4o model, it would have been transparently moved to <strong>GPT-4.1</strong> which is the default OpenAI model.</p>
+<h3 id="why-might-you-continue-using-a-retired-model">🧶 Why might you continue using a "Retired" model?<a class="headerlink" href="#why-might-you-continue-using-a-retired-model" title="Permanent link">&para;</a></h3>
+<p>With AI model upgrades happening automatically, Copilot Studio provides a safety valve for continuity. You may have cases where you need to stick with the previous model for a short time, even after an upgrade.</p>
+<p>For example, to maintain compatibility, to meet compliance requirements, or simply because your solution’s behavior with the new model needs evaluation before fully switching over. Microsoft recognizes this and allows makers to continue using a retired model for up to <strong>30 days</strong> after an automatic upgrade.</p>
+<ul>
+<li>
+<p><strong>Compatibility</strong>: Perhaps the new model’s outputs differ in format or content. If your downstream systems or prompts expect the old model’s style, you might need time to adjust your logic. The grace period lets you run on the known model while you update and test your agent with the new model in a controlled way. You can make adjustments without disrupting users.</p>
+</li>
+<li>
+<p><strong>Compliance &amp; Data Policies</strong>: Some organizations have strict vetting for AI models. An experimental new model might not yet be approved for use, or it might handle data in a different way (for example, the new model might use data centres in different regions). If that’s a concern, an admin might decide to delay the switch until compliance checks are done.</p>
+</li>
+<li>
+<p><strong>Specific Business Needs</strong>: You might have a mission-critical event (product launch, demo) where stability is more important than getting new features quickly. Sticking with the older model ensures no surprises during that period.</p>
+</li>
+</ul>
+<h3 id="how-to-use-a-retired-model">🌳 How to use a retired model<a class="headerlink" href="#how-to-use-a-retired-model" title="Permanent link">&para;</a></h3>
+<p>On your agent’s <strong>Settings</strong> page, in the <strong>Model</strong> section in the <strong>Generative AI</strong> tab, there is a toggle option labeled <strong>"Continue using retired models"</strong>. This becomes available when a model update is rolled out.</p>
+<p><img alt="Setting for Continue using retired models" src="../../../operative/05-model-selection/assets/5.0_02_ContinueUsingRetiredModels.png" /></p>
+<p>If you switch this on, your agent will remain on the previous model version for that 30-day window. During that window, you can toggle between the old and new model to compare responses and gradually roll over. After 30 days, the old model is fully removed from service, so you should plan to move to the new model by then. In practice, this feature offers a buffer to support a smooth transition.</p>
+<h4 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h4>
+<p>Suppose your agent was using GPT-4o and it got upgraded to GPT-4.1. If you notice the AI's tone changed or it uses slightly different phrasing that doesn’t align with your established conversational style, you could toggle on “use retired model” to temporarily revert to GPT-4o.</p>
+<p>You then have a few weeks to update your prompts/instructions to suit GPT-4.1's style (maybe adding an instruction like “keep responses brief”) and test thoroughly. Test your agent on GPT-4.1 in a safe environment, and then disable the retired model toggle once confident. This way, your end users have a consistent experience during the transition.</p>
+<h2 id="admin-controls-for-ai-model-selection">🔐 Admin controls for AI model selection<a class="headerlink" href="#admin-controls-for-ai-model-selection" title="Permanent link">&para;</a></h2>
+<p>It’s worth noting that not every copilot environment allows all model choices by default. There are organization-level settings that tenant administrators control. This is especially relevant for experimental models. Organizations may want to restrict who can use preview AI models (since they might process data in non-standard ways or outside certain regions).</p>
+<p>Here are the key admin controls affecting which models a maker/developer can select for an agent:</p>
+<ul>
+<li><strong>Enable Anthropic as a Microsoft subprocessor subject to the above terms</strong>: An admin with the <strong>Global administrator</strong> role needs to enable the <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/connect-to-ai-subprocessor">Enable Anthropic as a Microsoft subprocessor subject to the above terms</a> setting in the Microsoft 365 Admin Center. If this setting is disabled, only OpenAI models will be available to select.</li>
+</ul>
+<p><img alt="AI providers operating as Microsoft subprocessors" src="../../../operative/05-model-selection/assets/5.0_05_AIProvidersOperatingAsMicrosoftSubProcessors.png" /></p>
+<p>An admin can also toggle whether external models are available in a given environment in the Power Platform admin center.</p>
+<p><img alt="Enable external model setting" src="../../../operative/05-model-selection/assets/5.0_03_EnableExternalModelsSetting.png" /></p>
+<ul>
+<li>
+<p><strong>Allow Preview (Experimental) models to be used in Copilot Studio environments</strong>: An admin can toggle whether preview and experimental AI models are available in a given environment. If this is turned <strong>off</strong>, makers/developers will only see generally-available models (like GPT-4.1) in the dropdown.</p>
+<p>To use GPT-5 or any future preview, the admin must turn this setting <strong>on</strong> for that specific environment.</p>
+</li>
+</ul>
+<p><img alt="Enable external model setting" src="../../../operative/05-model-selection/assets/5.0_06_EnablePreviewAndExperimentalAIModelsSetting.png" /></p>
+<ul>
+<li>
+<p><strong>Move data across regions</strong>: Because experimental models may not run in the same regional data centers as standard models, enabling them often requires allowing cross-region data movement. In the Power Platform admin center (environment settings), there is a setting called <strong>Move data across regions</strong>. This must be turned on by the admin if you want to permit experimental model usage. It acknowledges that data processed by these models may leave your organization's geographic boundaries.</p>
+<p>For example, if your environment is in <em>Europe</em> and an experimental model is only hosted in <em>US</em> datacenters, this setting needs to be enabled to let that data flow happen. If it’s disabled, Copilot won’t use those models.</p>
+</li>
+</ul>
+<p><img alt="Move data across regions settings" src="../../../operative/05-model-selection/assets/5.0_04_MoveDataAcrossRegions.png" /></p>
+<p>These admin settings ensure that <strong>organizations stay in control</strong> of sensitive aspects like data residency and feature stability. As a developer building an agent, if you find that the option for GPT-5 preview models are missing or you see a warning about generative AI not being available, it could be that your admin has disabled experimental models or hasn’t enabled cross-region data movement. In such cases, you’d need to contact your tenant admin to adjust the environment settings if experimental features are desired.</p>
+<p>For a quick reference, here’s a summary of the admin controls related to model selection:</p>
+<table>
+<thead>
+<tr>
+<th>Admin Setting</th>
+<th>Effect on Model selection</th>
+<th>Setting location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable Anthropic as a Microsoft subprocessor</strong></td>
+<td>When <strong>Enabled</strong>, users can connect to the Anthropic external models for agents built in Copilot Studio. When <strong>disabled</strong>, only OpenAI models are available.</td>
+<td>Microsoft 365 Admin Center</td>
+</tr>
+<tr>
+<td><strong>Allow Preview &amp; Experimental Models</strong></td>
+<td>When <strong>ON</strong>, makers can choose preview/experimental AI models (for example GPT-5 Chat) for their agents. When <strong>OFF</strong>, only production-ready models are available.</td>
+<td>Power Platform admin center</td>
+</tr>
+<tr>
+<td><strong>Move Data Across Regions</strong></td>
+<td>Required to be <strong>ON</strong> if experimental models are enabled. It permits data from the agent to be processed and stored outside the home region. If this is OFF, any model that would require cross-region data flow will be blocked, leading to the agent's generative AI features being unavailable. Managed in the Power Platform admin centre by a tenant administrator.</td>
+<td>Power Platform admin center</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!TIP]</p>
+<ul>
+<li>If you're an <strong>admin</strong> concerned about data compliance, disable the use of Anthropic models + keep the preview models off and cross-region data moving off.</li>
+<li>If you're a <strong>developer</strong> in a highly regulated industry environment, you may need to stick to General Availability (GA) models unless you get clearance to use preview models (OpenAI) or external preview models (Anthropic).</li>
+</ul>
+</blockquote>
+<h2 id="response-formatting">🔠 Response Formatting<a class="headerlink" href="#response-formatting" title="Permanent link">&para;</a></h2>
+<p>Once you’ve sorted out <em>what</em> your agent will say by picking the right model and providing good instructions, the next focus is <em>how</em> the answer should look when delivered to the user.</p>
+<p><strong>Response Formatting</strong> in Copilot Studio refers to defining the style and structure of the AI’s replies - such as whether text should be bold or italic, if links can be included, or if any dynamic content/expressions should be inserted.</p>
+<h3 id="why-response-formatting-matters">🖼️ Why Response Formatting matters<a class="headerlink" href="#why-response-formatting-matters" title="Permanent link">&para;</a></h3>
+<p>It’s all about readability and user experience. Even the most correct answer can confuse or frustrate a user if it’s a blob of unstructured text. By applying consistent formatting, you ensure key information stands out and the answer is easy to scan.</p>
+<p>For example,</p>
+<ul>
+<li><strong>bold</strong> text can highlight an important number or term</li>
+<li><strong>lists</strong> can break complex instructions into steps</li>
+<li><strong>hyperlinks</strong> can point the user to additional resources without overcrowding the answer</li>
+</ul>
+<p>Additionally, your brand’s style or tone should be reflected in formatting choices. For instance, a formal agent might avoid emojis and use bold text for emphasis, while a playful one might use italics to highlight lighthearted or humorous comments.</p>
+<p>In Copilot Studio’s generative answer node, you can allow or disallow certain formatting in the responses. Let’s go through what options exist and how to use them effectively.</p>
+<h2 id="available-formatting-options">🖌️ Available formatting options<a class="headerlink" href="#available-formatting-options" title="Permanent link">&para;</a></h2>
+<p>Copilot Studio generative answers support a subset of Markdown for rich text. Here are the main formatting elements you can leverage in the AI’s responses, and what they do:</p>
+<table>
+<thead>
+<tr>
+<th>Formatting Option</th>
+<th>Purpose and Effect</th>
+<th>Example Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bold</strong></td>
+<td>Makes important words or phrases stand out. Use bold to highlight key information or critical values.</td>
+<td><strong>"Your account balance is $1,250."</strong> - The amount is bold so it's immediately noticeable.</td>
+</tr>
+<tr>
+<td><em>Italics</em></td>
+<td>Adds subtle emphasis or denotes special terms. Commonly used for document titles, or to highlight a <em>phrase</em> in a softer way than bold.</td>
+<td><em>"Please provide additional details for verification."</em> - The words “additional details” are italicized to indicate a prompt or placeholder.</td>
+</tr>
+<tr>
+<td>Hyperlinks</td>
+<td>Inserts clickable links in the response text. Useful for directing users to external articles, internal knowledge base, or any detailed reference.</td>
+<td>"Refer to our <a href="https://www.microsoft.com/surface/business/warranty-protection-plans-and-support">Microsoft Surface Warranty and Protection Plans</a> for more details." - The text "Microsoft Surface Warranty and Protection Plans" is a hyperlink to the web page.</td>
+</tr>
+<tr>
+<td>Power Fx expressions</td>
+<td>Embeds dynamic content or logic-driven text in the response. Power Fx can pull in variables, do calculations, or enforce formatting (even with regex for validation). This allows parts of the answer to be determined by real-time data or conditions.</td>
+<td>"Today is <code>Text(Now(), "dddd, mmmm d, yyyy")</code>." - This uses a Power Fx formula to insert the current date in a long format, <code>Friday, October 3, 2025</code>. You could also use expressions to format numbers, or ensure an output meets a pattern (using regex).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!TIP]
+Always test your response formatting using the testing pane in Copilot Studio. Try out sample user questions. See if the agent's answer is coming through with the formatting you expect. If something is not right, such as the response shows markdown syntax in text instead of formatting it, you may need to adjust the instructions. Sometimes the model might not be sure it's allowed to use formatting and will "play safe" by showing the markdown syntax such as raw asterisks. Clarify in the formatting instructions and repeat testing till you're satisfied.</p>
+</blockquote>
+<h2 id="best-practices-for-formatting-responses">⭐ Best practices for formatting responses<a class="headerlink" href="#best-practices-for-formatting-responses" title="Permanent link">&para;</a></h2>
+<p>Now that we know what we <em>can</em> do, let’s talk about what we <em>should</em> do to make the AI’s answers clear and effective. Here are some best practices, aimed at developers crafting the agent’s behavior:</p>
+<ul>
+<li>
+<p><strong>Be consistent with style</strong>: Establish a consistent format for similar types of responses.</p>
+<p>For example, you might provide the following instructions: <code>Term in bold, followed by a colon, then the definition in regular text.</code></p>
+<p>Do that every time for a definition.</p>
+<p>Or if the agent is listing multiple options, always use a bulleted list rather than sometimes bullets, sometimes a paragraph.</p>
+<p>Consistency helps users quickly understand the structure of the answer. You can enforce this by specifying it in instructions: <code>"Always answer with bullet points when listing options."</code></p>
+</li>
+<li>
+<p><strong>Use emphasis sparingly but meaningfully</strong>: Apply <strong>bold</strong> to the most crucial information only - typically one or two words or a short phrase that the user should not miss. Avoid bolding entire paragraphs or large chunks, as that defeats the purpose.</p>
+<p>Use <em>italics</em> for secondary emphasis or to denote something like an example input or a note. For instance, italicizing error messages or user-provided text can differentiate it from the rest of the agent’s output.</p>
+</li>
+<li>
+<p><strong>Leverage lists for structure</strong>: When an answer contains multiple pieces of information or a step-by-step process, don’t bury it in a sentence. If it’s naturally a sequence, use a numbered list (1, 2, 3, …). If it’s an unordered collection, like features of a product, use bullet points.</p>
+</li>
+<li>
+<p><strong>Mind the tone along with format</strong>: The formatting should complement the agent’s tone. If your agent’s persona is very formal, you might avoid using exclamation marks or casual emphasis. If it’s friendly, maybe an occasional bold “Great choice!” is fine. The tone is primarily set by language, but formatting can amplify it. A friendly chatty agent might even use emoticons or emojis (if appropriate) - though use those sparingly and only if they fit the use case.</p>
+</li>
+<li>
+<p><strong>Check hyperlink texts</strong>: When including hyperlinks in answers, make sure the link text is descriptive of what it leads to. This not only looks more professional but also aids accessibility.</p>
+<p>For example, <code>"download the report here"</code> is not as good as <code>"download the Quarterly Report"</code> where <em>"Quarterly Report"</em> is the hyperlink. Ensure the URLs are correct and the user has permission to access them if they are internal sites.</p>
+</li>
+<li>
+<p><strong>Utilize Power Fx for dynamic formatting</strong>: A powerful aspect for developers is that you can combine the generative answer with Power Fx expressions to refine the output.</p>
+<p>For instance, suppose the initial response is <code>"Your order total is 1250 usd.”</code> You could use a Power Fx formula to format that number as US currency and replace <code>"usd"</code> with the dollar symbol, resulting in <code>"$1,250.00"</code>.</p>
+<p>You might do this with a formula like: <code>"$" &amp; Text(ThisItem.OrderTotal, "[$-en-US]#,##0.00")</code></p>
+<p>This formula ensures the number is formatted with commas and two decimal places, following US conventions.</p>
+<p>Similarly, if generative AI provides a date in an undesirable format, a Power Fx expression could re-format it. Essentially, you can post-process the AI’s text to enforce any strict patterns.</p>
+</li>
+<li>
+<p><strong>Aim for readability</strong>: After applying all the above, always put yourself in the user’s perspective and read the output. Is it easy to find the main point? Is the response unnecessarily long? Often, less is more. If the AI tends to be very verbose, consider instructing it to be concise or limiting the scope of answers.</p>
+<p>On the other hand, if the answer is too short or lacks detail, you might want to add instructions asking for more explanation or examples.</p>
+<p>The format can only do so much - the content quality must be there. A good balance is a short answer that addresses the query, followed by a hyperlink or an option to get more info. For instance, <code>"Your password was reset successfully. You will receive a confirmation email shortly. If you did not request this, please head to [https://support.example.com](https://support.microsoft.com)."</code> - This is clear, and the additional info (contact support) is given via a hyperlink rather than a big paragraph about what to do.</p>
+</li>
+</ul>
+<p>In summary, use formatting to enhance clarity, not distract. The user should be able to glance at the agent’s answer and grasp the needed information quickly. As a developer, utilize the <strong>Response Formatting</strong> in the <strong>Generative AI</strong> tab under the <strong>Settings</strong> of your agent to ensure the output is polished. Always test a variety of questions to see how the formatting holds up, and adjust your instructions as needed.</p>
+<h2 id="lab-05-model-selection-for-the-interview-agent">🧪 Lab 05 - Model selection for the Interview Agent<a class="headerlink" href="#lab-05-model-selection-for-the-interview-agent" title="Permanent link">&para;</a></h2>
+<p>In this lab, you’ll compare responses, including the formatting, from three different models by asking the same questions and observing differences in:</p>
+<pre class="highlight"><code> - Depth
+ - Structure
+ - Tone
+ - Specificity
+</code></pre>
+
+<h3 id="lab-51-response-formatting-of-the-interview-agent">Lab 5.1 - Response formatting of the Interview Agent<a class="headerlink" href="#lab-51-response-formatting-of-the-interview-agent" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>In the <strong>Interview Agent's Settings</strong>, scroll down to the <strong>Response formatting</strong> section to update the instructions. Use the following as the formatting instructions.</p>
+<p>```text
+For all agent responses to questions, follow these rules exactly:</p>
+<h1 id="dates">Dates<a class="headerlink" href="#dates" title="Permanent link">&para;</a></h1>
+<ul>
+<li>All dates MUST always be formatted as 'MMM dd, yyyy'. Example:  </li>
+</ul>
+<h1 id="resume-information">Resume information<a class="headerlink" href="#resume-information" title="Permanent link">&para;</a></h1>
+<ul>
+<li>For resume information, start with the Resume Number as the header in bold, followed by bullet points.</li>
+<li>All dates MUST always be formatted as 'MMM dd, yyyy'. Example:
+```</li>
+</ul>
+<p><img alt="Response formatting instructions of agent" src="../../../operative/05-model-selection/assets/5.1_01_SettingsResponses.png" /></p>
+</li>
+<li>
+<p>For the two date format examples in the instructions, we're going to add a Power Fx formula. Click after the first <code>Example:</code> and select the <strong>Power Fx</strong> icon. Copy and paste the following formula, then select <strong>Insert</strong>.</p>
+<p><code>text
+Text(DateTimeValue("2026-01-06T13:45:54Z"), "MMM dd, yyyy")</code></p>
+<p><img alt="Inserting a Power Fx formula" src="../../../operative/05-model-selection/assets/5.1_02_PowerFxFormula.png" /></p>
+</li>
+<li>
+<p>You'll see the formula added in the instructions for the first example. Repeat the same steps for the second <code>Example:</code> by copying and pasting the Power Fx formula, select <strong>Insert</strong> and select <strong>Save</strong> to save the response formatting settings.</p>
+<p><img alt="Power Fx formula added to response formatting instructions" src="../../../operative/05-model-selection/assets/5.1_03_PowerFxFormulasAdded.png" /></p>
+</li>
+<li>
+<p>Exit from <strong>Settings</strong>.</p>
+</li>
+</ol>
+<h3 id="lab-52-compare-model-responses-and-formatting">Lab 5.2 - Compare model responses and formatting<a class="headerlink" href="#lab-52-compare-model-responses-and-formatting" title="Permanent link">&para;</a></h3>
+<p>Let's compare the responses of the GPT-4.1 default model with the GPT-5 Chat preview model and the Claude Sonnet 4.5 experimental model.</p>
+<blockquote>
+<p>[!WARNING] Responses may differ across test sessions</p>
+<p>Each conversation in a test session can produce slightly different responses, since the selected generative AI model creates answers dynamically rather than returning fixed replies.</p>
+</blockquote>
+<ol>
+<li>
+<p>Start a new test session in the <strong>Interview Agent</strong> and enter the following question below. Use a <strong>Resume Number</strong> value from your existing active resumes in the <strong>Hiring Hub</strong> model-driven app.</p>
+<p><code>text
+Summarize the key qualifications, experience, and skills of the candidate whose resume is identified as R#####. Focus on education, work history, relevant skills, and any notable achievements or certifications.</code></p>
+<p><img alt="Enter first question for GPT-4.1 model" src="../../../operative/05-model-selection/assets/5.2_01_GPT4.1Model.png" /></p>
+<p>You can see the model is searching through the configured Dataverse knowledge sources that we set up in <a href="../03-multi-agent/index.md/#_3-2-1-create-the-connected-interview-agent">Mission 03: Multi-Agent Systems</a></p>
+</li>
+<li>
+<p>A summary of the resume will next be displayed. How did it align with our response formatting? We can see the output starts with the Resume Number in bold, followed by bullet points.</p>
+<p><img alt="Question 1 response for GPT-4.1  model" src="../../../operative/05-model-selection/assets/5.2_02_GPT4.1_FormatCheck.png" /></p>
+<p>It's also good to check the agent's response matches what's in the Dataverse resume row and the PDF file.</p>
+<p><img alt="Certifications returned by the model" src="../../../operative/05-model-selection/assets/5.2_02_GPT4.1_Question1Response.png" /></p>
+<p>The skills returned by the model are correct when reviewing the associated Resume file. We can also see that the certifications are correct when reviewing the associated Resume file. Great!</p>
+<p><img alt="Verify certifications in Resume file" src="../../../operative/05-model-selection/assets/5.2_02_GPT4.1_Question1ResponseCheck.png" /></p>
+</li>
+<li>
+<p>Next, we'll verify the date formatting is followed by the agent. Enter the question below.</p>
+<p><code>text
+When was the upload date?</code></p>
+<p><img alt="Question 2 response for GPT-4.1 model" src="../../../operative/05-model-selection/assets/5.2_04_GPT4.1_Question2Response.png" /></p>
+<p>You can see that the model did not correctly follow the date format.</p>
+</li>
+<li>
+<p>We'll ask another question for suggestions of interview questions to ask based on the evaluation criteria of a job role, and provide what the potential answers are. Enter the question below.</p>
+<p><code>text
+Can you provide suggestions of questions to ask in an interview for the Power Platform developer role (Job role number J1004) based on its associated evaluation criteria? Can you also please provide what the answers may be for each question?</code></p>
+<p>The returned response first lists the evaluation criteria for the Power Platform Developer role (defined by the Dataverse Job Role row). Each criterion includes a percentage weight. After the evaluation criteria, questions are listed for each criterion followed by a <code>Model Answer</code>. Notice how the answer is in <em>first person</em>, where it's outlining the expected answers from the candidate to the question asked.</p>
+<ul>
+<li>The response is organized under <strong>criteria</strong>, <strong>question</strong> and <strong>answer</strong><ul>
+<li><strong>Criteria</strong>:<ul>
+<li>This indicates the criteria evaluated</li>
+</ul>
+</li>
+<li><strong>Question</strong>:<ul>
+<li>The interview question being evaluated</li>
+</ul>
+</li>
+<li><strong>Model Answer</strong>:<ul>
+<li>This subsection lists points that the agent considers acceptable strong answers in a candidate's response.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><img alt="Question 3 response for GPT-4.1 model" src="../../../operative/05-model-selection/assets/5.2_05_GPT4.1_01_Question3Response.png" /></p>
+<p><img alt="Question 3 response for GPT-4.1 model" src="../../../operative/05-model-selection/assets/5.2_05_GPT4.1_02_Question3Response.png" /></p>
+</li>
+<li>
+<p>Let's now change the agent's model. In the <strong>Overview</strong> tab select the <strong>chevron</strong> icon and from the list of <strong>OpenAI</strong> models, select <strong>GPT-5 Chat</strong>.</p>
+<p>A confirmation message will appear shortly to inform you that the agent model has been updated. Let's now test the responses of this model by starting a new test session.</p>
+<p>Enter the following question below. Use a <strong>Resume Number</strong> value from your existing active resumes in the <strong>Hiring Hub</strong> model-driven app.</p>
+<p><code>text
+Summarize the key qualifications, experience, and skills of the candidate whose resume is identified as R#####. Focus on education, work history, relevant skills, and any notable achievements or certifications.</code></p>
+<p><img alt="Question 1 for GPT-5 Chat model" src="../../../operative/05-model-selection/assets/5.2_06_GPT5Model.png" /></p>
+</li>
+<li>
+<p>A response with the summarized resume is returned. Notice how the information returned is slightly different to the previous model's response and also provides a suggestion of how it can next be helpful.</p>
+<p><img alt="Question 1 response for GPT-5 Chat model" src="../../../operative/05-model-selection/assets/5.2_07_GPT5_01_Question1Response.png" /></p>
+<p><img alt="Question 1 response for GPT-5 Chat model" src="../../../operative/05-model-selection/assets/5.2_07_GPT5_02_Question1Response.png" />  </p>
+</li>
+<li>
+<p>We'll now check if this model follows the date format instructions better than the previous model. Enter the question below.</p>
+<p><code>text
+When was the upload date?</code></p>
+<p><img alt="Question 2 response for GPT-5 Chat model" src="../../../operative/05-model-selection/assets/5.2_08_GPT5_Question2Response.png" /></p>
+<p>You can see that the model correctly followed the date format this time.</p>
+</li>
+<li>
+<p>We'll ask the same third question for a list of interview questions based on the evaluation criteria of a job role, and provide what the potential answers are. Enter the question below.</p>
+<p><code>text
+Can you provide suggestions of questions to ask in an interview for the Power Platform developer role (Job role number J1004) based on its associated evaluation criteria? Can you also please provide what the answers may be for each question?</code></p>
+<p>Similar to the previous model, the returned response first lists the evaluation criteria for the Power Platform Developer role including the percentage weight but this time provides some type of explanation for the criterion. Again, questions are listed for each criterion followed by a <code>Model Answer</code>. Notice how the answer is in <em>first person</em>, where it's outlining the expected answers from the candidate to the question asked.</p>
+<p>The model similarly suggests interview questions by each criterion, and the potential answers a candidate can provide during the interview.</p>
+<p><img alt="Question 3 response for GPT-5 Chat model" src="../../../operative/05-model-selection/assets/5.2_09_GPT5_01_Question3Response.png" /></p>
+</li>
+<li>
+<p>The model also provides a suggestion of how it can tailor questions to a resume, and also includes a reference to the resume.</p>
+<p><img alt="Suggestions on how the model can next be helpful" src="../../../operative/05-model-selection/assets/5.2_09_GPT5_02_Question3Response.png" /></p>
+</li>
+<li>
+<p>Let's now change the agent's model to one of the external models.</p>
+<blockquote>
+<p>[!IMPORTANT]</p>
+<p>You need to make sure you have the settings enabled for <code>Allow Preview &amp; Experimental Models</code> and <code>Allow External Models</code> as <a href="index.md/#%F0%9F%94%90-admin-controls-for-ai-model-selection">outlined earlier</a> in this mission.</p>
+<p>If you don't have admin rights and cannot enable the settings, you can skip the hands-on steps for the remainder of this exercise.</p>
+</blockquote>
+<p>In the <strong>Overview</strong> tab select the <strong>chevron</strong> icon and from the list of <strong>Anthropic</strong> models, select <strong>Claude Sonnet 4.5 (Experimental)</strong>.</p>
+<p>A confirmation message will appear shortly to inform you that the agent model has been updated. Let's now test the responses of this model by starting a new test session.</p>
+</li>
+<li>
+<p>Enter the following question below. Use a <strong>Resume Number</strong> value from your existing active resumes in the <strong>Hiring Hub</strong> model-driven app.</p>
+<p><code>text
+Summarize the key qualifications, experience, and skills of the candidate whose resume is identified as R#####. Focus on education, work history, relevant skills, and any notable achievements or certifications.</code></p>
+<p><img alt="Question 1 for Claude Sonnet 4.5 model" src="../../../operative/05-model-selection/assets/5.2_10_ClaudeSonnet4.5Model.png" /></p>
+<p>We can also see the thought process of the model as it's generating its response.</p>
+<p><img alt="Thought process of the model" src="../../../operative/05-model-selection/assets/5.2_11_ThoughtProcess.png" /></p>
+</li>
+<li>
+<p>The response this time is more concise and we can see that a date was included in the summary, notice how the date format was correctly followed.</p>
+<p><img alt="Question 1 response for Claude Sonnet 4.5 model" src="../../../operative/05-model-selection/assets/5.2_12_Question1Response.png" /></p>
+</li>
+<li>
+<p>We'll still ask the same second question to verify that the date format is being correctly followed since we tested this with the two previous models.</p>
+<p><code>text
+When was the upload date?</code></p>
+<p><img alt="Question 2 response for Claude Sonnet 4.5 model" src="../../../operative/05-model-selection/assets/5.2_13_Question2Response.png" /></p>
+<p>You can see that the date format was correctly followed.</p>
+</li>
+<li>
+<p>Finally, we'll ask the same third question for a list of interview questions based on the evaluation criteria of a job role, and provide what the potential answers are. Enter the question below.</p>
+<p><code>text
+Can you provide suggestions of questions to ask in an interview for the Power Platform developer role (Job role number J1004) based on its associated evaluation criteria? Can you also please provide what the answers may be for each question?</code></p>
+<p>A response with the suggested list of interview questions is returned and grouped by the criteria outlined in the Job Role Dataverse row, and the potential answers a candidate can provide during the interview.</p>
+<p><img alt="Question 3 response for Claude Sonnet 4.5 model" src="../../../operative/05-model-selection/assets/5.2_14_01_Question3Response.png" /></p>
+<p><img alt="Question 3 response for Claude Sonnet 4.5 model" src="../../../operative/05-model-selection/assets/5.2_14_02_Question3Response.png" /></p>
+<p>And that's the end of this lab!</p>
+<blockquote>
+<p>[!NOTE] EXPLORE MODELS
+Try experimenting with different models. Some perform better at reasoning, others at creativity, and models like Anthropic excel at following detailed response instructions. That’s why it's worth testing multiple models to find the best fit for your specific scenario.</p>
+</blockquote>
+</li>
+</ol>
+<h2 id="mission-complete">✅ Mission Complete<a class="headerlink" href="#mission-complete" title="Permanent link">&para;</a></h2>
+<p>Congratulations! 👏🏻 Excellent work, Operative.</p>
+<p>You learned about response formatting, the strengths of different available models, and how those choices impact your agent's output. This enables the <strong>Interview Agent</strong> to be equipped in answering questions and inquiries using the power of the selected model.</p>
+<p>This is the end of <strong>Lab 05 - Understanding Agent Models</strong>, select the link below to move to the next mission.</p>
+<p>⏭️ Move to mission <a href="../06-ai-safety/index.html"><strong>AI Safety and Content Moderation</strong></a></p>
+<h2 id="tactical-resources">📚 Tactical Resources<a class="headerlink" href="#tactical-resources" title="Permanent link">&para;</a></h2>
+<p>📖 <a href="https://www.microsoft.com/microsoft-copilot/blog/copilot-studio/multi-agent-orchestration-maker-controls-and-more-microsoft-copilot-studio-announcements-at-microsoft-build-2025/#copilot-studio-enhancements">Multi-agent orchestration and more: Copilot Studio announcements</a></p>
+<p>📖 <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-select-external-response-model?WT.mc_id=power-188561-ebenitez">Choose an external model as the primary AI model</a></p>
+<p>📖 <a href="https://learn.microsoft.com/copilot/microsoft-365/connect-to-ai-models?WT.mc_id=power-188561-ebenitez">Connect to Anthropic's AI models</a></p>
+<p>📖 <a href="https://learn.microsoft.com/power-platform/admin/allow-llm-generative-responses?WT.mc_id=power-188561-ebenitez">Allow external large language models (LLMs) for generative responses</a></p>
+<p>📖 <a href="https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot?tabs=new#copilots-and-generative-ai-features-that-depend-on-data-movement-across-regions?WT.mc_id=power-188561-ebenitez">Move data across regions for Copilots and generative AI features</a></p>
+<p>📖 <a href="https://community.powerplatform.com/forums/thread/?groupid=db8f53c2-767d-47d6-a1ae-fe4c828a6553">Provide feedback on Anthropic models</a></p>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/operative/05-model-selection" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

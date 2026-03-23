@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms Learn Mcp | Special Ops | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../special-ops/index.html">Special Ops</a> <span>/</span> Ms Learn Mcp</div>
+    <h1 id="microsoft-learn-mcp-server">📚 Microsoft Learn MCP Server<a class="headerlink" href="#microsoft-learn-mcp-server" title="Permanent link">&para;</a></h1>
+<!-- markdownlint-disable-next-line MD033 -->
+<p align="center"><img src="../../../special-ops/ms-learn-mcp/assets/Academy_LearnMCP.png" alt="Microsoft Learn MCP Badge" width="220" /></p>
+
+<blockquote>
+<p><strong>Difficulty</strong>: ⭐ | <strong>Time</strong>: ~15 min</p>
+</blockquote>
+<p>Welcome, agent. Your mission — should you choose to accept it — is <strong>Operation Open Book</strong>: connect the <strong>Microsoft Learn Docs MCP Server</strong> to a Copilot Studio agent, giving it real-time access to the entire Microsoft Learn documentation library. No more agents responding with outdated or hallucinated product information. Your agent is about to become the most well-read operative in the field. 📖🎯</p>
+<h2 id="what-youll-build">What You'll Build<a class="headerlink" href="#what-youll-build" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A Copilot Studio agent connected to the hosted Microsoft Learn Docs MCP Server</li>
+<li>A working MCP connection that surfaces <code>microsoft_docs_search</code> and related tools to your agent</li>
+<li>An agent capable of accurately answering questions about any Microsoft product using live documentation</li>
+</ul>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Microsoft Copilot Studio trial or paid account. If you don't have an account, check out the <a href="https://microsoft.github.io/agent-academy/recruit/00-course-setup/">course setup</a> instructions to see how to get a free trial.</li>
+</ul>
+<blockquote>
+<p>[!NOTE]
+No local tooling required. The Microsoft Learn MCP Server is a <strong>remote, hosted server</strong>. This is one of the easiest ways to get started with MCP in Copilot Studio.</p>
+</blockquote>
+<h3 id="what-is-the-microsoft-learn-mcp-server">What is the Microsoft Learn MCP Server?<a class="headerlink" href="#what-is-the-microsoft-learn-mcp-server" title="Permanent link">&para;</a></h3>
+<p>Think of the Microsoft Learn MCP Server as a <strong>live library card for your agent</strong>. Instead of painstakingly adding individual Microsoft documentation sources as knowledge, you hand the agent a permanent card that lets it walk into the Microsoft Learn library and look anything up — right when a user asks.</p>
+<p>The server is openly hosted by Microsoft at:</p>
+<pre class="highlight"><code class="language-text">https://learn.microsoft.com/api/mcp
+</code></pre>
+
+<p>It implements the Model Context Protocol (MCP), an open standard that gives AI models a consistent way to call external tools. Because the Microsoft Learn server is <strong>remote and publicly accessible</strong>, you don't need to write a single line of backend code to use it. You just point Copilot Studio at the endpoint and start querying.</p>
+<h3 id="what-can-it-do">What can it do?<a class="headerlink" href="#what-can-it-do" title="Permanent link">&para;</a></h3>
+<p>Once connected, the server exposes tools your agent can invoke during a conversation. The primary tool is <code>microsoft_docs_search</code>, which queries the full Microsoft Learn documentation index and returns relevant content. Your agent can use this to:</p>
+<ul>
+<li>Answer questions about Power Platform, Azure, Microsoft 365, and more</li>
+<li>Return links to official, up-to-date documentation pages</li>
+<li>Reduce hallucinations by grounding responses in real Microsoft content</li>
+</ul>
+<p>There is also a <code>microsoft_code_sample_search</code> tool which browses Learn for relevant sample code to use.</p>
+<h3 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h3>
+<p>Without external grounding, agents rely on model memory, which can be outdated. But even adding the Microsoft Learn root URL as static knowledge has limits: it depends on periodic indexing, may miss deep or newly published pages, and does not perform live, intent-based retrieval for each question. The Microsoft Learn MCP Server solves that by letting your agent run real-time documentation searches at response time, so answers are based on the latest relevant pages, including newly released guidance and product updates.</p>
+<h2 id="the-scenario">The Scenario<a class="headerlink" href="#the-scenario" title="Permanent link">&para;</a></h2>
+<p>Zava is building an internal agent to support employees with Microsoft 365, Azure, and Power Platform questions. Rather than manually curating a knowledge base of Microsoft product docs, the team wants their agent to pull answers directly from Microsoft Learn in real time — always accurate, always current. You are the agent builder tasked with wiring this up.</p>
+<h2 id="lab-11-create-the-support-agent">Lab 1.1: Create the Support Agent<a class="headerlink" href="#lab-11-create-the-support-agent" title="Permanent link">&para;</a></h2>
+<p>The first step is to create a new Copilot Studio agent that will serve as the foundation for your Microsoft Learn-powered helpdesk.</p>
+<ol>
+<li>
+<p>Navigate to <a href="https://copilotstudio.microsoft.com">Microsoft Copilot Studio</a> and sign in.</p>
+</li>
+<li>
+<p>Select <strong>Create Agent</strong> on the home page.</p>
+<p><img alt="Create Agent" src="../../../special-ops/ms-learn-mcp/assets/create-agent.png" /></p>
+</li>
+<li>
+<p>Select <strong>Edit</strong> in the Details section</p>
+<p><img alt="Edit Details" src="../../../special-ops/ms-learn-mcp/assets/edit-details.png" /></p>
+</li>
+<li>
+<p>Enter the following in the <strong>Name</strong> field:</p>
+<p><code>text
+Microsoft Product Support Assistant</code></p>
+</li>
+<li>
+<p>Enter the following in the <strong>Description</strong> field:</p>
+<p><code>text
+An agent that answers questions about Microsoft products by searching live Microsoft Learn documentation.</code></p>
+</li>
+<li>
+<p>Click <strong>Save</strong></p>
+<p><img alt="Save" src="../../../special-ops/ms-learn-mcp/assets/save-details.png" /></p>
+</li>
+</ol>
+<h2 id="lab-12-connect-the-microsoft-learn-docs-mcp-server">Lab 1.2: Connect the Microsoft Learn Docs MCP Server<a class="headerlink" href="#lab-12-connect-the-microsoft-learn-docs-mcp-server" title="Permanent link">&para;</a></h2>
+<p>Next, you'll add the Microsoft Learn Docs MCP Server as a tool in Copilot Studio, making its tools available to your agent.</p>
+<ol>
+<li>
+<p>Click the <strong>Add tool</strong> button in the Tools section.</p>
+<p><img alt="Add Tool" src="../../../special-ops/ms-learn-mcp/assets/add-tool.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Model Context Protocol</strong> tab and search for <code>Microsoft Learn</code>. Select the <strong>Microsoft Learn Docs MCP Server</strong> from the list of options.</p>
+<p><img alt="Select MCP" src="../../../special-ops/ms-learn-mcp/assets/tool-search.png" /></p>
+</li>
+<li>
+<p>Click on the dropdown next to <strong>Connection</strong> and select <strong>Create new connection</strong> to create a new connection to the MCP server.</p>
+<p><img alt="Create Connection" src="../../../special-ops/ms-learn-mcp/assets/create-connection.png" /></p>
+</li>
+<li>
+<p>Select <strong>Create</strong> to create the connection</p>
+<p><img alt="Create connection confirm" src="../../../special-ops/ms-learn-mcp/assets/create-connection-confirm.png" /></p>
+</li>
+<li>
+<p>Select <strong>Add and configure</strong></p>
+<p><img alt="Add and Configure" src="../../../special-ops/ms-learn-mcp/assets/add-configure.png" /></p>
+</li>
+<li>
+<p>You'll be taken to the MCP details screen. Scroll down to the <strong>Tools</strong> section and notice that this comes with three separate tools and how you can enable and disable which tools you want to allow the agent to use by toggling them on and off.</p>
+<p><img alt="Tools" src="../../../special-ops/ms-learn-mcp/assets/observe-tools.png" /></p>
+</li>
+</ol>
+<h2 id="lab-13-add-instructions">Lab 1.3: Add Instructions<a class="headerlink" href="#lab-13-add-instructions" title="Permanent link">&para;</a></h2>
+<p>Now that we have the Learn MCP server added, we need to add instructions for the agent so it knows what it's supposed to do.</p>
+<ol>
+<li>
+<p>Click on the <strong>Overview</strong> tab to go back to the overview screen for your agent.</p>
+</li>
+<li>
+<p>Click <strong>Edit</strong> next to the Instructions section.</p>
+<p><img alt="Edit Instructions" src="../../../special-ops/ms-learn-mcp/assets/edit-instructions.png" /></p>
+</li>
+<li>
+<p>Enter the following in the <strong>Instructions</strong> field:</p>
+<p><code>text
+You are a helpful Microsoft documentation assistant. When a user asks a question about any Microsoft product, service, or technology, use the microsoft_docs_search tool to find relevant, accurate information from Microsoft Learn. If a user asks a question about a code sample, use the microsoft_code_sample_search tool to find a relevant code sample. Always cite the source documentation URL in your response. If the search does not return a relevant result, tell the user and suggest they visit https://learn.microsoft.com directly.</code></p>
+</li>
+</ol>
+<blockquote>
+<p>[!TIP]
+Strong instructions are critical when using MCP tools. The instruction to "use the microsoft_docs_search tool" explicitly tells the agent to invoke the MCP tool rather than relying on any built-in knowledge you might have added.</p>
+</blockquote>
+<ol>
+<li>
+<p>Select <strong>Save</strong></p>
+<p><img alt="Save" src="../../../special-ops/ms-learn-mcp/assets/save-instruction2.png" /></p>
+</li>
+</ol>
+<h2 id="lab-14-test-your-agent">Lab 1.4: Test Your Agent<a class="headerlink" href="#lab-14-test-your-agent" title="Permanent link">&para;</a></h2>
+<p>Time to see your documentation-powered agent in action.</p>
+<ol>
+<li>
+<p>Select <strong>Test</strong> in the top-right corner to open the test panel.</p>
+</li>
+<li>
+<p>Send the following message:</p>
+<p><code>text
+What types of agents can I build in Copilot Studio?</code></p>
+</li>
+<li>
+<p>The first time you run the agent, it might ask you to verify your connection to the MCP server. If you see this, select the <strong>Open Connection Manager</strong> text.</p>
+<p><img alt="Connection Manager" src="../../../special-ops/ms-learn-mcp/assets/connection-manager.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Connect</strong> option to connect to the MCP Server.</p>
+<p><img alt="Connection" src="../../../special-ops/ms-learn-mcp/assets/connect-manager-connect.png" /></p>
+</li>
+<li>
+<p>Select <strong>Submit</strong></p>
+<p><img alt="Submit" src="../../../special-ops/ms-learn-mcp/assets/submit-connection.png" /></p>
+</li>
+<li>
+<p>Verify that you see the <strong>Connected</strong> status. Close out of the connections window and go back to your agent.</p>
+<p><img alt="Connected" src="../../../special-ops/ms-learn-mcp/assets/connected.png" /></p>
+</li>
+<li>
+<p>Select <strong>Retry</strong> in your test window</p>
+<p><img alt="Retry" src="../../../special-ops/ms-learn-mcp/assets/retry.png" /></p>
+</li>
+<li>
+<p>Observe the agent's response. It should:</p>
+<ul>
+<li>Invoke the <code>microsoft_docs_search</code> tool from the MCP server and return a grounded answer with a link to the Microsoft Learn documentation page</li>
+</ul>
+<p><img alt="Test Result" src="../../../special-ops/ms-learn-mcp/assets/test-result-valid.png" /></p>
+</li>
+<li>
+<p>Send a follow-up question:</p>
+<p><code>text
+What are the licensing requirements for Copilot Studio?</code></p>
+</li>
+<li>
+<p>Confirm that the agent again searches Microsoft Learn and returns accurate, cited content.</p>
+<blockquote>
+<p>[!NOTE]
+You may notice a brief pause while the agent calls the MCP tool. This is expected — the agent is making a live HTTP call to the Microsoft Learn MCP Server and returning real results.</p>
+</blockquote>
+</li>
+<li>
+<p>Start a new test session and send the following message:</p>
+<p><code>text
+Find a good code sample for creating a PCF control</code></p>
+</li>
+<li>
+<p>Notice how this time, it calls a different tool in the MCP Server, the <code>microsoft_code_sample_search</code> tool to find a relevant code sample.</p>
+<p><img alt="Test Result" src="../../../special-ops/ms-learn-mcp/assets/test-code-sample.png" /></p>
+</li>
+</ol>
+<h2 id="lab-15-test-the-fallback-behavior">Lab 1.5: Test the fallback behavior<a class="headerlink" href="#lab-15-test-the-fallback-behavior" title="Permanent link">&para;</a></h2>
+<p>In our instructions, we defined what's called "fallback behavior", meaning, what should happen if the agent can't find an answer. We did this by adding this line to the instruction: <code>If the search does not return a relevant result, tell the user and suggest they visit https://learn.microsoft.com directly.</code>.</p>
+<p>Instructions are one way to limit the scope of what your agent should and shouldn't do. We can also adjust the agent settings to control this further. Every agent includes out-of-the-box knowledge from the model that it's using as well as the ability to use information from the web. This can be useful when you want your agent to have vast general knowledge and to perform basic chit chat. But, when you want to make sure your agent is only pulling from the explicit knowledge sources and tools that you configure, this capability could lead to hallucinations and incorrect answers.</p>
+<p>Let's take a look at how we can fine tune these settings so that the agent only uses the knowledge and tools we give it.</p>
+<ol>
+<li>
+<p>In the <strong>Overview</strong> tab, select the <strong>Settings</strong> button.</p>
+<p><img alt="Settings Button" src="../../../special-ops/ms-learn-mcp/assets/settings-btn.png" /></p>
+</li>
+<li>
+<p>Scroll down to the <strong>Knowledge</strong> section and toggle the <strong>Use general knowledge</strong> and <strong>Use information from the web</strong> options off.</p>
+<p><img alt="Settings Configuration" src="../../../special-ops/ms-learn-mcp/assets/settings-knowledge.png" /></p>
+</li>
+<li>
+<p>Click the <strong>X</strong> in the upper right hand corner to close out of the settings screen.</p>
+</li>
+<li>
+<p>Now it's time to test that these settings and are fallback logic is working. Send the following message to test your fallback instruction:</p>
+<p><code>text
+What is the recipe for chocolate cake?</code></p>
+</li>
+<li>
+<p>Confirm that the agent responds appropriately — either indicating no relevant Microsoft Learn result was found or redirecting the user to search Microsoft Learn directly.</p>
+<p><img alt="Fallback Test" src="../../../special-ops/ms-learn-mcp/assets/test-invalid.png" /></p>
+</li>
+</ol>
+<h2 id="mission-accomplished">Mission Accomplished<a class="headerlink" href="#mission-accomplished" title="Permanent link">&para;</a></h2>
+<p>Congrats, agent — <strong>Operation Open Book</strong> is complete! Your Copilot Studio agent is now wired to the full Microsoft Learn documentation library through a live MCP connection.</p>
+<p>In this mission, you accomplished:</p>
+<p>✅ <strong>MCP Fundamentals</strong>: Understood how the Model Context Protocol enables real-time tool access for AI agents<br />
+✅ <strong>Remote MCP Connection</strong>: Registered and connected a hosted MCP server in Copilot Studio without any local deployment<br />
+✅ <strong>Tool Activation</strong>: Enabled MCP-exposed tools on a Copilot Studio agent<br />
+✅ <strong>Instruction Engineering</strong>: Crafted agent instructions that direct MCP tool use and control fallback responses</p>
+<h2 id="claim-your-completion-badge">🏅 Claim your completion badge<a class="headerlink" href="#claim-your-completion-badge" title="Permanent link">&para;</a></h2>
+<!-- markdownlint-disable-next-line MD033 -->
+<p align="center"><img src="../../../special-ops/assets/Academy_LearnMCP.png" alt="Learn MCP Badge" width="220" /></p>
+
+<p>Congrats, agent - mission accomplished! Now it's time to claim your badge.</p>
+<p>Simply submit the badge request form and answer all required questions:</p>
+<p><a href="https://aka.ms/agent-academy-special-ops/ms-learn-mcp/form">https://aka.ms/agent-academy-special-ops/ms-learn-mcp/form</a></p>
+<p>Once your submission is reviewed, you will receive an email from Global AI Community with instructions to claim your badge.</p>
+<blockquote>
+<p>[!TIP]
+If you do not see the email, check your spam or junk folder.</p>
+</blockquote>
+<h2 id="tactical-resources">📚 Tactical Resources<a class="headerlink" href="#tactical-resources" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../mcs-mcp/index.html">Microsoft Copilot Studio ❤️ MCP</a> — Build and deploy your own custom MCP server and connect it to Copilot Studio</li>
+<li><a href="../pac-cli-mcp/index.html">Power Platform CLI MCP Server</a> — Use MCP to control your Power Platform tenant with natural language</li>
+<li>📖 <a href="https://learn.microsoft.com/microsoft-copilot-studio/connections-mcp">Microsoft Learn MCP Server docs</a></li>
+<li>📖 <a href="https://modelcontextprotocol.io/introduction">Model Context Protocol overview</a></li>
+<li>📖 <a href="https://learn.microsoft.com/microsoft-copilot-studio/connections-mcp">Copilot Studio MCP connections</a></li>
+</ul>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/special-ops/ms-learn-mcp" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

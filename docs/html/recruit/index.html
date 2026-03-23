@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruit | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../recruit/index.html">Recruit</a></div>
+    <h1 id="welcome-recruit">Welcome Recruit<a class="headerlink" href="#welcome-recruit" title="Permanent link">&para;</a></h1>
+<p><img alt="Copilot Studio Agent Academy Recruit" src="../../images/mcs-agent-academy-recruit-banner.png" /></p>
+<p><strong>Welcome, Recruit.</strong><br />
+Your mission—should you choose to accept it—is to master the art of building agents using <strong>Microsoft Copilot Studio</strong>.</p>
+<p>This hands-on training is your entry point into the <strong>world of agents</strong>: from grounded prompts to Adaptive Cards and agent flows, you'll learn how to build, scale, and deploy intelligent agents using real-world tools and use cases.</p>
+<h2 id="mission-objective">🎯 Mission Objective<a class="headerlink" href="#mission-objective" title="Permanent link">&para;</a></h2>
+<p>By completing the Agent Academy, you'll be able to:</p>
+<ul>
+<li>Understand what agents are in the context of Microsoft Copilot Studio</li>
+<li>Explore how Large Language Models (LLMs), retrieval-augmented generation (RAG), and orchestration come together in an agent</li>
+<li>Build both <strong>declarative</strong> and <strong>custom agents</strong></li>
+<li>Enhance agents with <strong>Topics</strong>, <strong>Adaptive Cards</strong>, and <strong>Agent Flows</strong></li>
+<li>Deploy agents to <strong>Microsoft Teams</strong> and <strong>Microsoft 365 Copilot</strong></li>
+</ul>
+<h2 id="prerequisites">🧪 Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>To complete all missions, you’ll need:</p>
+<ul>
+<li>A Microsoft 365 Developer tenant (with SharePoint enabled)</li>
+<li>Access to <strong>Microsoft Copilot Studio</strong> (trial or licensed)</li>
+<li>Optional: Basic knowledge of SharePoint, Power Platform, or Power Fx</li>
+</ul>
+<h2 id="who-this-is-for">🧬 Who This Is For<a class="headerlink" href="#who-this-is-for" title="Permanent link">&para;</a></h2>
+<p>This course is ideal for:</p>
+<ul>
+<li>Makers and developers exploring <strong>Copilot Studio</strong></li>
+<li>IT pros building <strong>Microsoft 365 Copilot extensions</strong></li>
+<li>Power Platform enthusiasts who want to <strong>level up</strong> with intelligent agents</li>
+<li>Anyone who prefers to learn by <strong>doing</strong></li>
+</ul>
+<h2 id="curriculum-overview">🧭 Curriculum Overview<a class="headerlink" href="#curriculum-overview" title="Permanent link">&para;</a></h2>
+<p>This academy is broken into progressive lessons—each one designed as a field mission to level up your agent-building skills.</p>
+<table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Title</th>
+<th>Mission Briefing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00</code></td>
+<td>🧰 <a href="./00-course-setup/index.html">Course Setup</a></td>
+<td>Set up your dev environment, Copilot Studio trial, and SharePoint site</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>🧠 <a href="./01-introduction-to-agents/index.html">Introduction to Agents</a></td>
+<td>Understand conversational AI concepts, LLMs, and autonomous vs. declarative agents</td>
+</tr>
+<tr>
+<td><code>02</code></td>
+<td>🛠️ <a href="./02-copilot-studio-fundamentals/index.html">Copilot Studio Fundamentals</a></td>
+<td>Learn the building blocks: knowledge, skills, autonomy</td>
+</tr>
+<tr>
+<td><code>03</code></td>
+<td>👩‍💻 <a href="./03-create-a-declarative-agent-for-M365Copilot/index.html">Create a Declarative Agent</a></td>
+<td>Add your own agent to the Microsoft 365 Copilot, grounded in a prompt</td>
+</tr>
+<tr>
+<td><code>04</code></td>
+<td>🧩 <a href="./04-creating-a-solution/index.html">Creating a Solution</a></td>
+<td>Package your agent into a reusable solution for environment management</td>
+</tr>
+<tr>
+<td><code>05</code></td>
+<td>🚀 <a href="./05-using-prebuilt-agents/index.html">Get Started with Pre-Built Agents</a></td>
+<td>Use and customize a template agent to accelerate setup</td>
+</tr>
+<tr>
+<td><code>06</code></td>
+<td>✍️ <a href="./06-create-agent-from-conversation/index.html">Build a Custom Agent</a></td>
+<td>Create a new agent grounded in knowledge sources</td>
+</tr>
+<tr>
+<td><code>07</code></td>
+<td>🧠 <a href="./07-add-new-topic-with-trigger/index.html">Add a Topic with Triggers</a></td>
+<td>Use Topics to define custom question/answer paths</td>
+</tr>
+<tr>
+<td><code>08</code></td>
+<td>🪪 <a href="./08-add-adaptive-card/index.html">Enhance with Adaptive Cards</a></td>
+<td>Build an Adaptive Card using Power Fx and SharePoint</td>
+</tr>
+<tr>
+<td><code>09</code></td>
+<td>🔁 <a href="./09-add-an-agent-flow/index.html">Automate with Agent Flows</a></td>
+<td>Use Adaptive Card input to trigger back-end flows</td>
+</tr>
+<tr>
+<td><code>10</code></td>
+<td>🧭 <a href="./10-add-event-triggers/index.html">Add Event Triggers</a></td>
+<td>Enable your agent to act autonomously using event-based logic</td>
+</tr>
+<tr>
+<td><code>11</code></td>
+<td>📢 <a href="./11-publish-your-agent/index.html">Publish Your Agent</a></td>
+<td>Deploy your agent to Microsoft Teams and Microsoft 365 Copilot</td>
+</tr>
+<tr>
+<td><code>12</code></td>
+<td>🪪 <a href="./12-understanding-licensing/index.html">Understanding Licensing</a></td>
+<td>Learn how licensing and billing works with Copilot Studio</td>
+</tr>
+<tr>
+<td><code>13</code></td>
+<td>🚨 <a href="./course-completion-badges-recruit/index.html">Securing Your Recruit Badge</a></td>
+<td>Claim your badge and mark your achievement!</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!NOTE]
+✅ Completing this curriculum earns you the <strong>Recruit</strong> badge.<br />
+🔓 <strong>Operative</strong> and <strong>Commander</strong> will be unlocked in future phases.</p>
+</blockquote>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/recruit" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

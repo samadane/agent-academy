@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 01: Get Started | Operative | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../operative/index.html">Operative</a> <span>/</span> Module 01: Get Started</div>
+    <h1 id="data-import-instructions">Data Import Instructions<a class="headerlink" href="#data-import-instructions" title="Permanent link">&para;</a></h1>
+<p>If you are importing one of the starter solutions for modules 2 or later, follow these instructions to ensure the necessary sample data is loaded in your solution.</p>
+<hr />
+<h2 id="lab-12-import-sample-data">🧪 Lab 1.2: Import sample data<a class="headerlink" href="#lab-12-import-sample-data" title="Permanent link">&para;</a></h2>
+<p>In this lab, you will add sample data to some of the tables that you imported in your starter solution.</p>
+<h3 id="download-the-files-to-import">Download the files to import<a class="headerlink" href="#download-the-files-to-import" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong><a href="https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/operative/01-get-started/assets/evaluation-criteria.csv">Download</a></strong> the CSV-file with the evaluation criteria</li>
+<li><strong><a href="https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/operative/01-get-started/assets/job-roles.csv">Download</a></strong> the CSV-file with the job roles</li>
+</ol>
+<h4 id="import-the-job-role-sample-data">Import the Job Role sample data<a class="headerlink" href="#import-the-job-role-sample-data" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Go back to the solution you just imported</li>
+<li>Select the <strong>Hiring Hub</strong> Model-Driven App by selecting the checkmark in front of the row</li>
+<li>Select the <strong>Play</strong> button at the top</li>
+</ol>
+<p><img alt="Play App" src="../../../operative/01-get-started/assets/01-playhiringhubapp.png" /></p>
+<pre class="highlight"><code>!!! warning
+    You might be prompted to login again. Make sure to do that. After doing that, you should see the Hiring Hub app.
+</code></pre>
+
+<ol>
+<li>Select <strong>Job Roles</strong> in the left navigation</li>
+<li>Select the <strong>More</strong> icon (three dots below each other) in the command bar</li>
+<li>
+<p>Select the <strong>right arrow</strong> next to <em>Import from Excel</em></p>
+<p><img alt="Import from Excel" src="../../../operative/01-get-started/assets/import-from-excel.png" /></p>
+</li>
+<li>
+<p>Select <strong>Import from CSV</strong></p>
+<p><img alt="Import from CSV" src="../../../operative/01-get-started/assets/import-from-csv.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Choose File</strong> button, select the <strong>job-roles.csv</strong> file you just downloaded and then select <strong>Open</strong></p>
+</li>
+<li>Select <strong>Next</strong></li>
+<li>
+<p>Leave the next step as is and select <strong>Review Mapping</strong></p>
+<p><img alt="Review mapping" src="../../../operative/01-get-started/assets/import-from-csv-job-roles.png" /></p>
+</li>
+<li>
+<p>Make sure the mapping is correct and select <strong>Finish Import</strong></p>
+<p>!!! info
+    This will start an import and you will be able to track progress or finish the process immediately by selecting <strong>Done</strong></p>
+</li>
+<li>
+<p>Select <strong>Done</strong></p>
+</li>
+</ol>
+<p>This can take a little while, but you can hit the <strong>Refresh</strong> button to see if the import has succeeded.</p>
+<p><img alt="Job roles import successful" src="../../../operative/01-get-started/assets/job-roles-import-successful.png" /></p>
+<h3 id="import-the-evaluation-criteria-sample-data">Import the Evaluation Criteria sample data<a class="headerlink" href="#import-the-evaluation-criteria-sample-data" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Select <strong>Evaluation Criteria</strong> in the left navigation</li>
+<li>Select the <strong>More</strong> icon (three dots below each other) in the command bar</li>
+<li>
+<p>Select the <strong>right arrow</strong> next to <em>Import from Excel</em></p>
+<p><img alt="Import from Excel" src="../../../operative/01-get-started/assets/import-from-excel.png" /></p>
+</li>
+<li>
+<p>Select <strong>Import from CSV</strong></p>
+<p><img alt="Import from CSV" src="../../../operative/01-get-started/assets/import-from-csv.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Choose File</strong> button, select the <strong>evaluation-criteria.csv</strong> file you just downloaded and then select <strong>Open</strong></p>
+</li>
+<li>Select <strong>Next</strong></li>
+<li>
+<p>Leave the next step as is and select <strong>Review Mapping</strong></p>
+<p><img alt="Review mapping" src="../../../operative/01-get-started/assets/import-from-csv-evaluation-criteria.png" /></p>
+</li>
+<li>
+<p>Now we have to do a bit more work for the mapping. Select the magnifying glass(🔎 icon) next to the Job Role field</p>
+</li>
+</ol>
+<p><img alt="Job Role" src="../../../operative/01-get-started/assets/01-jobrolemag.png" /></p>
+<ol>
+<li>Make sure <strong>Job Title</strong> is selected here, and if not - add it</li>
+<li>Select <strong>OK</strong></li>
+</ol>
+<p><img alt="Job Title" src="../../../operative/01-get-started/assets/01-jobtitle.png" /></p>
+<ol>
+<li>
+<p>Make sure the rest of the mapping is correct too and select <strong>Finish Import</strong></p>
+<p>!!! info
+    This will start an import again and you will be able to track progress or finish the process immediately by selecting <strong>Done</strong></p>
+</li>
+<li>
+<p>Select <strong>Done</strong></p>
+</li>
+</ol>
+<p>This can take a little while, but you can hit the <strong>Refresh</strong> button to see if the import has succeeded.</p>
+<p><img alt="Evaluation Criteria import successful" src="../../../operative/01-get-started/assets/evaluation-criteria-import-successful.png" /></p>
+<p>Go back to your mission to finish your lab.</p>
+<hr />
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

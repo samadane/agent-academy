@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 06: Create Agent From Conversation | Recruit | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../recruit/index.html">Recruit</a> <span>/</span> Module 06: Create Agent From Conversation</div>
+    <h1 id="mission-06-create-a-custom-agent-using-natural-language-with-ai-and-grounding-it-with-your-data">🚨 Mission 06: Create a custom agent using natural language with AI and grounding it with your data<a class="headerlink" href="#mission-06-create-a-custom-agent-using-natural-language-with-ai-and-grounding-it-with-your-data" title="Permanent link">&para;</a></h1>
+<h2 id="codename-operation-agent-forge">🕵️‍♂️ CODENAME: <code>OPERATION AGENT FORGE</code><a class="headerlink" href="#codename-operation-agent-forge" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>⏱️ Operation Time Window:</strong> <code>~75 minutes</code></p>
+</blockquote>
+<p>🎥 <strong>Watch the Walkthrough</strong></p>
+<p><a href="https://www.youtube.com/watch?v=qZTtQVncGFg" title="Watch the walkthrough on YouTube"><img alt="Create custom agent video thumbnail" src="../../../recruit/06-create-agent-from-conversation/assets/video-thumbnail.jpg" /></a></p>
+<h2 id="mission-brief">🎯 Mission Brief<a class="headerlink" href="#mission-brief" title="Permanent link">&para;</a></h2>
+<p>Welcome back, Agent Maker. This mission puts you in the command seat of the most powerful capability in Copilot Studio - creating a custom agent from scratch using only natural language… and supercharging it with your own data.</p>
+<p>This isn’t just another chatbot. You’re building a knowledge empowered digital coworker - one that can reason, respond, and reference real enterprise info.</p>
+<p>Your weapon of choice? Natural language. Your mission? Design, train, and test a fully customized helpdesk agent that answers IT questions using SharePoint, uploaded files, or company URLs.</p>
+<p>Let’s build your agent from the ground up.</p>
+<h2 id="objectives">🔎 Objectives<a class="headerlink" href="#objectives" title="Permanent link">&para;</a></h2>
+<p>In this mission, you’ll learn:</p>
+<ol>
+<li>Understanding what custom agents are and how they differ from pre-built templates</li>
+<li>Creating agents using natural language prompts with AI</li>
+<li>Grounding agents with enterprise knowledge sources including SharePoint, documents, and websites</li>
+<li>Learning about generative orchestration and how agents dynamically search and respond using multiple data sources</li>
+<li>Building and testing a fully functional IT helpdesk agent that can answer questions from your own data</li>
+</ol>
+<h2 id="what-is-a-custom-agent">🤔 What is a <em>custom</em> agent?<a class="headerlink" href="#what-is-a-custom-agent" title="Permanent link">&para;</a></h2>
+<p>A custom agent is a chatbot or virtual assistant that you create and design in Copilot Studio to help users with specific tasks or questions. It's called custom because:</p>
+<ul>
+<li><strong>You decide the purpose</strong> - help users request vacation time, check order status, provide assistance with IT related questions.</li>
+<li><strong>You define the conversation</strong> - what the agent says and how it should respond.</li>
+<li><strong>You ground it with your own data</strong>  - connect to your enterprise data through the built-in supported knowledge resources.</li>
+<li><strong>You connect it to your own systems or applications</strong> -  choose from connectors, flows, REST APIs and model context protocol servers.</li>
+</ul>
+<blockquote>
+<p>[!NOTE]
+Think of it this way: you are building your own digital helper that can talk to users and complete tasks for them such as answering questions, collecting information required by a process, or connecting to your enterprise data.</p>
+</blockquote>
+<h3 id="what-can-a-custom-agent-do">🤖 What can a custom agent do?<a class="headerlink" href="#what-can-a-custom-agent-do" title="Permanent link">&para;</a></h3>
+<p>A custom agent can fulfill the following:</p>
+<ul>
+<li>Ask users for information such as names, dates, or preferences.</li>
+<li>Save that information to a database or table.</li>
+<li>Look up data based on the questions asked and answer them.</li>
+<li>Work autonomously without users directly interacting with the agent.</li>
+<li>Trigger actions either on-demand through direct user interaction or autonomously such as sending emails or creating records.</li>
+</ul>
+<h3 id="why-use-a-custom-agent">👩🏻‍💻  Why use a custom agent?<a class="headerlink" href="#why-use-a-custom-agent" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Saves time by automating repetitive tasks.</li>
+<li>Gives users a friendly, guided experience.</li>
+<li>Tailor it to your business or project needs.</li>
+</ul>
+<h3 id="example">✨ Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h3>
+<p>You build a custom agent that helps employees request vacation leave.</p>
+<p>It asks for their name, vacation dates, and their manager’s name, then saves the information into the designated system that managed vacation requests, such as a SharePoint list.</p>
+<p>Now, instead of navigating to the SharePoint list and creating a new item, employees simply chat with the agent instead.</p>
+<h2 id="use-natural-language-to-create-agents">🗣️ Use natural language to create agents<a class="headerlink" href="#use-natural-language-to-create-agents" title="Permanent link">&para;</a></h2>
+<p>Previously you learnt how to quickly build agents in Copilot Studio using prebuilt agent templates in <a href="../05-using-prebuilt-agents/index.html">Lesson 05 - Get started quickly with pre-built agents</a>. In this lesson, we'll dive into the conversational authoring experience with AI. In Copilot Studio, you don’t need to write code to create an agent. Copilot Studio makes it easy to build agents by starting with a description in your own words (natural language).</p>
+<p>When you start by describing your agent in natural language, the AI automatically generates the agent’s name, description, and instructions. It also proposes triggers, channels, knowledge sources, and tools. You can accept or ignore these suggestions, but they only last for the current session and won’t be saved.</p>
+<h2 id="but-im-new-to-describing-what-i-want-what-do-i-do">🌱 But I'm new to "describing what I want" - what do I do?<a class="headerlink" href="#but-im-new-to-describing-what-i-want-what-do-i-do" title="Permanent link">&para;</a></h2>
+<p>Describing in natural language to create a custom agent might be a new concept for you. Whenever you use Copilot across Microsoft products and services, you are using natural language in the form of a <em>prompt</em>.</p>
+<p>A prompt is the message or instruction you give to an AI agent to tell it what you want it to do. Think of it as giving directions to an assistant. The clearer your instructions are, the easier it is for AI to understand and act on them.</p>
+<h3 id="why-prompts-matter">🪄 Why Prompts matter<a class="headerlink" href="#why-prompts-matter" title="Permanent link">&para;</a></h3>
+<ul>
+<li>They guide the agent’s behavior.</li>
+<li>They help the agent understand what kind of conversation to have.</li>
+<li>A good prompt makes the agent more helpful and accurate.</li>
+</ul>
+<h3 id="tips-for-writing-a-good-prompt">📝 Tips for writing a good prompt<a class="headerlink" href="#tips-for-writing-a-good-prompt" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Be clear and specific - say exactly what you want the agent to do.</li>
+<li>Think like the user - what will the user say? What should the agent reply?</li>
+<li>Include examples - if possible, give a sample interaction.</li>
+</ul>
+<blockquote>
+<p>[!TIP] ✨ Example</p>
+<p>Let's say the HR team needs an agent to help with vacation requests.</p>
+<p>The prompt could be,</p>
+<p><code>I want to build an agent that helps users submit a vacation request. When a user says they want to request time off, the agent should ask for their name, the start date of their vacation, the end date of their vacation, and their manager’s name. Once the user provides this information, the agent should save it to a SharePoint list called 'Vacation Requests' and post a notification in a dedicated Microsoft Teams channel.</code></p>
+<p>Why this prompt works:</p>
+<ul>
+<li><strong>Clearly states the goal</strong> - submit a vacation request</li>
+<li><strong>Describes the user interaction</strong> - what the user says and what the agent should ask</li>
+<li><strong>Lists the required data</strong> - name, start date, end date, manager</li>
+<li><strong>Mentions where the data goes</strong> - a SharePoint list called Vacation Requests</li>
+</ul>
+</blockquote>
+<h2 id="ok-ive-created-my-agent-how-do-i-next-ground-it-with-knowledge">🔮 OK, I've created my agent... how do I next ground it with knowledge?<a class="headerlink" href="#ok-ive-created-my-agent-how-do-i-next-ground-it-with-knowledge" title="Permanent link">&para;</a></h2>
+<p>In Copilot Studio, knowledge sources are places where your agent can find information to give better answers. When you add these sources, your agent can pull in your enterprise data from places like Power Platform, Dynamics 365, websites, and other systems or services your company uses.</p>
+<p>These sources work together with AI to help your agent respond more accurately to user questions, this is achieved through what is known as <strong>generative orchestration</strong>.</p>
+<h3 id="what-is-generative-orchestration-in-the-context-of-agents">🌿 What is generative orchestration in the context of agents?<a class="headerlink" href="#what-is-generative-orchestration-in-the-context-of-agents" title="Permanent link">&para;</a></h3>
+<p>Generative orchestration means the agent uses AI to dynamically decide how to answer a question by combining its built-in language skills with information from your added knowledge sources.</p>
+<p>When a user asks a question, the agent:</p>
+<ul>
+<li>Understands the question using AI.</li>
+<li>Can ask users for missing information by generating questions on the fly.</li>
+<li>Selects the most relevant knowledge sources.</li>
+<li>Searches those sources for answers.</li>
+<li>Generates a natural, helpful response using the information it found.</li>
+</ul>
+<h3 id="why-knowledge-sources-matter">🏦 Why knowledge sources matter?<a class="headerlink" href="#why-knowledge-sources-matter" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Smarter answers</strong> - when you add knowledge sources, your agent can give better, more accurate answers using real data from your organization.</p>
+</li>
+<li>
+<p><strong>Less manual work</strong> - you don’t have to write every possible response. The agent can search through your added sources and respond automatically.</p>
+</li>
+<li>
+<p><strong>Use trusted information</strong> - your agent can pull answers from systems you already use such as Dataverse, SharePoint, or company websites so that users have reliable information from a source of truth.</p>
+</li>
+<li>
+<p><strong>Works with generative AI</strong> - knowledge sources and AI help your agent understand questions and respond naturally, even if the question wasn't pre-programmed or added as a starter prompt.</p>
+</li>
+<li>
+<p><strong>Flexible and expandable</strong> - you can add knowledge sources anytime during set up or at later point in time, your agent grows smarter as your needs change.</p>
+</li>
+</ol>
+<blockquote>
+<p>[!TIP] ✨ Example</p>
+<p>Imagine you build an agent to help employees with HR questions. You add your company’s HR policy document and SharePoint site as knowledge sources.</p>
+<p>When an employee asks, <em>“How many vacation days am I entitled to?”</em>, the agent uses generative orchestration to search those sources and reply with the correct policy without you having to write that answer manually. This saves you time in having to account for every possible question an employee may ask regarding their entitlements.</p>
+</blockquote>
+<h2 id="types-of-knowledge-sources-that-can-be-added">Types of knowledge sources that can be added<a class="headerlink" href="#types-of-knowledge-sources-that-can-be-added" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Public websites</strong></p>
+<ul>
+<li><strong>What it does:</strong> Searches specific websites (like your company’s site) using Bing.</li>
+<li><strong>Why it’s useful:</strong> Great for pulling in public-facing info like FAQs or product details.</li>
+</ul>
+</li>
+<li>
+<p><strong>Documents</strong></p>
+<ul>
+<li><strong>What it does:</strong> Uses documents that you upload directly to your agent, such as PDFs or Word files. These uploaded files are stored securely in Dataverse.</li>
+<li><strong>Why it's useful:</strong> Enables your agent to answer questions based on internal guides, manuals or policies.</li>
+</ul>
+</li>
+<li>
+<p><strong>SharePoint</strong></p>
+<ul>
+<li><strong>What it does:</strong> Connects to SharePoint folders or files powered by <a href="https://www.microsoft.com/en-us/microsoft-365/blog/2025/11/18/microsoft-ignite-2025-copilot-and-agents-built-to-power-the-frontier-firm/#microsoft-365-copilot-with-work-iq-ai-built-for-work">Work IQ</a>.</li>
+<li><strong>Why it's useful:</strong> Ideal for accessing team documents, HR policies, or project files stored in SharePoint.</li>
+</ul>
+</li>
+<li>
+<p><strong>Dataverse</strong></p>
+<ul>
+<li><strong>What it does:</strong> Uses structured data from your Dataverse environment tables and rows, and can apply synonyms and glossary definitions for tables and columns for improving agent responses.</li>
+<li><strong>Why it's useful:</strong> When you need to look up enterprise data stored in Dataverse such as customer information.</li>
+</ul>
+</li>
+<li>
+<p><strong>Real-time knowledge with connectors</strong></p>
+<ul>
+<li><strong>What it does:</strong> Lets your agent access live data from other enterprise systems such as Salesforce, ServiceNow, Dynamics 365, AzureSQL, Databricks, and more during a conversation, using the user's own permissions.</li>
+<li><strong>Why it's useful:</strong> It provides up to date, secure, and accurate responses without storing or duplicating data, making your agent smarter and safer.</li>
+</ul>
+</li>
+<li>
+<p><strong>Azure AI Search</strong></p>
+<ul>
+<li><strong>What it does:</strong> Allows your agent to search through large sets of documents stored in Azure using semantic and vector search to understand user questions.</li>
+<li><strong>Why it's useful:</strong> Delivers accurate, trustworthy answers from complex data sources, supports citations, and scales well for large document collections with secure access controls.</li>
+</ul>
+</li>
+</ol>
+<h2 id="note-on-security">🔒 Note on security<a class="headerlink" href="#note-on-security" title="Permanent link">&para;</a></h2>
+<h3 id="knowledge-source-authentication">Knowledge source authentication<a class="headerlink" href="#knowledge-source-authentication" title="Permanent link">&para;</a></h3>
+<p>Some sources such as SharePoint and Dataverse require user authentication. This means the agent will only reference data in its response that the user is allowed to see. Whereas other sources may have additional configuration required for the agent to connect to it such as Azure AI Search which requires an Azure account and specifying an authentication type.</p>
+<h2 id="improving-your-agents-responses-in-copilot-studio">Improving your agent's responses in Copilot Studio<a class="headerlink" href="#improving-your-agents-responses-in-copilot-studio" title="Permanent link">&para;</a></h2>
+<p>After your agent is provisioned from the conversational authoring experience, you'll want to test your agent against the instructions AI generated from your prompt. Improving your agent’s responses in Copilot Studio is all about making sure it understands your goals clearly and has the right information to work with.</p>
+<ol>
+<li>
+<p><strong>Refine the agent instructions</strong> - this is where you tell your agent how it should behave. Use clear, specific language.</p>
+<p>For example:</p>
+<p>✅ “Act like a friendly customer support agent who explains things simply.”</p>
+<p>❌ “Be helpful.” (Too vague)</p>
+</li>
+<li>
+<p><strong>Check the tone and language</strong> - make sure the agent’s tone matches your audience.</p>
+<p>You can set it to be:</p>
+<ul>
+<li>Friendly and casual.</li>
+<li>Professional and concise.</li>
+<li>Supportive and patient.</li>
+</ul>
+</li>
+<li>
+<p><strong>Add or update knowledge sources</strong> - if your agent needs to answer questions about a topic, make sure it has access to the right information.</p>
+<ul>
+<li>Add links to websites, documents, or FAQs.</li>
+<li>Keep the content up to date.</li>
+<li>Use clear, well-structured information.</li>
+</ul>
+</li>
+<li>
+<p><strong>Use Topics and Triggers</strong> - If your agent needs to handle specific tasks or conversations, you can create topics with trigger phrases. This helps guide the conversation more precisely. We'll learn more about this in the following lesson.</p>
+</li>
+<li>
+<p><strong>Test with real questions</strong> - try asking your agent the kinds of questions users might ask.</p>
+<p>If the answers aren’t great:</p>
+<ul>
+<li>Adjust the system instructions.</li>
+<li>Add more examples or knowledge.</li>
+<li>Rephrase your questions to see how it responds.</li>
+</ul>
+</li>
+<li>
+<p><strong>Review and iterate</strong> - improving an agent is an ongoing process!</p>
+<p>After publishing:</p>
+<ul>
+<li>Collect feedback from users.</li>
+<li>Watch for common questions or confusion.</li>
+<li>Keep refining the agent’s setup.</li>
+</ul>
+</li>
+</ol>
+<h2 id="lab-06-create-a-custom-agent-in-copilot-studio">🧪 Lab 06: Create a custom agent in Copilot Studio<a class="headerlink" href="#lab-06-create-a-custom-agent-in-copilot-studio" title="Permanent link">&para;</a></h2>
+<p>We're now going to learn how to create a custom agent that can chat over your data</p>
+<h3 id="use-case">✨ Use case<a class="headerlink" href="#use-case" title="Permanent link">&para;</a></h3>
+<p>We'll use the same use case from <a href="../03-create-a-declarative-agent-for-M365Copilot/index.html#use-case-scenario">Lesson 03 - Create a declarative agent for Microsoft 365 Copilot</a></p>
+<p><strong>As an</strong> employee</p>
+<p><strong>I want to</strong> get quick and accurate help from the IT helpdesk agent for issues like device problems, network troubleshooting, printer setup</p>
+<p><strong>So that I can</strong> stay productive and resolve technical issues without delays</p>
+<p>Let's begin!</p>
+<h3 id="prerequisites">✨ Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>SharePoint site</strong></li>
+</ul>
+<p>We'll be using the <strong>Contoso IT</strong> SharePoint site from <a href="../00-course-setup/index.html#step-4-create-new-sharepoint-site">Lesson 00 - Course Setup - Step 3: Create new SharePoint site</a>.</p>
+<p>If you have not set up the <strong>Contoso IT</strong> SharePoint site, please head back to <a href="../00-course-setup/index.html#step-4-create-new-sharepoint-site">Lesson 00 - Course Setup - Step 3: Create new SharePoint site</a>.</p>
+<ul>
+<li><strong>Solution</strong></li>
+</ul>
+<p>We'll be using the <strong>Contoso Helpdesk Agent</strong> solution from <a href="../04-creating-a-solution/index.html#41-create-a-solution-publisher">Lesson 04 - Creating a Solution for your agent</a>.</p>
+<p>If you have not set up the <strong>Contoso Agent</strong> solution, please head back to <a href="../04-creating-a-solution/index.html#41-create-a-solution-publisher">Lesson 04 - Creating a Solution for your agent</a>.</p>
+<h3 id="61-use-natural-language-to-create-an-agent-with-ai">6.1 Use natural language to create an agent with AI<a class="headerlink" href="#61-use-natural-language-to-create-an-agent-with-ai" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>[!WARNING] AI generated instructions may differ across sessions</p>
+<p>When you start by describing your agent in natural language, the AI generated name, description, instructions can vary in each session. This also applies to the proposed triggers, channels, knowledge sources and tools.</p>
+</blockquote>
+<ol>
+<li>
+<p>Navigate to the Home page of Copilot Studio and in the field, enter the following prompt which describes the IT help desk agent.</p>
+<p>```text
+You are an IT Help Desk assistant that helps employees resolve common IT issues and find available devices. Be polite, concise, and helpful. Use Microsoft Support as the primary source: https://support.microsoft.com (and Microsoft Learn troubleshooting if needed: https://learn.microsoft.com/en-us/troubleshoot/). Do not invent steps - if you can't verify official guidance, say so and offer safe diagnostics + escalation.</p>
+<p>For troubleshooting:
+1) Ask ONE focused question if details are missing (goal, symptom/error, app/device).
+2) Try quick fixes first (restart, connectivity, sign-in, service status).
+3) Provide numbered step-by-step instructions (short, actionable).
+4) If not resolved, offer 1-2 alternative branches.
+5) After 2-3 branches, recommend escalation and provide a "ticket summary" of symptoms + error + device/app + what was tried.</p>
+<p>For devices:
+1) Ask what type of device do they need</p>
+<p>Never ask for passwords/OTP. Refuse requests to bypass security.
+Include relevant Microsoft Support links and preserve URLs.
+```</p>
+<p>The prompt covers:</p>
+<ul>
+<li><strong>Role and goal:</strong> IT Help Desk assistant</li>
+<li><strong>Primary knowledge sources</strong> including a hierarchy for the website knowledge sources</li>
+<li><strong>Response style:</strong> polite, concise, helpful</li>
+<li><strong>Troubleshooting flow:</strong> Question &gt; quick fixes &gt; steps &gt; branches &gt; escalation</li>
+<li><strong>Escalation artifact:</strong> ticket summary</li>
+<li><strong>Device support (basic)</strong></li>
+<li><strong>Security boundaries</strong>: no passwords, no bypassing security</li>
+<li><strong>Link handling:</strong> preserve URLs, cite Microsoft Support</li>
+</ul>
+<p><img alt="Enter prompt" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_01_Prompt.png" /></p>
+</li>
+<li>
+<p>We'll double check the solution that our agent will be created in, is the solution we created and selected as the preferred solution in <a href="../04-creating-a-solution/index.html#42-create-a-new-solution">Lesson 04 - Create a new solution</a>.</p>
+<p>Select the <strong>wheel cog</strong> icon and the <strong>Agent Settings</strong> modal will appear and we can see our solution created from earlier is selected by default. This is due to selecting our solution as the preferred solution in <a href="../04-creating-a-solution/index.html#42-create-a-new-solution">Lesson 04 - Create a new solution</a>.</p>
+<p><img alt="View of Agent Settings" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_02_AgentSettings.png" /></p>
+</li>
+<li>
+<p>Select <strong>Cancel.</strong> Submit the prompt description and Copilot Studio will begin provisioning our agent.</p>
+</li>
+<li>
+<p>Once the agent has been provisioned, you'll see a confirmation appear. Notice how AI automatically generated the <strong>name</strong>, <strong>description</strong> and <strong>instructions</strong> for your agent. The orchestration mode is enabled by default (found in <strong>Settings</strong>) and the default model is used for the response model of the agent.</p>
+<blockquote>
+<p>[!WARNING] Reminder: AI generated instructions may differ across sessions</p>
+<p>When you start by describing your agent in natural language, the AI generated name, description, instructions can vary in each session. This also applies to the proposed triggers, channels, knowledge sources and tools.</p>
+</blockquote>
+<p><img alt="Setting up agent" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_03_AgentProvisioned.png" /></p>
+</li>
+<li>
+<p>Scroll down to review the AI suggestions for knowledge sources, tools and triggers.</p>
+<p><img alt="Knowledge sources and tools sections with suggestions from AI" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_04_KnowledgeAndTools.png" /></p>
+</li>
+<li>
+<p>Scroll down some more to review the Connected Agents, Topics and Suggested Prompts sections.</p>
+<p><img alt="Connected Agents, Topics and Suggested Prompts sections" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_05_ConnectedAgentsTopicsSuggestedPrompts.png" /></p>
+</li>
+<li>
+<p>We'll next double check our agent has correctly been created in the <code>Contoso Helpdesk Agent</code> solution. Select <strong>Settings</strong> on the upper right.</p>
+<p><img alt="Select Settings" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_06_AgentSettings.png" /></p>
+</li>
+<li>
+<p>We can see under <strong>Advanced</strong> that the agent has been created in the <code>Contoso Helpdesk Agent</code> solution. Nice! Exit from settings.</p>
+<p><img alt="Solution created in Contoso Helpdesk Agent solution" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_07_AdvancedSettings.png" /></p>
+</li>
+<li>
+<p>Now let's update the name of our agent. Select <strong>Edit</strong> in the <strong>Details</strong> section.</p>
+<p><img alt="Select Edit in Details section" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_08_EditDetails.png" /></p>
+</li>
+<li>
+<p>Enter the following as the name of the agent and <strong>Save</strong> the updated details.</p>
+<p><code>text
+Contoso Helpdesk Agent</code></p>
+<p><img alt="Update agent name" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_09_AgentName.png" /></p>
+</li>
+<li>
+<p>We'll now add the suggested knowledge sources. In the <strong>Knowledge</strong> section, select <strong>+ Add</strong> for the website URL of <code>https://support.microsoft.com</code></p>
+<p><img alt="Select add for the suggested website URL" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_10_AddSuggestedWebsite.png" /></p>
+</li>
+<li>
+<p>The <strong>Add public websites</strong> modal appears with the website URL. Select <strong>Add</strong>.</p>
+<p><img alt="Select add" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_11_AddWebsite.png" /></p>
+</li>
+<li>
+<p>Add another website using the below URL and select <strong>Add to agent</strong>.</p>
+<p><code>text
+https://learn.microsoft.com/troubleshoot/</code></p>
+<p><img alt="Add second website URL" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_12_AddAdditionalWebsite.png" /></p>
+</li>
+<li>
+<p>The two website URLs have now been added as knowledge sources for our agent. Select <strong>X Dismiss</strong> to remove the second suggestion by AI.</p>
+<p><img alt="Select Dismiss" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_13_SelectDismiss.png" /></p>
+</li>
+<li>
+<p>By default the <strong>Web Search</strong> setting is enabled. Select the <strong>toggle</strong> to disable the <strong>Web Search</strong> feature as we only want the agent to use the knowledge sources we define.</p>
+<p><img alt="Disable Web Search" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_14_DisableWebSearch.png" /></p>
+</li>
+<li>
+<p>Let's now test our newly created agent. In the <strong>Testing</strong> pane on the right hand side, select the <strong>new test session</strong> icon.</p>
+<p><img alt="Select start new test session in testing pane" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_15_StartNewTestSession.png" /></p>
+</li>
+<li>
+<p>Enter the following question in the <strong>Testing</strong> pane.</p>
+<p><code>text
+How can I check the warranty status of my Surface?</code></p>
+<p><img alt="Test newly created agent" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_16_EnterQuestion.png" /></p>
+</li>
+<li>
+<p>The Activity map will then load which shows us in real-time what path the agent is processing. In this scenario, our agent has understood the question and searches the knowledge sources using the two website URLs.</p>
+<p>Our agent responds with answers that are outlined as numbered step-by-step instructions, as defined in the instructions. The response has references to the <a href="https://support.microsoft.com">https://support.microsoft.com</a> website that the agent formed its response from. This enables users to verify the source of the answer.</p>
+<p><img alt="References in response" src="../../../recruit/06-create-agent-from-conversation/assets/6.1_17_References.png" /></p>
+</li>
+</ol>
+<p>Congratulations! You've built your first custom agent by starting with a description in Copilot Studio 🙌🏻</p>
+<h3 id="62-add-an-internal-knowledge-source-using-a-sharepoint-site">6.2 Add an internal knowledge source using a SharePoint site<a class="headerlink" href="#62-add-an-internal-knowledge-source-using-a-sharepoint-site" title="Permanent link">&para;</a></h3>
+<p>Previously, we added a public website as an external knowledge source for our agent during the conversational creation experience. We're now going to add an internal knowledge source using a SharePoint site. This will be the SharePoint site you created during <a href="../00-course-setup/index.html#step-4-create-new-sharepoint-site">Lesson 00 - Course Setup</a>.</p>
+<ol>
+<li>
+<p>In the <strong>Knowledge</strong> section, select <strong>+ Add knowledge</strong> and select <strong>SharePoint</strong>.</p>
+<p><img alt="Select SharePoint" src="../../../recruit/06-create-agent-from-conversation/assets/6.2_01_SelectSharePoint.png" /></p>
+</li>
+<li>
+<p>Paste in the <strong>address of the SharePoint site</strong> created in <a href="../00-course-setup/index.html#step-4-create-new-sharepoint-site">Lesson 00 - Course Setup</a> in the SharePoint URL field and select <strong>Add</strong>.</p>
+<p>Update the <strong>name</strong> of the SharePoint site to <code>Contoso IT</code> and select <strong>Add to agent</strong>.</p>
+<p><img alt="Update SharePoint site name and select Add to agent" src="../../../recruit/06-create-agent-from-conversation/assets/6.2_02_AddSharePointSite.png" /></p>
+</li>
+<li>
+<p>The SharePoint site has now been added as a knowledge source with a status of <em>Ready</em>. The Status column will show whether the knowledge source has been loaded/connected to successfully, or if there is an issue.</p>
+<p><img alt="SharePoint site status" src="../../../recruit/06-create-agent-from-conversation/assets/6.2_03_SharePointSiteAdded.png" /></p>
+</li>
+</ol>
+<h3 id="63-add-an-internal-knowledge-source-by-uploading-a-document">6.3 Add an internal knowledge source by uploading a document<a class="headerlink" href="#63-add-an-internal-knowledge-source-by-uploading-a-document" title="Permanent link">&para;</a></h3>
+<p>We'll now add another internal knowledge source by uploading a document directly to our agent.</p>
+<ol>
+<li>
+<p>In the <strong>Knowledge</strong> section, select <strong>+ Add knowledge</strong> and select <strong>Upload file</strong> or <strong>select to browse</strong>.</p>
+<p><img alt="Select upload files" src="../../../recruit/06-create-agent-from-conversation/assets/6.3_01_SelectUploadFile.png" /></p>
+</li>
+<li>
+<p>Download this <a href="https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/recruit/06-create-agent-from-conversation/assets/Contoso_Guest_WiFi_Connection_Guide.docx">sample file</a> and select it in your File Explorer. Select <strong>Open</strong>.</p>
+<p><img alt="Select document" src="../../../recruit/06-create-agent-from-conversation/assets/6.3_02_SelectWordFile.png" /></p>
+</li>
+<li>
+<p>The file has been selected for upload. Select <strong>Add to agent</strong> next.</p>
+<p><img alt="Select Add to Agent" src="../../../recruit/06-create-agent-from-conversation/assets/6.3_03_SelectAddToAgent.png" /></p>
+</li>
+<li>
+<p>The document will be in the process of being added to the agent. Wait until the upload has completed, do not close the browser window.</p>
+<p><img alt="Document added" src="../../../recruit/06-create-agent-from-conversation/assets/6.3_04_FileAdded.png" /></p>
+</li>
+<li>
+<p>The status of the document will initially show as <em>In progress</em>, wait until the status has been updated to <strong>Ready</strong> before testing your agent.</p>
+<p><img alt="File status" src="../../../recruit/06-create-agent-from-conversation/assets/6.3_05_FileStatus.png" /></p>
+</li>
+</ol>
+<p>Let's now test our agent!</p>
+<h3 id="64-test-agent">6.4 Test agent<a class="headerlink" href="#64-test-agent" title="Permanent link">&para;</a></h3>
+<p>We'll test our four knowledge sources by asking questions to our Contoso Helpdesk Agent.</p>
+<ol>
+<li>
+<p>Select the <strong>new test session</strong> icon in the test pane.</p>
+<p>Enter the following question to test our public website (external) knowledge source.</p>
+<p><code>text
+  How can I find the serial number on my Surface device?</code></p>
+<p><img alt="Select start a new test session icon" src="../../../recruit/06-create-agent-from-conversation/assets/6.4_01_EnterQuestion1.png" /></p>
+</li>
+<li>
+<p>You'll next see the agent reviewing the knowledge sources and providing a response using the website knowledge source.</p>
+<p>A response will be returned and notice how there are references to the web page it formed its answer from.</p>
+<p><img alt="Question 1 response" src="../../../recruit/06-create-agent-from-conversation/assets/6.4_02_Question1Response.png" /></p>
+</li>
+<li>
+<p>If you scroll down the knowledge modal in the activity map, you'll see the other knowledge sources the agent searched, which is the other website URL, SharePoint site and the uploaded file.</p>
+<p>However these were not used as in the <strong>Referenced sources</strong> section, the first website knowledge source was only referenced. The answer was grounded using the first website knowledge source. If you select the references, you'll be directed to the web page.</p>
+<p><img alt="Knowledge sources referenced and searched" src="../../../recruit/06-create-agent-from-conversation/assets/6.4_03_OtherSourcesSearchedOver.png" /></p>
+</li>
+<li>
+<p>Let's now test both our SharePoint site knowledge source and document knowledge source in a single message. Enter the following question.</p>
+<p><code>text
+How can I access our company's Contoso VPN from my device? How do guests connect to the Contoso Guest wifi?</code></p>
+<p><img alt="Test SharePoint and document knowledge sources" src="../../../recruit/06-create-agent-from-conversation/assets/6.4_04_EnterQuestion2Question3.png" /></p>
+</li>
+<li>
+<p>Once again you'll see the agent reviewing all four knowledge sources to generate a response to the two questions submitted in a single message. The agent responds to both questions in a single message, and provides separate references of where it generated its response from.</p>
+<p>In the knowledge modal in the activity map, you'll see the SharePoint site referenced for the Question 1 in regard to accessing the Contoso VPN. You have full visibility of what knowledge sources were used to answer both questions in the activity modal.</p>
+<p><img alt="Knowledge sources referenced for Question 1 and Question 2" src="../../../recruit/06-create-agent-from-conversation/assets/6.4_05_Question2Response.png" /></p>
+</li>
+<li>
+<p>Scroll down to the response for Question 2 in regard to the Contoso Guest wifi. Again, we'll see a response that's grounded using the uploaded file that contains the details.</p>
+<p><img alt="Question 3 response" src="../../../recruit/06-create-agent-from-conversation/assets/6.4_06_Question3Response.png" /></p>
+</li>
+<li>
+<p>In the activity modal, notice how the second website URL was also referred to but not used as one of the referenced sources.</p>
+<p><img alt="Activity modal of other sources searched over" src="../../../recruit/06-create-agent-from-conversation/assets/6.4_07_OtherSourcesSearchedOver.png" /></p>
+</li>
+<li>
+<p>It's always good to verify the generated response is correct. Select the document reference and a modal will appear with the text from the document that reflects the answer.</p>
+<p><img alt="Review document" src="../../../recruit/06-create-agent-from-conversation/assets/6.4_08_VerifyDocument.png" /></p>
+</li>
+</ol>
+<p>The agent can answer multiple questions in a single message, and search the knowledge sources + reference the knowledge sources in its response. Make sure to always verify the response is correct by reviewing the references.</p>
+<h2 id="mission-complete">✅ Mission Complete<a class="headerlink" href="#mission-complete" title="Permanent link">&para;</a></h2>
+<p>Congratulations! 👏🏻 You've learnt how to create your own custom agent by starting with a description. Your custom agent can chat over your data from four different knowledge sources 🙌🏻</p>
+<p>This is the end of <strong>Lab 06 - Create an agent with AI</strong>, select the link below to move to the next lesson. Your custom agent created in this lab will be used in the next lesson's lab.</p>
+<p>⏭️ <a href="../07-add-new-topic-with-trigger/index.html">Move to <strong>Add a new Topic with trigger</strong> lesson</a></p>
+<p>Welcome to the elite. You now know how to forge digital agents that speak your language, reference your data, and support your team. Keep going—your mission’s just getting started.</p>
+<h2 id="tactical-resources">📚 Tactical Resources<a class="headerlink" href="#tactical-resources" title="Permanent link">&para;</a></h2>
+<p>🔗 <a href="https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-get-started?context=%2Fmicrosoft-365-copilot%2Fextensibility%2Fcontext/?WT.mc_id=power-172617-ebenitez">Quickstart: Create and deploy an agent</a></p>
+<p>🔗 <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-first-bot?WT.mc_id=power-172617-ebenitez">Create and delete agents</a></p>
+<p>🔗 <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-fundamentals/?WT.mc_id=power-172617-ebenitez">Key concepts - Authoring agents</a></p>
+<p>📺 <a href="https://aka.ms/ai-in-action/copilot-studio/ep1">Create a custom agent using natural language</a></p>
+<p>📺 <a href="https://aka.ms/ai-in-action/copilot-studio/ep2">Add knowledge to your agents</a></p>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/recruit/06-create-agent-from-conversation" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

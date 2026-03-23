@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Completion Badges Operative | Operative | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../operative/index.html">Operative</a> <span>/</span> Course Completion Badges Operative</div>
+    <h1 id="final-mission-securing-your-operative-badge">🚨 Final Mission: Securing Your Operative Badge<a class="headerlink" href="#final-mission-securing-your-operative-badge" title="Permanent link">&para;</a></h1>
+<h2 id="codename-operation-course-completion">🕵️‍♂️ CODENAME: <code>OPERATION COURSE COMPLETION</code><a class="headerlink" href="#codename-operation-course-completion" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>⏱️ Operation Time Window:</strong> <code>~5 minutes</code>  </p>
+</blockquote>
+<h2 id="mission-brief">🎯 Mission Brief<a class="headerlink" href="#mission-brief" title="Permanent link">&para;</a></h2>
+<p>Welcome, Operative. You’ve completed your training. Now it’s time to <strong>make it official</strong>.</p>
+<p>This final mission verifies that:</p>
+<ul>
+<li>You completed the hands-on work</li>
+<li>Your solution runs in a real environment</li>
+<li>Your badge is issued accurately and fairly</li>
+</ul>
+<p>Badges aren’t auto-issued. They’re validated by humans.<br />
+That’s why <strong>every step below matters</strong>.</p>
+<h2 id="secure-your-operative-badge">🏅 Secure Your Operative Badge<a class="headerlink" href="#secure-your-operative-badge" title="Permanent link">&para;</a></h2>
+<p>Every Agent Academy path, from <strong>Recruit → Operative → Commander</strong>, includes an official digital badge issued through the <a href="https://globalai.community/">Global AI Community</a>.</p>
+<p>These badges are:</p>
+<ul>
+<li>Verifiable</li>
+<li>Shareable (LinkedIn, resumes, portfolios)</li>
+<li>Tied to real technical work, not just attendance</li>
+</ul>
+<p><img alt="Operative Badge" src="../../../operative/course-completion-badges-operative/assets/operativebadge.png" /></p>
+<p>To ensure badges remain meaningful, we follow a <strong>strict validation protocol</strong>.</p>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>Only the Hiring Agent built in the Operative path is eligible for this badge.</strong></p>
+<p>Submissions using screenshots from <strong>any other agent</strong> (personal projects, demos, experiments, or agents built outside the Recruit labs) <strong>will be rejected</strong>, even if the agent works correctly.</p>
+<p>Your screenshots must clearly show the <strong>Hiring Agent</strong> created by following the Operative path instructions.</p>
+</blockquote>
+<h3 id="submission-protocol">🧭 Submission Protocol<a class="headerlink" href="#submission-protocol" title="Permanent link">&para;</a></h3>
+<p>Please follow <strong>each step exactly and in order</strong>.<br />
+Missing or incomplete submissions are the #1 cause of badge delays.</p>
+<h3 id="1-star-the-agent-academy-github-repo">1. ⭐ Star the Agent Academy GitHub Repo<a class="headerlink" href="#1-star-the-agent-academy-github-repo" title="Permanent link">&para;</a></h3>
+<p>👉 <strong><a href="https://github.com/microsoft/agent-academy">Agent Academy GitHub Repo</a></strong></p>
+<p><strong>Why this matters:</strong></p>
+<ul>
+<li>It helps others discover the Academy</li>
+<li>It signals active community engagement</li>
+<li>It directly supports continued investment in the project</li>
+</ul>
+<p>Starring the repo is quick, free, and required for badge eligibility.</p>
+<h3 id="2-submit-the-operative-completion-form">2. 📤 Submit the Operative Completion Form<a class="headerlink" href="#2-submit-the-operative-completion-form" title="Permanent link">&para;</a></h3>
+<p>👉 <strong><a href="https://aka.ms/agent-academy-operative/badge">Operative Completion Form</a></strong></p>
+<p>This is the <strong>primary validation step</strong>. Submissions without clear evidence cannot be approved.</p>
+<h4 id="required-evidence-all-mandatory">Required Evidence (All Mandatory)<a class="headerlink" href="#required-evidence-all-mandatory" title="Permanent link">&para;</a></h4>
+<p>Include <strong>three screenshots</strong>, clearly visible and unedited:</p>
+<ul>
+<li>📸 <strong>A screenshot of your solution file</strong></li>
+<li>Environment name visible</li>
+<li>The <strong>All</strong> section expanded</li>
+<li>
+<p>Confirms <em>you</em> built it and <em>where</em> it lives</p>
+<p><img alt="Solution" src="../../../operative/course-completion-badges-operative/assets/solution.png" /></p>
+</li>
+<li>
+<p>📸 <strong>Hiring Agent Overview Screen</strong></p>
+</li>
+<li>Environment name visible  </li>
+<li>
+<p>Confirms the agent runs and responds</p>
+<p><img alt="Hiring Agent" src="../../../operative/course-completion-badges-operative/assets/HiringAgent.png" /></p>
+</li>
+<li>
+<p>📸 <strong>Interview Agent Overview Screen</strong></p>
+</li>
+<li>Environment name visible  </li>
+<li>
+<p>Confirms the agent runs and responds</p>
+<p><img alt="Interview Agent" src="../../../operative/course-completion-badges-operative/assets/InterviewAgent.png" /></p>
+</li>
+<li>
+<p>📝 <strong>All form fields completed</strong></p>
+</li>
+<li>Incomplete forms are automatically flagged</li>
+</ul>
+<blockquote>
+<p>[!TIP]
+⚠️ Blurry screenshots, cropped environment names, or missing info will result in a validation comment and delay.</p>
+<p>Click the <strong>Paste, drop or add files here</strong> button in the Final Solutions Screenshots field to add your images. Do not link to a document (we won't have access)</p>
+<p>If you can't fit all the details on one screenshot (instructions, knowledge, tools, agents, etc), you can upload multiple screenshots.</p>
+</blockquote>
+<p><img alt="Upload Image" src="../../../operative/course-completion-badges-operative/assets/uploadimage.png" /></p>
+<h3 id="3-complete-the-badge-validation-form">3. 🧾 Complete the Badge Validation Form<a class="headerlink" href="#3-complete-the-badge-validation-form" title="Permanent link">&para;</a></h3>
+<p>👉 <strong><a href="https://aka.ms/agent-academy-operative/form">Badge Validation Form</a></strong></p>
+<p>This form:</p>
+<ul>
+<li>Links your submission to badge issuance</li>
+<li>Ensures correct email to send the badge to</li>
+<li>Allows you to agree to receiving a badge through the Global AI Community</li>
+</ul>
+<p>Yes, it’s separate. Yes, it’s required.<br />
+This keeps the system scalable as participation grows.</p>
+<h3 id="4-create-log-in-to-your-global-ai-community-account">4. 🔐 Create &amp; Log In to Your Global AI Community Account<a class="headerlink" href="#4-create-log-in-to-your-global-ai-community-account" title="Permanent link">&para;</a></h3>
+<p>👉 <strong><a href="https://globalai.community/auth/login">Global AI Community Account Log In</a></strong></p>
+<p>Badges are issued <strong>through this platform</strong>.</p>
+<p>If you don’t have an account:</p>
+<ul>
+<li>Create one using the <strong>same email</strong> you used in your forms</li>
+<li>Otherwise, your badge can’t be delivered</li>
+</ul>
+<p>No account = no badge issuance (even with a valid submission).</p>
+<h2 id="badge-deployment-timeline">⏳ Badge Deployment Timeline<a class="headerlink" href="#badge-deployment-timeline" title="Permanent link">&para;</a></h2>
+<p>Once all steps are completed correctly:</p>
+<p><strong>⏱️ Typical issuance:</strong> <strong>~14 business days</strong></p>
+<p>We review submissions manually to ensure fairness and quality.</p>
+<p>If any information is missing (screenshots, no badge form submission, etc), we will reply to your issue and inform you of what's missing. You'll have two weeks to respond with the required info. If that isn't provided we will close your issue and you'll have to go through the process again.</p>
+<blockquote>
+<p>[!NOTE]
+Please don’t DM advocates or submit duplicate requests.<br />
+Duplicate entries slow everyone down.</p>
+</blockquote>
+<h2 id="mission-intel">🧠 Mission Intel<a class="headerlink" href="#mission-intel" title="Permanent link">&para;</a></h2>
+<p>Every submission is reviewed by a real human who wants you to succeed 💖  </p>
+<p>Your participation:</p>
+<ul>
+<li>Improves future Academy paths</li>
+<li>Shapes upcoming Commander-level content</li>
+<li>Helps justify continued expansion (labs, badges, side-quests)</li>
+</ul>
+<p>More missions are coming.</p>
+<h2 id="stay-mission-ready">📡 Stay Mission-Ready<a class="headerlink" href="#stay-mission-ready" title="Permanent link">&para;</a></h2>
+<p>🎖 Congratulations, Operative.<br />
+You didn’t just watch content—you <em>built something</em>.</p>
+<h2 id="tactical-resources">📚 Tactical Resources<a class="headerlink" href="#tactical-resources" title="Permanent link">&para;</a></h2>
+<p>Learn more about Power Platform Advocacy:</p>
+<p>⚡ <a href="https://aka.ms/power-advocates">Power Platform Advocacy Hub</a></p>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/operative/final-mission" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commander (Preview) | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../commander-preview/index.html">Commander (Preview)</a></div>
+    <h1 id="welcome-commander-preview">Welcome Commander (Preview)<a class="headerlink" href="#welcome-commander-preview" title="Permanent link">&para;</a></h1>
+<p><img alt="Copilot Studio Agent Academy Commander" src="../../images/mcs-agent-academy-commander-badge.png" /></p>
+<blockquote>
+<p>[!NOTE]
+⚠️ This is a <strong>preview</strong> of the Commander curriculum. Content is under active development.</p>
+</blockquote>
+<p><strong>Welcome, Commander.</strong><br />
+Your elite mission, should you choose to accept it, is to master the most advanced capabilities of <strong>Microsoft Copilot Studio</strong> and lead the charge in building <strong>production-ready, enterprise-scale agent solutions</strong>.</p>
+<p>This advanced training takes you beyond multi-agent orchestration into the cutting edge of agent development: from computer-using agents and code interpretation to voice-enabled experiences, governance, and deployment at scale.</p>
+<h2 id="who-this-is-for">🧬 Who This Is For<a class="headerlink" href="#who-this-is-for" title="Permanent link">&para;</a></h2>
+<p>This elite course is ideal for:</p>
+<ul>
+<li><strong>Solution architects</strong> designing enterprise-scale AI deployments</li>
+<li><strong>Developers</strong> building production-ready, governed agent solutions</li>
+<li><strong>IT professionals</strong> implementing advanced security and ALM practices</li>
+<li><strong>AI specialists</strong> extending Copilot Studio with Azure AI and custom models</li>
+<li>Anyone ready to <strong>command</strong> the full breadth of Copilot Studio capabilities</li>
+</ul>
+<h2 id="curriculum-overview">🧭 Curriculum Overview<a class="headerlink" href="#curriculum-overview" title="Permanent link">&para;</a></h2>
+<p>This academy is structured as a progressive series of advanced operations. Each mission deepens your mastery of enterprise agent capabilities.</p>
+<table>
+<thead>
+<tr>
+<th>Mission</th>
+<th>Title</th>
+<th>Operation Briefing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01</code></td>
+<td>🔌 <a href="./01-advanced-mcp/index.html">Advanced MCP Server Usage</a></td>
+<td>Connect to Dataverse MCP, add existing MCP servers, and explore the Power Apps MCP server</td>
+</tr>
+<tr>
+<td><code>02</code></td>
+<td>🖥️ <a href="./02-computer-using-agents/index.html">Computer Using Agents (CUA)</a></td>
+<td>Automate apps and websites with virtual mouse and keyboard interactions</td>
+</tr>
+<tr>
+<td><code>03</code></td>
+<td>🐍 <a href="./03-code-interpreter/index.html">Code Interpreter</a></td>
+<td>Run Python scripts in a sandbox for analysis, charting, and file generation</td>
+</tr>
+<tr>
+<td><code>04</code></td>
+<td>🤝 <a href="./04-human-in-the-loop/index.html">Human in the Loop (HITL)</a></td>
+<td>Create multi-stage approval flows mixing AI decisions and manual review</td>
+</tr>
+<tr>
+<td><code>05</code></td>
+<td>🎙️ <a href="./05-voice-enabled-agents/index.html">Voice-enabled Agents</a></td>
+<td>Build agents that handle phone calls, speech, and dual-tone multi-frequency (DTMF) input</td>
+</tr>
+<tr>
+<td><code>06</code></td>
+<td>🌍 <a href="./06-localization/index.html">Localization</a></td>
+<td>Build multilingual agents with language detection, dynamic switching, and time zone accommodation</td>
+</tr>
+<tr>
+<td><code>07</code></td>
+<td>🧠 <a href="./07-azure-ai-byom/index.html">Extend with Azure AI &amp; BYOM</a></td>
+<td>Integrate Azure AI Search, Azure AI Foundry, and bring your own models</td>
+</tr>
+<tr>
+<td><code>08</code></td>
+<td>📚 <a href="./08-knowledge-deep-dive/index.html">Knowledge Deep Dive</a></td>
+<td>Optimize knowledge sources, connect SharePoint, and understand security</td>
+</tr>
+<tr>
+<td><code>09</code></td>
+<td>🔄 <a href="./09-handoff-to-human/index.html">Handoff to Human Agents</a></td>
+<td>Configure escalation to live agents with context transfer across supported engagement hubs</td>
+</tr>
+<tr>
+<td><code>10</code></td>
+<td>🔐 <a href="./10-governance-auth-dlp/index.html">Governance Essentials with Authentication, Channels &amp; DLP</a></td>
+<td>Secure agent access with SSO, authentication, and DLP policies</td>
+</tr>
+<tr>
+<td><code>11</code></td>
+<td>🧪 <a href="./11-test-monitor-debug/index.html">Test, Monitor, Debug &amp; Analytics</a></td>
+<td>Test panel, activity maps, conversation snapshots, automated agent evaluations, Analytics dashboards, custom telemetry, and Power BI reporting</td>
+</tr>
+<tr>
+<td><code>12</code></td>
+<td>🚀 <a href="./12-deploy-solutions-pipelines/index.html">Deploy Agents with Solutions &amp; Pipelines</a></td>
+<td>Environment strategies, solutions, component collections, connections, sharing controls, and Pipelines</td>
+</tr>
+<tr>
+<td><code>13</code></td>
+<td>🏁 <a href="./13-next-steps-best-practices/index.html">Next Steps and Best Practices</a></td>
+<td>Apply implementation guides, Power CAT tools, and the Well-Architected Framework</td>
+</tr>
+</tbody>
+</table>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/commander-preview" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 09: Add An Agent Flow | Recruit | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../recruit/index.html">Recruit</a> <span>/</span> Module 09: Add An Agent Flow</div>
+    <h1 id="mission-09-add-an-agent-flow-to-your-topic-for-automation">🚨 Mission 09: Add an agent flow to your Topic for automation<a class="headerlink" href="#mission-09-add-an-agent-flow-to-your-topic-for-automation" title="Permanent link">&para;</a></h1>
+<h2 id="codename-operation-automation-powerhouse">🕵️‍♂️ CODENAME: <code>OPERATION AUTOMATION POWERHOUSE</code><a class="headerlink" href="#codename-operation-automation-powerhouse" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>⏱️ Operation Time Window:</strong> <code>~30 minutes</code>  </p>
+</blockquote>
+<p>🎥 <strong>Watch the Walkthrough</strong></p>
+<p><a href="https://www.youtube.com/watch?v=vtLZJT3eBXg" title="Watch the walkthrough on YouTube"><img alt="Agent flow video thumbnail" src="../../../recruit/09-add-an-agent-flow/assets/video-thumbnail.jpg" /></a></p>
+<h2 id="mission-brief">🎯 Mission Brief<a class="headerlink" href="#mission-brief" title="Permanent link">&para;</a></h2>
+<p>Your agent can now converse with users and provide information, but true operational excellence requires your agent to take action. This mission will transform your conversational agent into an automation powerhouse by equipping it with agent flows.</p>
+<p>By mission's end, you'll have created an end-to-end device request automation that captures user input through an adaptive card, retrieves data from SharePoint, sends notifications to managers via email, and provides seamless user feedback - all orchestrated by your agent through intelligent workflow automation.</p>
+<h2 id="objectives">🔎 Objectives<a class="headerlink" href="#objectives" title="Permanent link">&para;</a></h2>
+<p>In this mission, you’ll learn:</p>
+<ol>
+<li>Understanding what agent flows are and how they differ from Power Automate cloud flows for automation</li>
+<li>Learning the key features that make agent flows powerful including AI actions and natural language authoring</li>
+<li>Exploring the agent flow designer and how to use expressions for dynamic data handling</li>
+<li>Creating a complete device request automation that integrates SharePoint data and email notifications</li>
+</ol>
+<h2 id="what-is-an-agent-flow">🤔 What is an agent flow?<a class="headerlink" href="#what-is-an-agent-flow" title="Permanent link">&para;</a></h2>
+<p>Agent flows are a powerful way to automate repetitive tasks and integrate your apps and services. Think of them as structured, step-by-step workflows that your agent can execute to automate tasks or connect with other applications and services. You can think of them as mini workflows that help your agent do things like send notifications, update records, or respond to events.</p>
+<p>Unlike autonomous agents that use AI to make decisions on the fly, agent flows are <strong>deterministic workflows</strong> - meaning they follow the same path every time, ensuring consistent and reliable results.</p>
+<p>In simple terms:</p>
+<ul>
+<li>They help your agent <em>do things</em>, not just <em>say things</em> to users.</li>
+<li>They're reusable across topics and agents, and can be triggered by user messages, events, or other applications and services.</li>
+</ul>
+<h2 id="yes-but-how-is-it-different-to-power-automate-cloud-flows">🙋🏽 Yes, but how is it different to Power Automate cloud flows?<a class="headerlink" href="#yes-but-how-is-it-different-to-power-automate-cloud-flows" title="Permanent link">&para;</a></h2>
+<p>Both agent flows and Power Automate cloud flows help automate tasks. They're designed for different purposes and work in different ways.</p>
+<h3 id="agent-flows-in-copilot-studio">🤖 Agent flows in Copilot Studio<a class="headerlink" href="#agent-flows-in-copilot-studio" title="Permanent link">&para;</a></h3>
+<p><strong>What they're for:</strong></p>
+<ul>
+<li>Built for conversational and autonomous agents (via agent instructions) in Copilot Studio.</li>
+<li>Focused on smart, AI-driven automation that interacts with business systems.</li>
+</ul>
+<p><strong>Why they're useful:</strong></p>
+<ul>
+<li>Easy to build and manage directly in Copilot Studio.</li>
+<li>Great for automating tasks that happen <em>during the conversation</em> with users such as submitting a leave request.</li>
+<li>You don't need a separate Power Automate license as billing is based on usage inside Copilot Studio. This can save time and cost for enterprise teams.</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>You can't share them, copy them, or assign co-owners.</li>
+<li>Agent flows are only visible and usable within Copilot Studio.</li>
+<li>Currently, event triggers for agents can be edited in the Power Automate maker portal.</li>
+</ul>
+<h3 id="power-automate-cloud-flows">☁️ Power Automate cloud flows<a class="headerlink" href="#power-automate-cloud-flows" title="Permanent link">&para;</a></h3>
+<p><strong>What they're for:</strong></p>
+<ul>
+<li>Designed for general-purpose automation across many apps and services.</li>
+<li>Can run independently or work alongside agent flows.</li>
+</ul>
+<p><strong>Why they're useful:</strong></p>
+<ul>
+<li>Offers a wide range of connectors.</li>
+<li>Ideal for automating processes outside of agents.</li>
+<li>Can be shared, reused, and managed across teams.</li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>You need a Power Automate license to use them.</li>
+</ul>
+<h3 id="summary">📗 Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Use this</th>
+<th style="text-align: left;">When you want to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Agent flows</td>
+<td style="text-align: left;">Automate tasks inside an agent, use AI, and keep everything in Copilot Studio</td>
+</tr>
+<tr>
+<td style="text-align: left;">Power Automate cloud flows</td>
+<td style="text-align: left;">Automate across apps and services, or build workflows outside of agents</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-use-agent-flows">👍🏻 Why use agent flows<a class="headerlink" href="#why-use-agent-flows" title="Permanent link">&para;</a></h2>
+<p>Agent flows always follow a fixed path - they do the same thing every time when given the same input.</p>
+<p>This makes them:</p>
+<ul>
+<li><strong>Reliable</strong> - you can trust that they'll behave the same way every time.</li>
+<li><strong>Predictable</strong> - you know what result to expect when the flow runs.</li>
+<li><strong>Rule based</strong> - they follow steps that you define.</li>
+</ul>
+<p>Other benefits are:</p>
+<ul>
+<li><strong>Automation</strong> - enables your agent to handle repetitive tasks such as submitting forms or sending notifications.</li>
+<li><strong>Connected</strong> - connect with 1400+ connectors like ServiceNow, SharePoint, Salesforce. Otherwise you can build your own custom connector.</li>
+<li><strong>Tightly integrated</strong> - agent flows are part of the agent's logic, they're triggered directly by user messages or actions in the conversation.</li>
+<li><strong>Scalability</strong> - reuse flows across multiple agents or scenarios.</li>
+<li><strong>No-code or low-code</strong> - you can build flows using natural language or a visual designer.</li>
+<li><strong>All-in-one-platform</strong> - you can design, test and deploy agent flows in one place - Copilot Studio. No need to switch between platforms.</li>
+</ul>
+<h2 id="how-do-agent-flows-enhance-your-agent">🏄🏻‍♂️ How do agent flows enhance your agent?<a class="headerlink" href="#how-do-agent-flows-enhance-your-agent" title="Permanent link">&para;</a></h2>
+<p>Agent flows expand what your agent can do beyond "chatting" with users. They allow it to take action and interact with systems.</p>
+<p>Let's say you're working in a finance department and you receive a lot of invoices from vendors. Normally, someone has to read each invoice, pull out the important details - the amount, date, who it's from, and check if everything matches your records. Then send it to the right person for approval. This takes time and effort.</p>
+<p>With agent flows in Copilot Studio, you can automate this process. As soon as the invoice comes in, the agent:</p>
+<ol>
+<li>Reads the document using intelligent document processing to find the key information.</li>
+<li>Checks the details against your enterprise data to make sure everything looks correct.</li>
+<li>Route it for approval to the right person(s).</li>
+</ol>
+<p>This saves time, reduces mistakes and makes the whole process much smoother.</p>
+<h3 id="think-of-it-this-way">Think of it this way<a class="headerlink" href="#think-of-it-this-way" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Agents</strong>: the smart decision-makers</li>
+<li><strong>Agent flows</strong>: the reliable executors</li>
+</ul>
+<h3 id="why-it-matters">Why it matters<a class="headerlink" href="#why-it-matters" title="Permanent link">&para;</a></h3>
+<ul>
+<li>You get the best of both worlds: reliable automation and flexible AI.</li>
+<li>It's easy to build and update flows as your business needs change.</li>
+<li>You can scale automation across teams.</li>
+</ul>
+<h2 id="key-features-that-make-agent-flows-powerful">🔌 Key features that make agent flows powerful<a class="headerlink" href="#key-features-that-make-agent-flows-powerful" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Natural language authoring</strong></p>
+<ul>
+<li>You can describe what you want the flow to do in plain English.</li>
+<li>Copilot understands your intent and builds the flow for you.</li>
+<li>No need to write code - explain your idea.</li>
+</ul>
+</li>
+<li>
+<p><strong>AI actions</strong></p>
+<p>Use AI to:</p>
+<ul>
+<li>Read and understand documents or images.</li>
+<li>Summarize long content into short, useful answers.</li>
+<li>Make smart recommendations or decisions.</li>
+</ul>
+</li>
+<li>
+<p><strong>Generative actions</strong></p>
+<ul>
+<li>These let the flow adapt in real time.</li>
+<li>The agent can plan and adjust steps based on changing information.</li>
+</ul>
+</li>
+<li>
+<p><strong>Integration actions</strong></p>
+<ul>
+<li>Connect your flow to other tools like Outlook, Microsoft Teams, ServiceNow, SharePoint and other applications and services, through +1400 built-in connectors or from your own custom connector.</li>
+<li>This helps your agent work with the apps your team already uses.</li>
+</ul>
+</li>
+<li>
+<p><strong>Human in the loop</strong></p>
+<ul>
+<li>Add approval steps where a person needs to review or confirm something.</li>
+<li><a href="https://learn.microsoft.com/microsoft-copilot-studio/flows-advanced-approvals?WT.mc_id=power-172621-ebenitez">Advanced approvals</a> supports reminders, delegation, and multi-stage approvals.</li>
+</ul>
+</li>
+</ol>
+<h2 id="how-they-work">⚙️ How they work<a class="headerlink" href="#how-they-work" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Trigger</strong></p>
+<p>An event starts the flow - such as a user asking a question, invoking the flow from a topic, a scheduled time, or an event happening in another system.</p>
+</li>
+<li>
+<p><strong>Actions</strong></p>
+<p>These are steps that the agent follows next - send an email, call an API, update a ticket in ServiceNow.</p>
+</li>
+</ol>
+<h2 id="how-to-create-an-agent-flow">🧶 How to create an agent flow<a class="headerlink" href="#how-to-create-an-agent-flow" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Natural language</strong>: describe what you want the agent to do, and Copilot builds it for you.</li>
+<li><strong>Designer canvas</strong>: drag and drop actions, conditions, and loops in the agent flow designer to build your agent flow.</li>
+</ol>
+<h2 id="what-is-the-agent-flow-designer">🎨 What is the agent flow designer?<a class="headerlink" href="#what-is-the-agent-flow-designer" title="Permanent link">&para;</a></h2>
+<p>It's a visual tool in Copilot Studio that helps you build, edit, and manage agent flows that provide step-by-step instructions your agent follows to complete tasks. It's designed to be straightforward to use, even if you're new to agent flows.</p>
+<h3 id="key-features-of-the-agent-flow-designer">Key features of the agent flow designer<a class="headerlink" href="#key-features-of-the-agent-flow-designer" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Visual canvas</strong></p>
+<ul>
+<li>You can see your entire flow laid out like a diagram.</li>
+<li>Easily zoom in/out, fit the view or use a minimap to navigate large flows.</li>
+</ul>
+</li>
+<li>
+<p><strong>Add and remove actions</strong></p>
+<ul>
+<li>Click the <em>plus (+)</em> button to add a new action such as sending a message or updating an item in a SharePoint list.</li>
+<li>You can search for actions from connectors, and configure them through its settings.</li>
+<li>To remove an action, click the <em>three dots (⋮)</em> and select <em>Delete</em>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Check parameters</strong></p>
+<ul>
+<li>Click on any action to view or edit its settings called <em>parameters</em>.</li>
+<li>You can enter values manually or use <em>expressions</em> to make them dynamic.</li>
+</ul>
+</li>
+<li>
+<p><strong>Version history</strong></p>
+<ul>
+<li>Every time you save your flow, a version is recorded.</li>
+<li>You can go back and view or restore previous version if needed.</li>
+</ul>
+</li>
+<li>
+<p><strong>Error checking</strong></p>
+<ul>
+<li>The <em>Flow Checker</em> highlights any errors.</li>
+<li>All errors will need to be resolved prior to publishing your flow.</li>
+</ul>
+</li>
+<li>
+<p><strong>Publish and test</strong></p>
+<ul>
+<li>Once your flow is error-free, publish to make it live.</li>
+<li>Use the <em>Test</em> feature to run your flow manually or automatically, and check if it works as expected.</li>
+</ul>
+</li>
+</ol>
+<h3 id="why-use-the-agent-flow-designer">Why use the agent flow designer?<a class="headerlink" href="#why-use-the-agent-flow-designer" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Visual and intuitive</strong> - you can build flows by dragging and clicking.</li>
+<li><strong>Safe to experiment</strong> - version history lets you undo changes.</li>
+<li><strong>Built-in testing</strong> - helps you make sure everything works before going live.</li>
+</ul>
+<h2 id="you-mentioned-expressions-what-are-expressions">🔤 You mentioned <em>expressions</em> - what are expressions?<a class="headerlink" href="#you-mentioned-expressions-what-are-expressions" title="Permanent link">&para;</a></h2>
+<p>Expressions are small formulas or commands that help your agent flow work with data. You use them to calculate values, format text, make decisions, or pull specific information from inputs.</p>
+<h3 id="why-use-expressions">Why use expressions?<a class="headerlink" href="#why-use-expressions" title="Permanent link">&para;</a></h3>
+<p>Expressions let you:</p>
+<ul>
+<li><strong>Customize how data is handled</strong> - combine names, format dates.</li>
+<li><strong>Make decisions</strong> - if a value is greater than 10, do something.</li>
+<li><strong>Transform data</strong> - change text to lowercase, extract part of a string.</li>
+<li><strong>Automate logic</strong> - without writing full code.</li>
+</ul>
+<h3 id="what-do-expressions-look-like">What do expressions look like?<a class="headerlink" href="#what-do-expressions-look-like" title="Permanent link">&para;</a></h3>
+<p>Expressions use functions. I'm going to borrow an explanation of what functions are from former Microsoft MVP, Jerry Weinstock.</p>
+<p>!!! quote
+    Functions are built-in logic to transform your data either through simple or complex operations in your expression.</p>
+<p>Functions enable you to build expressions without you needing to write any code.</p>
+<p>The way I like to describe it, is that a function in agent flows is similar to Excel functions. You can perform an operation on data to transform it into a desired output. When building your formula in Excel you select your input value from the cells in a table or a range, and then apply functions to manipulate the data output. An example is using the <code>COUNT</code> function to work out the number of cells that contain numbers from a range.</p>
+<p>In agent flows, instead of referencing data from cells in a table, you're referencing data outputs from the trigger or actions when building your expressions. Continuing with the previous example, use the function <code>length</code> to retrieve the number of items returned from the <em>Get items</em> SharePoint connector action.</p>
+<h3 id="why-do-functions-matter">Why do functions matter?<a class="headerlink" href="#why-do-functions-matter" title="Permanent link">&para;</a></h3>
+<p>Using functions makes your agent flows:</p>
+<ul>
+<li><strong>Smarter</strong> - they can react to different inputs or conditions.</li>
+<li><strong>Flexible</strong> - you can customize how data is handled.</li>
+<li><strong>Efficient</strong> - you avoid manual steps by automating logic.</li>
+</ul>
+<h3 id="most-useful-functions">Most useful functions<a class="headerlink" href="#most-useful-functions" title="Permanent link">&para;</a></h3>
+<p>The following are common functions used in agent flows. For the full list of functions, head to the <a href="https://learn.microsoft.com/azure/logic-apps/workflow-definition-language-functions-reference?WT.mc_id=power-172621-ebenitez">reference guide</a>.</p>
+<h4 id="text">🔡 Text<a class="headerlink" href="#text" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p><code>concat()</code> - Joins two or more pieces of text together.</p>
+<ul>
+<li>Example: <code>concat('Hello ', firstName)</code> → “Hello John”</li>
+</ul>
+</li>
+<li>
+<p><code>toLower()</code> / <code>toUpper()</code> - Changes text to lowercase or uppercase.</p>
+<ul>
+<li>Useful for standardizing input.</li>
+</ul>
+</li>
+<li>
+<p><code>substring()</code> - Extracts part of a string.</p>
+<ul>
+<li>Example: Get the first 3 letters of a name.</li>
+</ul>
+</li>
+<li>
+<p><code>trim()</code> - Removes spaces from the beginning and end of text.</p>
+</li>
+</ul>
+<h4 id="math-and-number">🔢 Math and number<a class="headerlink" href="#math-and-number" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>add()</code>, <code>sub()</code>, <code>mul()</code>, <code>div()</code> - Basic math operations.<ul>
+<li>Example: <code>add(5, 3)</code> - the output is 8</li>
+</ul>
+</li>
+</ul>
+<h4 id="date-and-time">📅 Date and time<a class="headerlink" href="#date-and-time" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p><code>utcNow()</code> - Gets the current date and time in UTC.</p>
+<ul>
+<li>Great for timestamps.</li>
+</ul>
+</li>
+<li>
+<p><code>addDays()</code>, <code>addHours()</code> - Adds time to a date.</p>
+<ul>
+<li>Example: <code>addDays(utcNow(), 7)</code> output is 7 days from now.</li>
+</ul>
+</li>
+<li>
+<p><code>formatDateTime()</code> - Formats a date into a readable string.</p>
+<ul>
+<li>Example: Monday, July 7, 2025</li>
+</ul>
+</li>
+</ul>
+<h4 id="logical">✅ Logical<a class="headerlink" href="#logical" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p><code>if()</code> - Runs one value if true, another if false.</p>
+<ul>
+<li>Example: <code>if(score &gt; 50, 'Pass', 'Fail')</code></li>
+</ul>
+</li>
+<li>
+<p><code>equals()</code> - Checks if two values are the same.</p>
+</li>
+<li>
+<p><code>and()</code>, <code>or()</code>, <code>not()</code> - Combine multiple conditions.</p>
+</li>
+</ul>
+<h4 id="other-handy-functions">🪣 Other handy functions<a class="headerlink" href="#other-handy-functions" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p><code>coalesce()</code> - Returns the first non-empty value.</p>
+<ul>
+<li>Useful for fallback/default values.</li>
+</ul>
+</li>
+<li>
+<p><code>guid()</code> - Generates a unique ID.</p>
+<ul>
+<li>Useful for tracking or logging.</li>
+</ul>
+</li>
+<li>
+<p><code>length()</code> - Counts how many characters or items are in a string or array.</p>
+</li>
+</ul>
+<h2 id="best-practices">⭐ Best practices<a class="headerlink" href="#best-practices" title="Permanent link">&para;</a></h2>
+<p>Here are some best practices for building agent flows in Copilot Studio.</p>
+<ol>
+<li>
+<p><strong>Start simple and build gradually</strong></p>
+<ul>
+<li>Begin with a small, clear task such as sending a message.</li>
+<li>Add more steps after testing the basics of your automation.</li>
+</ul>
+</li>
+<li>
+<p><strong>Use clear and descriptive action names</strong></p>
+<ul>
+<li>Label each step clearly so you know and your team understands what it does.</li>
+<li>Example: instead of the default name of "Update item" for the SharePoint connector action, rename it to what it's updating, such as "Update device status."</li>
+</ul>
+</li>
+<li>
+<p><strong>Check for errors before publishing</strong></p>
+<ul>
+<li>Use the <strong>flow checker</strong> to find and fix any issues.</li>
+<li>You can't publish flows if there are errors, so try to resolve them when they occur.</li>
+</ul>
+</li>
+<li>
+<p><strong>Test your flow thoroughly</strong></p>
+<ul>
+<li>Just because it saves and publishes, doesn't mean it works as expected.</li>
+<li>Use the <em>Test</em> feature to run your flow manually or automatically, and check the results.</li>
+</ul>
+</li>
+<li>
+<p><strong>Use Version History</strong></p>
+<ul>
+<li>Save your flow often so you can go back to earlier versions if needed.</li>
+<li>You can view and restore previous versions using the <em>Version History</em> panel.</li>
+</ul>
+</li>
+<li>
+<p><strong>Use parameters and expressions wisely</strong></p>
+<ul>
+<li>When configuring actions, use parameters to make your flow dynamic.</li>
+<li>You can enter values manually or use expressions to calculate them, or combine it with values from actions upstream by using the <em>dynamic content</em> picker.</li>
+</ul>
+</li>
+<li>
+<p><strong>Delete unused actions</strong></p>
+<ul>
+<li>If you add an action and later decide you don't need it, remove it to keep your flow clean.</li>
+</ul>
+</li>
+</ol>
+<h2 id="lab-09-add-an-agent-flow-for-automation-and-enhance-topic-capabilities">🧪 Lab 09 - Add an agent flow for automation and enhance topic capabilities<a class="headerlink" href="#lab-09-add-an-agent-flow-for-automation-and-enhance-topic-capabilities" title="Permanent link">&para;</a></h2>
+<p>We're now going to learn how to enhance our topic with adaptive cards and using advanced functionality of topics and nodes.</p>
+<h3 id="use-case">✨ Use case<a class="headerlink" href="#use-case" title="Permanent link">&para;</a></h3>
+<p><strong>As a</strong> manager of an employee</p>
+<p><strong>I want to</strong> receive device requests</p>
+<p><strong>So that I</strong> can review the device requested by the employee.</p>
+<p>Let's begin!</p>
+<h3 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>SharePoint list</strong></p>
+<p>We'll be using the <strong>Devices</strong> SharePoint list from <a href="../00-course-setup/index.html#step-4-create-new-sharepoint-site">Lesson 00 - Course Setup - Step 3: Create new SharePoint site</a>.</p>
+<p>If you have not set up the <strong>Devices</strong> SharePoint list, please head back to <a href="../00-course-setup/index.html#step-4-create-new-sharepoint-site">Lesson 00 - Course Setup - Step 3: Create new SharePoint site</a>.</p>
+</li>
+<li>
+<p><strong>Contoso Helpdesk Agent</strong></p>
+<p>We're going to use the same agent created previously in <a href="../06-create-agent-from-conversation/index.html">Lesson 06 - Create a custom agent using natural language with AI and grounding it with your data</a>.</p>
+</li>
+</ol>
+<h3 id="91-create-an-agent-flow">9.1 Create an agent flow<a class="headerlink" href="#91-create-an-agent-flow" title="Permanent link">&para;</a></h3>
+<p>In this exercise, we'll create an agent flow that retrieves the SharePoint item of the selected device and send an email to a manager with the device details.</p>
+<ol>
+<li>
+<p>In the <strong>Request device</strong> topic, scroll down to the <strong>Ask with adaptive card</strong> node and add a new node. Select <strong>Add a tool</strong> and in the <strong>Basic tools</strong> tab of the fly out pane, select <strong>New Agent flow</strong>.</p>
+<p><img alt="Add new Agent flow" src="../../../recruit/09-add-an-agent-flow/assets/9.1_01_AddNewAgentFlow.png" /></p>
+</li>
+<li>
+<p>The Agent flows <strong>Designer</strong> will load with a trigger and action.</p>
+<ul>
+<li>
+<p><strong>Trigger</strong> - When an agent calls the flow</p>
+<ul>
+<li>This will trigger a flow from a Copilot Studio agent.</li>
+</ul>
+</li>
+<li>
+<p><strong>Action</strong> - Respond to the agent</p>
+<ul>
+<li>This send a response that can contain output values back to the Copilot Studio agent.</li>
+</ul>
+</li>
+</ul>
+<p>Select the trigger.</p>
+<p><img alt="Select the trigger" src="../../../recruit/09-add-an-agent-flow/assets/9.1_02_SelectTrigger.png" /></p>
+</li>
+<li>
+<p>Next, we're going to add several inputs for the agent flow.</p>
+<ul>
+<li>
+<p><code>DeviceSharePointId</code> - this will store the value, ID, of the SharePoint item. This ID value is an output from the <strong>Ask with adaptive card</strong> node where the user selected the device.</p>
+</li>
+<li>
+<p><code>User</code> - this will be the name of the user which will be from a system variable of the agent.</p>
+</li>
+<li>
+<p><code>AdditionalComments</code> - this will be the the comment entered by the user, which is an output from the <strong>Ask with adaptive card</strong> node.</p>
+</li>
+</ul>
+<p>We'll first add the <code>DeviceSharePointId</code> as an input for our trigger. Select <strong>+ Add an input</strong>.</p>
+<p><img alt="Add an input" src="../../../recruit/09-add-an-agent-flow/assets/9.1_03_AddInput.png" /></p>
+</li>
+<li>
+<p>For the type of user input, select <strong>Text</strong>.</p>
+<p><img alt="Select Text" src="../../../recruit/09-add-an-agent-flow/assets/9.1_04_SelectText.png" /></p>
+</li>
+<li>
+<p>For the name of the input, enter the following.</p>
+<p><code>text
+DeviceSharePointId</code></p>
+<p><img alt="DeviceSharePointId input" src="../../../recruit/09-add-an-agent-flow/assets/9.1_05_DeviceSharePointIdInput.png" /></p>
+</li>
+<li>
+<p>We'll now add the second input, <code>User</code>. Repeat the same steps, select <strong>+ Add an input</strong> and select <strong>Text</strong>.</p>
+<p><img alt="Add an input" src="../../../recruit/09-add-an-agent-flow/assets/9.1_06_AddInput.png" /></p>
+</li>
+<li>
+<p>For the name of the input, enter the following.</p>
+<p><code>text
+User</code></p>
+<p><img alt="User input" src="../../../recruit/09-add-an-agent-flow/assets/9.1_07_UserInput.png" /></p>
+</li>
+<li>
+<p>We'll now add the third input, <code>AdditionalComments</code>. Repeat the same steps, select <strong>+ Add an input</strong> and select <strong>Text</strong>.</p>
+<p><img alt="Add an input" src="../../../recruit/09-add-an-agent-flow/assets/9.1_08_AddInput.png" /></p>
+</li>
+<li>
+<p>For the name of the input, enter the following.</p>
+<p><code>text
+AdditionalComments</code></p>
+<p><img alt="AdditionalComments input" src="../../../recruit/09-add-an-agent-flow/assets/9.1_09_AdditionalComments.png" /></p>
+</li>
+<li>
+<p>For the <code>AdditionalComments</code> input, we'll update it to make it optional. Select the <strong>ellipsis (...) icon</strong> and select <strong>Make the field optional</strong>.</p>
+<p><img alt="Make the field optional" src="../../../recruit/09-add-an-agent-flow/assets/9.1_10_Optional.png" /></p>
+</li>
+<li>
+<p>Great work! The trigger has now been configured, let's continue. Select the <strong>plus + icon</strong> under the trigger to insert a new action.</p>
+<p><img alt="Add action" src="../../../recruit/09-add-an-agent-flow/assets/9.1_11_AddAction.png" /></p>
+</li>
+<li>
+<p>The <strong>Actions pane</strong> will appear where you can view actions from 1400+ built-in connectors to Microsoft and third-party services. In the <strong>search field</strong>, enter the following.</p>
+<p><code>text
+Get item</code></p>
+<p>A list of actions will display in the search results. Select the <strong>Get item</strong> action from the <strong>SharePoint connector</strong>.</p>
+<p><img alt="Get item action" src="../../../recruit/09-add-an-agent-flow/assets/9.1_12_AddGetItemAction.png" /></p>
+</li>
+<li>
+<p>We can now begin configuring the <strong>Get item</strong> action.</p>
+<p>Select the <strong>Ellipsis (...)</strong> icon in the <strong>Get item</strong> action.</p>
+<p><img alt="Select ellipsis" src="../../../recruit/09-add-an-agent-flow/assets/9.1_13_SelectEllipsis.png" /></p>
+</li>
+<li>
+<p>Select <strong>Rename</strong>.</p>
+<p><img alt="Select Rename" src="../../../recruit/09-add-an-agent-flow/assets/9.1_14_SelectRename.png" /></p>
+</li>
+<li>
+<p>Rename the action to,</p>
+<p><code>text
+Get Device</code></p>
+<p><img alt="Rename action" src="../../../recruit/09-add-an-agent-flow/assets/9.1_15_RenameAction.png" /></p>
+</li>
+<li>
+<p>In the <strong>Site Address</strong> field, select the <strong>Site address</strong> of the Contoso IT SharePoint site created in <a href="../00-course-setup/index.html#step-4-create-new-sharepoint-site">Lesson 00 - Course Setup - Step 3: Create new SharePoint site</a>.</p>
+<p>In the <strong>List Name</strong> field, select the <strong>Devices</strong> SharePoint list.</p>
+<p><img alt="Input parameters" src="../../../recruit/09-add-an-agent-flow/assets/9.1_16_SharePointSiteAndListParameters.png" /></p>
+</li>
+<li>
+<p>In the <strong>Id</strong> field, select the <strong>lightning bolt icon</strong> or <strong>fx icon</strong> to the right.</p>
+<p><img alt="Dynamic content picker" src="../../../recruit/09-add-an-agent-flow/assets/9.1_17_InsertExpressionIcon.png" /></p>
+</li>
+<li>
+<p>In the <strong>Dynamic content</strong> tab of the flyout pane, enter the following.</p>
+<p><code>text
+id</code></p>
+<p>The search results will show input parameters that match the value searched. Select the <strong>DeviceSharePointId</strong> parameter from the trigger.</p>
+<p>Next, select <strong>Add</strong> to add the dynamic content input into the <strong>Id</strong> parameter of the action.</p>
+<p><img alt="Select DeviceSharePointId input" src="../../../recruit/09-add-an-agent-flow/assets/9.1_18_DeviceSharePointId.png" /></p>
+</li>
+<li>
+<p>The dynamic content input from the trigger is now referenced in the <strong>Id</strong> parameter of the action. We're going to update one of the advanced parameters next. Select <strong>Show all</strong> to view the advanced parameters.</p>
+<p><img alt="View advanced parameters" src="../../../recruit/09-add-an-agent-flow/assets/9.1_19_AdvancedParameters.png" /></p>
+</li>
+<li>
+<p>The <strong>Limit Columns by View</strong> parameter will be displayed and by default it's set to <strong>Use all columns (Do not limit)</strong>. We'll update this value to a view to limit the columns returned in the response of the action. Select the <strong>Limit Columns by View</strong> parameter to view the list of views.</p>
+<p><img alt="Select parameter" src="../../../recruit/09-add-an-agent-flow/assets/9.1_20_LimitColumnsByView.png" /></p>
+</li>
+<li>
+<p>Select the <strong>All Items</strong> view.</p>
+<p><img alt="Select All Items view" src="../../../recruit/09-add-an-agent-flow/assets/9.1_21_SelectView.png" /></p>
+</li>
+<li>
+<p>Select the <strong>plus + icon</strong> under the <em>Get Device</em> action to insert a new action.</p>
+<p><img alt="Add new action" src="../../../recruit/09-add-an-agent-flow/assets/9.1_22_AddAnAction.png" /></p>
+</li>
+<li>
+<p>In the <strong>search field</strong>, enter the following.</p>
+<p><code>text
+send an email</code></p>
+<p>A list of actions will display in the search results. Select the <strong>Send an email (V2)</strong> action from the <strong>Office 365 Outlook connector</strong>.</p>
+<p><img alt="Send an email action" src="../../../recruit/09-add-an-agent-flow/assets/9.1_23_SendAnEmail.png" /></p>
+</li>
+<li>
+<p>Create a connection for the connector action if you don't have one by selecting <strong>Sign in</strong> and use your signed in user account.</p>
+<p>Rename the action to the following,</p>
+<p><code>text
+Send an email to manager</code></p>
+<p>Let's next define the input parameters of our action.</p>
+<p>For the <strong>To</strong> input parameter, select yourself. Normally this would be your manager or we'd use another action that pulls through your manager based on your Entra ID profile but for the purpose of this lesson, select yourself.</p>
+<p>For the <strong>Subject</strong> input parameter, enter the following,</p>
+<p><code>text
+Request type: new device</code></p>
+<p>For the <strong>Body</strong> input parameter, enter the following,</p>
+<p>```text
+Hi,</p>
+<p>New device requested from</p>
+<p>Manufacturer:
+Model:
+Link to item in SharePoint
+Additional comments from:</p>
+<p>This is an automated email from Contoso Helpdesk Agent
+```</p>
+<p><img alt="Rename action and configure inputs" src="../../../recruit/09-add-an-agent-flow/assets/9.1_24_RenameAndConfigureParameters.png" /></p>
+</li>
+<li>
+<p>Next, we're going to update the <strong>Body</strong> input parameter with references to dynamic content input from the <strong>trigger</strong> or <strong>Get item</strong> action. Enter a space after the second line as we'll insert the name of the user from the trigger input, <strong>User</strong>.</p>
+<p>Select the <strong>lightning bolt icon</strong> or <strong>fx icon</strong> to the right.</p>
+<p><img alt="Add User input as dynamic content" src="../../../recruit/09-add-an-agent-flow/assets/9.1_25_AddUserInput.png" /></p>
+</li>
+<li>
+<p>In the <strong>Dynamic content</strong> tab of the flyout pane, select the <strong>User</strong> input from the trigger. Select <strong>Add</strong> to add the dynamic content <strong>User</strong> input into the <strong>Body</strong> parameter of the action.</p>
+<p><img alt="Select User input" src="../../../recruit/09-add-an-agent-flow/assets/9.1_26_SelectUserInput.png" /></p>
+</li>
+<li>
+<p>The dynamic content input from the trigger is now referenced in the <strong>Body</strong> parameter of the action. We'll repeat the same for the remaining lines in the email message body.</p>
+<p><img alt="User input added" src="../../../recruit/09-add-an-agent-flow/assets/9.1_27_UserInputAdded.png" /></p>
+</li>
+<li>
+<p>Click into the space beside <code>Manufacturer:</code>. Select the <strong>lightning bolt icon</strong> or <strong>fx icon</strong> to the right.</p>
+<p>In the <strong>Dynamic content</strong> tab of the flyout pane, enter the following in the search field.</p>
+<p><code>text
+manufacturer</code></p>
+<p>Select the <strong>Manufacturer value</strong> input from the trigger and select <strong>Add</strong>.</p>
+<p><img alt="Add Manufacturer value input as dynamic content" src="../../../recruit/09-add-an-agent-flow/assets/9.1_28_ManufacturerValueAdded.png" /></p>
+</li>
+<li>
+<p>Click into the space beside <code>Model:</code>. Select the <strong>lightning bolt icon</strong> or <strong>fx icon</strong> to the right.</p>
+<p>In the <strong>Dynamic content</strong> tab of the flyout pane, enter the following in the search field.</p>
+<p><code>text
+model</code></p>
+<p>Select the <strong>Model</strong> input from the <strong>Get item</strong> action and select <strong>Add</strong>.</p>
+<p><img alt="Add Model input as dynamic content" src="../../../recruit/09-add-an-agent-flow/assets/9.1_29_ModelAdded.png" /></p>
+</li>
+<li>
+<p>For the <code>Link to item in SharePoint</code> text, we'll update this to be a hyperlink in the email message body.</p>
+</li>
+<li>
+<p>We need to switch to the HTML editor by selecting the <strong>&lt;/&gt;</strong> icon.</p>
+<p><img alt="Add User input" src="../../../recruit/09-add-an-agent-flow/assets/9.1_30_ToggleCodeView.png" /></p>
+</li>
+<li>
+<p>The HTML editor is now enabled. Click before the <code>Link to item in SharePoint</code> text, add an HTML anchor tag to create a hyperlink. Copy and paste the following.</p>
+<p><code>text
+&lt;a href="</code></p>
+<p><img alt="HTML tag" src="../../../recruit/09-add-an-agent-flow/assets/9.1_31_AddHTMLTag.png" /></p>
+</li>
+<li>
+<p>Click after the HTML anchor tag (<code>&lt;a href="</code>) and select the <strong>lightning bolt icon</strong> or <strong>fx icon</strong> to the right.</p>
+<p>In the <strong>Dynamic content</strong> tab of the flyout pane, enter the following in the search field.</p>
+<p><code>text
+link to item</code></p>
+<p>Select the <strong>Link to item</strong> input from the <strong>Get item</strong> action and select <strong>Add</strong>.</p>
+<p><img alt="Add Link to item as dynamic content" src="../../../recruit/09-add-an-agent-flow/assets/9.1_32_AddLinkToItem.png" /></p>
+</li>
+<li>
+<p>The dynamic content input of <strong>Link to item</strong> is now referenced in the <strong>Body</strong> parameter.</p>
+<p><img alt="Link to item parameter added" src="../../../recruit/09-add-an-agent-flow/assets/9.1_33_LinkToItemAdded.png" /></p>
+</li>
+<li>
+<p>Click after the <strong>Link to item</strong> input, copy and paste the following.</p>
+<p><code>text
+"&gt;</code></p>
+<p><img alt="HTML tag" src="../../../recruit/09-add-an-agent-flow/assets/9.1_34_AddHTMLTag.png" /></p>
+</li>
+<li>
+<p>Click after the <code>Link to item in SharePoint</code> text.</p>
+<p><img alt="HTML tag" src="../../../recruit/09-add-an-agent-flow/assets/9.1_35_ClickAfterText.png" /></p>
+</li>
+<li>
+<p>To finish the hyperlink, you need to close the HTML anchor tag. Copy and paste the following.</p>
+<p><code>text
+&lt;/a&gt;</code></p>
+<p><img alt="Closing anchor tag" src="../../../recruit/09-add-an-agent-flow/assets/9.1_36_ClosingAnchorTag.png" /></p>
+</li>
+<li>
+<p>We're now done adding a hyperlink to our email message body 😎 Select the <strong>&lt;/&gt;</strong> icon to toggle the code view.</p>
+<p><img alt="Toggle the code view" src="../../../recruit/09-add-an-agent-flow/assets/9.1_37_ToggleCodeView.png" /></p>
+</li>
+<li>
+<p>Click after the <code>Additional comments from</code> text before the colon character and select the <strong>lightning bolt icon</strong> or <strong>fx icon</strong> to the right.</p>
+<p><img alt="Add User parameter" src="../../../recruit/09-add-an-agent-flow/assets/9.1_38_AddUserInput.png" /></p>
+</li>
+<li>
+<p>In the <strong>Dynamic content</strong> tab of the flyout pane, enter the following in the search field.</p>
+<p><code>text
+user</code></p>
+<p>Select the <strong>User</strong> parameter from the trigger and select <strong>Add</strong>.</p>
+<p><img alt="Add User parameter as dynamic content" src="../../../recruit/09-add-an-agent-flow/assets/9.1_39_AddUserDynamicContent.png" /></p>
+</li>
+<li>
+<p>We're now going to insert an expression that will display the value of Additional Comments if provided by the user in the <strong>Ask an adaptive card</strong> node, otherwise display "None" if the user does not provide any comments.</p>
+<p>Click after the colon and select the <strong>lightning bolt icon</strong> or <strong>fx icon</strong> to the right.</p>
+<p><img alt="Add expression" src="../../../recruit/09-add-an-agent-flow/assets/9.1_40_AddExpression.png" /></p>
+</li>
+<li>
+<p>In the <strong>Function</strong> tab of the flyout pane and in the expression field above, enter the following.</p>
+<p><code>text
+if(empty())</code></p>
+<p>This expression uses the <code>if</code> function for an if-else statement.</p>
+<p>The next function used is <code>empty</code> which checks whether a value exists or not in a string parameter. The string parameter to be referenced is the <code>AdditionalComments</code> input parameter value from the trigger.</p>
+<p><img alt="If empty" src="../../../recruit/09-add-an-agent-flow/assets/9.1_41_IfEmptyFunctions.png" /></p>
+</li>
+<li>
+<p>Next, click <strong>inside of the brackets</strong> after the <code>empty</code> function. We're going to insert the <code>AdditionalComments</code> input parameter from the trigger.</p>
+<p>Select the <strong>Dynamic content</strong> tab. Enter the following in the search field.</p>
+<p><code>text
+Additional</code></p>
+<p>Scroll down the pane and select <strong>AdditionalComments</strong> input from the trigger. The parameter will now be added as a string parameter in the expression.</p>
+<p><img alt="Add AdditionalComments as dynamic content" src="../../../recruit/09-add-an-agent-flow/assets/9.1_42_AdditionalCommentsDynamicContent.png" /></p>
+</li>
+<li>
+<p>Next we'll define the <strong><em>true</em></strong> logic, where if the <code>AdditionalComments</code> string parameter is empty, then we want to display a string (text) of <code>None</code>.</p>
+<p>After the bracket that encloses the string parameter, enter the following,</p>
+<p><code>text
+, 'None',</code></p>
+<p><img alt="True logic" src="../../../recruit/09-add-an-agent-flow/assets/9.1_43_None.png" /></p>
+</li>
+<li>
+<p>Finally we'll define the <strong><em>false</em></strong> logic, where if the <code>AdditionalComments</code> string parameter is not empty, then we want to display the value of the <strong>AdditionalComments</strong> input parameter from our trigger.</p>
+<blockquote>
+<p>[!NOTE]
+A reminder this value will be from the Additional Comments field of the adaptive card in the <strong>Ask with adaptive card</strong> node in the <strong>Request device</strong> topic.</p>
+</blockquote>
+<p>After the comma after our <strong><em>true</em></strong> logic, select the <strong>Dynamic content</strong> tab. Enter the following in the search field.</p>
+<p><code>text
+Additional</code></p>
+<p>Scroll down the pane and select <strong>AdditionalComments</strong> input from the trigger. The parameter will now be added as a string parameter in the expression.</p>
+<p>Now add it our <strong>Body</strong> parameter by selecting <strong>Add</strong>.</p>
+<p><img alt="False logic" src="../../../recruit/09-add-an-agent-flow/assets/9.1_44_AdditionalCommentsDynamicContent.png" /></p>
+</li>
+<li>
+<p>Excellent, our expression is complete! The expression has now been added to the <strong>Body</strong> parameter. Lastly, format the last line in Italics.</p>
+<p><img alt="Italics" src="../../../recruit/09-add-an-agent-flow/assets/9.1_45_Italics.png" /></p>
+</li>
+<li>
+<p>We're now going to update the <strong>Respond to the agent</strong> action to send the value of the <strong>Model value</strong> parameter from the <strong>Get item</strong> action back to the agent.</p>
+<p>Hold down the left key of your mouse and move in an upward motions within the designer to view the <strong>Respond to the agent</strong> action.</p>
+<p>Select the <strong>Respond to the agent</strong> action and select the <strong>Text</strong> output as the type.</p>
+<p><img alt="Select Text output" src="../../../recruit/09-add-an-agent-flow/assets/9.1_46_RespondToTheAgentAction.png" /></p>
+</li>
+<li>
+<p>Enter the following as the name of the output.</p>
+<p><code>text
+ModelValue</code></p>
+<p><img alt="ModelValue output" src="../../../recruit/09-add-an-agent-flow/assets/9.1_47_ModelValueInput.png" /></p>
+</li>
+<li>
+<p>Select the value field and select the <strong>lightning bolt icon</strong> or <strong>fx icon</strong> to the right.</p>
+<p>In the <strong>Dynamic content</strong> tab of the flyout pane, enter the following in the search field.</p>
+<p><code>text
+model</code></p>
+<p>Select the <strong>Model</strong> parameter from the <strong>Get item</strong> action and select <strong>Add</strong>.</p>
+<p><img alt="Add Model parameter as dynamic content" src="../../../recruit/09-add-an-agent-flow/assets/9.1_48_InsertModelDynamicContent.png" /></p>
+</li>
+<li>
+<p>The <strong>Model</strong> parameter is now the value of the text output. Select <strong>Save draft</strong> to save our agent flow.</p>
+<p>We've now completed our agent flow 👏🏻</p>
+<p><img alt="Select save draft" src="../../../recruit/09-add-an-agent-flow/assets/9.1_49_SaveDraftAgentFlow.png" /></p>
+</li>
+<li>
+<p>Let's make one more update to our agent flow before publishing. Select the <strong>Overview</strong> tab and select <strong>Edit</strong>.</p>
+<p><img alt="Select Edit" src="../../../recruit/09-add-an-agent-flow/assets/9.1_50_EditAgentFlowDetails.png" /></p>
+</li>
+<li>
+<p>For the <strong>Flow name</strong>, copy and paste the following.</p>
+<p><code>text
+Send device request email</code></p>
+<p>For the <strong>Description</strong>, copy and paste the following.</p>
+<p><code>text
+This flow starts when an agent manually triggers it and provides device and user details. It retrieves device information from a SharePoint list using the provided device ID. After successfully getting the device details, it sends an email to a manager with the request information, and sends a value back to the agent.</code></p>
+<p>Select <strong>Save</strong> to save the updated name and description of the agent flow.</p>
+<p><img alt="Rename, add description, and save details" src="../../../recruit/09-add-an-agent-flow/assets/9.1_51_RenameAndDescription.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Designer</strong> tab and select <strong>Publish</strong> to publish the agent flow so that it can be added as a node in the <strong>Request device</strong> topic.</p>
+<p><img alt="Publish" src="../../../recruit/09-add-an-agent-flow/assets/9.1_52_Publish.png" /></p>
+</li>
+<li>
+<p>A confirmation message will appear shortly to confirm the agent flow is published.</p>
+<p><img alt="Confirmation message" src="../../../recruit/09-add-an-agent-flow/assets/9.1_53_Confirmation.png" /></p>
+</li>
+</ol>
+<h3 id="92-add-agent-flow-to-topic">9.2 Add agent flow to topic<a class="headerlink" href="#92-add-agent-flow-to-topic" title="Permanent link">&para;</a></h3>
+<p>Let's now add the agent flow to the <strong>Request device</strong> topic.</p>
+<ol>
+<li>
+<p>Select <strong>Agents</strong> in the left-hand side menu and select the <strong>Contoso Helpdesk Agent</strong>.</p>
+<p><img alt="Select Agents" src="../../../recruit/09-add-an-agent-flow/assets/9.2_01_SelectAgent.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Topics</strong> tab.</p>
+<p><img alt="Select Topics tab" src="../../../recruit/09-add-an-agent-flow/assets/9.2_02_SelectTopics.png" /></p>
+</li>
+<li>
+<p>Next, select the <strong>Request device</strong> topic.</p>
+<p><img alt="Select Request device topic" src="../../../recruit/09-add-an-agent-flow/assets/9.2_03_SelectRequestDevice.png" /></p>
+</li>
+<li>
+<p>Scroll down to the <strong>Ask with adaptive card</strong> node and add a new node.</p>
+<p>Select <strong>Add a tool</strong> and in the <strong>Basic tools</strong> tab of the fly out pane, select the <strong>Send device request email</strong> agent flow we recently created and published. Notice how the description we entered earlier for the agent flow is also visible (highlighted in yellow).</p>
+<p><img alt="Select agent flow" src="../../../recruit/09-add-an-agent-flow/assets/9.2_04_SelectAgentFlow.png" /></p>
+</li>
+<li>
+<p>For the trigger inputs of our agent flow, we need to select the variable outputs from the <strong>Ask with adaptive card</strong> node.</p>
+<p>Select the <strong>ellipsis (...) icon</strong> for the <strong>DeviceSharePointId</strong> input.</p>
+<p><img alt="Select variable" src="../../../recruit/09-add-an-agent-flow/assets/9.2_05_SelectVariable.png" /></p>
+</li>
+<li>
+<p>Select the <strong>deviceSelectionId</strong> variable which is one of the outputs defined in <strong>Ask with adaptive card</strong> node.</p>
+<p><img alt="Select deviceSelectionId" src="../../../recruit/09-add-an-agent-flow/assets/9.2_06_SelectdeviceSelectionIdVariable.png" /></p>
+</li>
+<li>
+<p>Next, select the <strong>ellipsis (...) icon</strong> for the <strong>User</strong> input.</p>
+<p><img alt="Select variable" src="../../../recruit/09-add-an-agent-flow/assets/9.2_07_SelectVariable.png" /></p>
+</li>
+<li>
+<p>Select the <strong>System</strong> tab in the flyout variable pane and select <strong>User.DisplayName</strong>. This variable stores the display name of the internal user interacting with the agent.</p>
+<p><img alt="Select User.DisplayName system variable" src="../../../recruit/09-add-an-agent-flow/assets/9.2_08_SelectUser.DisplayNameVariable.png" /></p>
+</li>
+<li>
+<p>Next, select the <strong>greater than icon</strong> for <strong>Advanced inputs</strong> to expand and see the <strong>AdditionalComments</strong> input.</p>
+<p><img alt="Expand advanced inputs" src="../../../recruit/09-add-an-agent-flow/assets/9.2_09_ExpandAdvancedInputs.png" /></p>
+</li>
+<li>
+<p>Select the <strong>ellipsis (...) icon</strong> for the AdditionalComments input.</p>
+<p><img alt="Select Variable" src="../../../recruit/09-add-an-agent-flow/assets/9.2_10_SelectVariable.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Formula</strong> tab and the expand icon in the flyout variable pane as we'll use a Power Fx expression.</p>
+<p><img alt="Formula tab" src="../../../recruit/09-add-an-agent-flow/assets/9.2_11_SelectFormulaAndExpandIcon.png" /></p>
+</li>
+<li>
+<p>Similar to the expression in the agent flow that does a conditional check using the <em>if</em> function, but this time</p>
+<ul>
+<li>using Power Fx functions,</li>
+<li>and inserting either no value, or the value of the <code>commentsId</code> output variable from the <strong>Ask with adaptive card</strong> node.</li>
+</ul>
+<p>Enter the following functions in the Power Fx field,</p>
+<p><code>text
+If(IsBlank())</code></p>
+<p>This expression uses the <code>If</code> function for an if-else statement.</p>
+<p>The next function used is <code>IsBlank</code> which checks whether a value exists or does not exist in a string parameter. The string parameter to be referenced is the <code>commentsId</code> output variable from the <strong>Ask with adaptive card</strong> node.</p>
+<p><img alt="If and IsBlank functions" src="../../../recruit/09-add-an-agent-flow/assets/9.2_12_IfIsBlank.png" /></p>
+</li>
+<li>
+<p>Next, click <strong>inside of the brackets</strong> after the <code>IsBlank</code> function. We're going to insert the <code>commentsId</code> output variable from the <strong>Ask with adaptive card</strong> node.</p>
+<p>Enter the following inside the brackets,</p>
+<p><code>text
+Topic.commentsId</code></p>
+<p>And add a comma after the bracket.</p>
+<p><img alt="Reference commentsId output" src="../../../recruit/09-add-an-agent-flow/assets/9.2_13_Topic.commentsId.png" /></p>
+</li>
+<li>
+<p>Next we'll define the logic</p>
+<ul>
+<li>when <strong><em>true</em></strong> - if the <code>Topic.commentsId</code> string parameter is empty, then we want to insert no value.</li>
+<li>when <strong><em>false</em></strong> - if the <code>Topic.commentsId</code> string parameter is not empty, then insert the value of <code>commentsId</code> variable.</li>
+</ul>
+<p>After the bracket that encloses the string parameter, enter the following,</p>
+<p><code>text
+"", Topic.commentsId)</code></p>
+<p><img alt="Power Fx expression" src="../../../recruit/09-add-an-agent-flow/assets/9.2_14_PowerFxExpression.png" /></p>
+<p>The Power Fx expression should be the following,</p>
+<p><code>text
+If(IsBlank(Topic.commentsId), "", Topic.commentsId)</code></p>
+<p>Great work, our expression is complete! 🙌🏻 Now select <strong>Insert</strong> to set the input parameter of the agent flow to the Power Fx expression.</p>
+</li>
+<li>
+<p>We'll now see the Power Fx expression in the <strong>AdditionalComments</strong> input.</p>
+<p><img alt="Power Fx expression in AdditionalComments input" src="../../../recruit/09-add-an-agent-flow/assets/9.2_15_PowerFxExpressionForAdditionalCommentsInput.png" /></p>
+</li>
+<li>
+<p><strong>Save</strong> the topic.</p>
+</li>
+</ol>
+<h3 id="93-update-request-device-topic-with-several-nodes-for-a-better-user-experience">9.3 Update Request device topic with several nodes for a better user experience<a class="headerlink" href="#93-update-request-device-topic-with-several-nodes-for-a-better-user-experience" title="Permanent link">&para;</a></h3>
+<p>We'll next add two more nodes:</p>
+<ul>
+<li>
+<p><strong>Send a message</strong> - this will act as a confirmation message that references the selected device and that their request has been submitted.</p>
+</li>
+<li>
+<p><strong>Topic management</strong> - to close the conversation, we'll redirect to the <strong>End of conversation</strong> node.</p>
+</li>
+</ul>
+<p>Let's begin!</p>
+<ol>
+<li>
+<p>Select the <strong>plus + icon</strong> below the agent flow node and select <strong>Send a message</strong> node.</p>
+<p><img alt="Add send a message node" src="../../../recruit/09-add-an-agent-flow/assets/9.3_01_AddSendAMessageNode.png" /></p>
+</li>
+<li>
+<p>Enter the following below in the message field,</p>
+<p><code>text
+Thanks</code></p>
+<p>Then select the <strong>Insert variable</strong> icon as we'll reference the user's name.</p>
+<p><img alt="Insert variable" src="../../../recruit/09-add-an-agent-flow/assets/9.3_02_InsertVariable.png" /></p>
+</li>
+<li>
+<p>Select the <strong>System</strong> tab and search for <code>User</code> in the search field. Select the <strong>User.DisplayName</strong> variable.</p>
+<p><img alt="Select system variable" src="../../../recruit/09-add-an-agent-flow/assets/9.3_03_SelectSystemVariable.png" /></p>
+</li>
+<li>
+<p>After the system variable is added, enter the following below in the message field,</p>
+<p><code>text
+. Your selected device,</code></p>
+<p>Then select <strong>Insert variable</strong> and this time in the <strong>Custom</strong> tab, search for <code>Model</code> in the search field. Select the <strong>ModelValue</strong> variable.</p>
+<p><img alt="Select system variable" src="../../../recruit/09-add-an-agent-flow/assets/9.3_04_SelectCustomVariable.png" /></p>
+</li>
+<li>
+<p>Then enter the following below to complete the message.</p>
+<p><code>text
+, has been submitted and will be reviewed by your manager.</code></p>
+<p>The message should look like the following.</p>
+<p><img alt="Send message" src="../../../recruit/09-add-an-agent-flow/assets/9.3_05_SendAMessage.png" /></p>
+</li>
+<li>
+<p>Lastly, select the <strong>plus + icon</strong> below the <strong>Send a message</strong> node and select <strong>Topic management</strong>, followed by <strong>Go to another topic</strong> and select <strong>End of Conversation</strong>.</p>
+<p><img alt="Topic management" src="../../../recruit/09-add-an-agent-flow/assets/9.3_06_EndOfConversation.png" /></p>
+</li>
+<li>
+<p><strong>Save</strong> the topic.</p>
+<p><img alt="Save" src="../../../recruit/09-add-an-agent-flow/assets/9.3_07_SaveTopic.png" /></p>
+</li>
+</ol>
+<h3 id="94-test-agent-using-several-scenarios">9.4 Test agent using several scenarios<a class="headerlink" href="#94-test-agent-using-several-scenarios" title="Permanent link">&para;</a></h3>
+<p>Great work!!! 😁 We can now test our agent.</p>
+<h4 id="941-request-a-device-and-enter-a-comment-in-adaptive-card">9.4.1 Request a device and enter a comment in adaptive card<a class="headerlink" href="#941-request-a-device-and-enter-a-comment-in-adaptive-card" title="Permanent link">&para;</a></h4>
+<ol>
+<li>
+<p>Start a <strong>new test session</strong> in the test pane, select the <strong>ellipsis (. . .)</strong> icon and select <strong>Track between topics</strong>. This will allow you to see in real-time when the topic redirects to another topic.</p>
+<p><img alt="Enable track between topics" src="../../../recruit/09-add-an-agent-flow/assets/9.4_01_EnableTrackBetweenTopics.png" /></p>
+</li>
+<li>
+<p>Now we'll test our first use case, where the user selects a device and enters an additional comment. Enter the following as a message to the agent.</p>
+<p><code>text
+I need a laptop</code></p>
+<p><img alt="Test first use case" src="../../../recruit/09-add-an-agent-flow/assets/9.4_02_TestAgent_RequestDevice_Yes.png" /></p>
+</li>
+<li>
+<p>The agent triggers the <strong>Available devices</strong> and responds with the list of available devices. We'll enter the following as the answer to the question of whether we'd like to request a device.</p>
+<p><code>text
+yes please</code></p>
+<p><img alt="Yes" src="../../../recruit/09-add-an-agent-flow/assets/9.4_03_RequestDevice_Yes.png" /></p>
+</li>
+<li>
+<p>Notice how the agent invoked the <strong>Request device</strong> as per the agent instructions and that the adaptive card is now being displayed in the agent message.</p>
+<p>Select the <strong>Surface Laptop 13</strong> device and add the following as a comment.</p>
+<p><code>text
+I need 16GB of RAM please</code></p>
+<p><img alt="Select device and enter comment" src="../../../recruit/09-add-an-agent-flow/assets/9.4_04_SelectDeviceAndEnterComment.png" /></p>
+</li>
+<li>
+<p>Scroll down until you see the <strong>Submit Request</strong> button and select it to submit the adaptive card to the agent.</p>
+<p><img alt="Submit request" src="../../../recruit/09-add-an-agent-flow/assets/9.4_05_SubmitRequest.png" /></p>
+</li>
+<li>
+<p>Select <strong>Allow</strong> for the agent to use your credentials for the connection authentication of the two connector actions.</p>
+<p><img alt="Allow" src="../../../recruit/09-add-an-agent-flow/assets/9.4_06_SelectAllow.png" /></p>
+</li>
+<li>
+<p>The agent will then display the confirmation message which includes the user's display name, the selected model, followed by redirecting to the <strong>End of Conversation</strong> topic. Cool!</p>
+<p><img alt="Request submitted" src="../../../recruit/09-add-an-agent-flow/assets/9.4_07_RequestSubmitted.png" /></p>
+</li>
+<li>
+<p>Select <strong>Yes</strong> to verify the rest of the <strong>End of Conversation</strong> topic.</p>
+<p><img alt="Select Yes" src="../../../recruit/09-add-an-agent-flow/assets/9.4_08_RedirectNode.png" /></p>
+</li>
+<li>
+<p>Next, rate the experience by selecting any of the stars in the rating scale card.</p>
+<p>The agent will then proceed to the final <strong>Question</strong> node in the <strong>End of Conversation</strong> topic. Select <strong>No</strong>.</p>
+<p><img alt="End of conversation topic" src="../../../recruit/09-add-an-agent-flow/assets/9.4_09_EndOfConversation.png" /></p>
+</li>
+<li>
+<p>The topic will then complete as a final message from the <strong>End of Conversation</strong> topic will be displayed in the test pane.</p>
+<p><img alt="End of conversation topic" src="../../../recruit/09-add-an-agent-flow/assets/9.4_10_EndOfConversation.png" /></p>
+</li>
+<li>
+<p>Check your Inbox of your email account to review the email sent to the manager by the agent flow. You can see the details of the device selected, and the note entered in the adaptive card.</p>
+<p><img alt="Email received" src="../../../recruit/09-add-an-agent-flow/assets/9.4_11_ReviewEmailMessageWithComment.png" /></p>
+</li>
+<li>
+<p>Click the hyperlink and the browser should load the SharePoint item of the device. Super!</p>
+<p><img alt="Click hyperlink in email" src="../../../recruit/09-add-an-agent-flow/assets/9.4_12_SelectLinkInEmail.png" /></p>
+</li>
+</ol>
+<h4 id="942-request-a-device-and-do-not-enter-a-comment-in-adaptive-card">9.4.2 Request a device and do not enter a comment in adaptive card<a class="headerlink" href="#942-request-a-device-and-do-not-enter-a-comment-in-adaptive-card" title="Permanent link">&para;</a></h4>
+<p>Let's now test the second scenario when a comment is not entered.</p>
+<ol>
+<li>
+<p>Repeat the same steps of</p>
+<ul>
+<li><strong>Refresh</strong> the test pane and select the <strong>activity map</strong> icon</li>
+<li>Enter the message, <code>I need a laptop</code></li>
+<li>Respond with <code>yes please</code> to the question of requesting a device</li>
+</ul>
+<p><img alt="Request device" src="../../../recruit/09-add-an-agent-flow/assets/9.4_13_RequestDevice_Yes.png" /></p>
+</li>
+<li>
+<p>This time select <strong>Surface Laptop 15</strong> as the device and do not enter a comment.</p>
+<p><img alt="Select device" src="../../../recruit/09-add-an-agent-flow/assets/9.4_14_SelectDevice.png" /></p>
+</li>
+<li>
+<p><strong>Submit</strong> the request by selecting the <strong>Submit Request</strong> button.</p>
+<p><img alt="Submit Request" src="../../../recruit/09-add-an-agent-flow/assets/9.4_15_SubmitRequest.png" /></p>
+</li>
+<li>
+<p>This time the email received in your Inbox will display <strong>None</strong> as the comment.</p>
+<p><img alt="Email received" src="../../../recruit/09-add-an-agent-flow/assets/9.4_16_ReviewEmailMessage.png" /></p>
+</li>
+</ol>
+<h4 id="943-do-not-request-for-a-device">9.4.3 Do not request for a device<a class="headerlink" href="#943-do-not-request-for-a-device" title="Permanent link">&para;</a></h4>
+<p>Let's test the final scenario which is to not request a device, and the <strong>Goodbye</strong> topic should be invoked as per the agent instructions.</p>
+<ol>
+<li>
+<p>Repeat the same steps of</p>
+<ul>
+<li><strong>Refresh</strong> the test pane and select the <strong>activity map</strong> icon</li>
+<li>Enter the message, <code>I need a laptop</code></li>
+<li>This time respond with <code>No</code> to the question of requesting a device</li>
+</ul>
+<p><img alt="Test agent" src="../../../recruit/09-add-an-agent-flow/assets/9.4_17_TestAgent_RequestDevice_No.png" /></p>
+</li>
+<li>
+<p>The agent invoked the <strong>Goodbye</strong> topic and the question as defined in the topic is asked.</p>
+<p><img alt="Goodbye topic invoked" src="../../../recruit/09-add-an-agent-flow/assets/9.4_18_Goodbye.png" /></p>
+</li>
+</ol>
+<h2 id="mission-complete">✅ Mission Complete<a class="headerlink" href="#mission-complete" title="Permanent link">&para;</a></h2>
+<p>Congratulations! 👏🏻 You've learnt how to build your agent flow and add it to our existing <strong>Request device</strong> topic, and how to redirect the agent to another topic.</p>
+<p>This is the end of <strong>Lab 09 - Add an agent flow for automation and enhance topic capabilities</strong>, select the link below to move to the next lesson. We'll expand on the use case in this lab in the following lesson's lab.</p>
+<p>⏭️ <a href="../10-add-event-triggers/index.html">Move to <strong>Add Event Triggers - Enable autonomous agent capabilities</strong> lesson</a></p>
+<h2 id="tactical-resources">📚 Tactical Resources<a class="headerlink" href="#tactical-resources" title="Permanent link">&para;</a></h2>
+<p>🔗 <a href="https://www.microsoft.com/microsoft-copilot/blog/copilot-studio/introducing-agent-flows-transforming-automation-with-ai-first-workflows/">Introducing agent flows: Transforming automation with AI-first workflows</a></p>
+<p>🔗 <a href="https://learn.microsoft.com/microsoft-copilot-studio/flows-overview?WT.mc_id=power-172621-ebenitez">Agent flows overview</a></p>
+<p>🔗 <a href="https://learn.microsoft.com/microsoft-copilot-studio/advanced-flow?WT.mc_id=power-172621-ebenitez">Use agent flows with your agent</a></p>
+<p>🔗 <a href="https://learn.microsoft.com/azure/logic-apps/workflow-definition-language-functions-reference?WT.mc_id=power-172621-ebenitez">List of functions in the reference guide</a></p>
+<p>📺 <a href="https://www.youtube.com/watch?v=VJTKyk3Pr7s">Agent Flows in Copilot Studio</a></p>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/recruit/09-add-an-agent-flow" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>

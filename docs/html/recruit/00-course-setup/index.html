@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 00: Course Setup | Recruit | Agent Academy</title>
+    <style>
+:root {
+    --dk1: #080808;
+    --lt1: #FFFFFF;
+    --dk2: #243A5E;
+    --lt2: #E6E6E6;
+    --accent1: #0078D4;
+    --accent2: #2A446F;
+    --accent3: #C03BC4;
+    --accent4: #FFB900;
+    --accent5: #FF9349;
+    --accent6: #9BF00B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dk1);
+    background: var(--lt1);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+}
+
+/* Top accent bar */
+body::before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent1);
+    z-index: 1000;
+}
+
+h1 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent1);
+}
+
+h2 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--dk2);
+    font-size: 1.6rem;
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--lt2);
+}
+
+h3 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.6rem;
+}
+
+h4, h5, h6 {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 0.5rem;
+}
+
+p { margin: 0.6rem 0; }
+
+a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f0f0;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent1);
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid var(--accent1);
+    background: #f8f9fa;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* GitHub-style admonitions ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING]) */
+blockquote p:first-child strong {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+th {
+    background: var(--dk2);
+    color: white;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+}
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--lt2);
+}
+tr:nth-child(even) { background: #f8f9fa; }
+
+ul, ol {
+    margin: 0.5rem 0 0.5rem 1.8rem;
+}
+li { margin: 0.3rem 0; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--lt2);
+    margin: 2rem 0;
+}
+
+/* Navigation breadcrumb */
+.breadcrumb {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.breadcrumb a { color: var(--accent1); }
+.breadcrumb span { margin: 0 0.3rem; color: #ccc; }
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--lt2);
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+    <div class="breadcrumb"><a href="../index.html">Agent Academy</a> <span>/</span> <a href="../recruit/index.html">Recruit</a> <span>/</span> Module 00: Course Setup</div>
+    <h1 id="mission-00-course-setup">🚨 Mission 00: Course Setup<a class="headerlink" href="#mission-00-course-setup" title="Permanent link">&para;</a></h1>
+<h2 id="codename-operation-deployment-ready">🕵️‍♂️ CODENAME: <code>OPERATION DEPLOYMENT READY</code><a class="headerlink" href="#codename-operation-deployment-ready" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>⏱️ Operation Time Window:</strong> <code>~30 minutes</code>  </p>
+</blockquote>
+<h2 id="mission-brief">🎯 Mission Brief<a class="headerlink" href="#mission-brief" title="Permanent link">&para;</a></h2>
+<p>Welcome to the first mission of your training as a Copilot Studio Agent.<br />
+Before you can start building your first AI agent, you need to establish your <strong>field-ready development environment</strong>.</p>
+<p>This briefing outlines the systems, access credentials, and setup steps required to successfully operate in the Microsoft 365 ecosystem.</p>
+<h2 id="objectives">🔎 Objectives<a class="headerlink" href="#objectives" title="Permanent link">&para;</a></h2>
+<p>Your mission includes:</p>
+<ol>
+<li>Getting a Microsoft 365 account  </li>
+<li>Gaining access to Microsoft Copilot Studio  </li>
+<li>(Optional) Securing a Microsoft 365 Copilot license for production publishing</li>
+<li>Creating a developer environment as your Copilot Studio environment to build in  </li>
+<li>Creating a SharePoint site to serve as your data source in later missions</li>
+</ol>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>Already have access to Microsoft 365, Power Platform, and Copilot Studio?</strong>
+Steps 1–4 below walk you through creating a <strong>new trial environment from scratch</strong>. If you already have a Microsoft 365 business tenant with access to Power Platform and Copilot Studio, you can <strong>skip directly to <a href="#step-5-create-new-sharepoint-site">Step 5: Create new SharePoint site</a></strong>. Steps 1–4 are only needed if you want to set up a dedicated trial environment to test these capabilities.</p>
+</blockquote>
+<h2 id="prerequisites">🔍 Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>Before you begin, ensure you have:</p>
+<ol>
+<li>A <strong>work or school email address</strong> (personal @outlook.com, @gmail.com, etc., are not supported).</li>
+<li>Access to the internet and a modern browser (Edge, Chrome, or Firefox recommended).  </li>
+<li>Basic familiarity with Microsoft 365 (for example, signing into Office apps or Teams).  </li>
+<li>(Optional) A credit card or billing method if you plan to purchase paid licenses.</li>
+</ol>
+<hr />
+<h2 id="trial-environment-setup-steps-14">🧪 Trial Environment Setup (Steps 1–4)<a class="headerlink" href="#trial-environment-setup-steps-14" title="Permanent link">&para;</a></h2>
+<h2 id="step-1-get-a-microsoft-365-account">Step 1: Get a Microsoft 365 Account<a class="headerlink" href="#step-1-get-a-microsoft-365-account" title="Permanent link">&para;</a></h2>
+<p>Copilot Studio resides within Microsoft 365, so you need a Microsoft 365 account to access it. You can either use an existing account if you have one or follow these steps to get an appropriate license:</p>
+<ol>
+<li><strong>Acquire a Paid Microsoft 365 Business Subscription</strong>  </li>
+<li>Go to the <a href="https://www.microsoft.com/microsoft-365/business/microsoft-365-plans-and-pricing">Microsoft 365 Business Plans and Pricing Page</a></li>
+<li>The cheapest option to get you started is the Microsoft 365 Business Basic plan. Select <code>Try for free</code> and walk through the guided form to fill in your subscription and account details and payment information.
+   <img alt="Microsoft 365 Signup" src="../../../recruit/00-course-setup/images/m365-freetrial.png" /></li>
+<li>Once you have your new account, login.</li>
+</ol>
+<blockquote>
+<p>[!TIP]
+If you plan to publish agents into Microsoft 365 Copilot Chat or connect to organizational data (SharePoint, OneDrive, Dataverse), a Microsoft 365 Copilot license is required. This is an add-on license which you can learn more about <a href="https://www.microsoft.com/microsoft-365/copilot#plans">on the licensing site</a></p>
+</blockquote>
+<h2 id="step-2-start-a-copilot-studio-trial">Step 2: Start a Copilot Studio Trial<a class="headerlink" href="#step-2-start-a-copilot-studio-trial" title="Permanent link">&para;</a></h2>
+<p>Once you have your Microsoft 365 Tenant, you need to get access to Copilot Studio. You can get a free 30 day trial by following these steps:</p>
+<ol>
+<li>Navigate to <a href="https://aka.ms/TryCopilotStudio">aka.ms/TryCopilotStudio</a>.  </li>
+<li>
+<p>Enter the email address from the new account you configured in the previous step and select <code>Next</code>.  </p>
+<p><img alt="Microsoft 365 Signup" src="../../../recruit/00-course-setup/images/mcs-trial-screen.png" /></p>
+</li>
+<li>
+<p>It should recognize your account. Select <code>Sign In</code>.</p>
+<p><img alt="Microsoft 365 Signup" src="../../../recruit/00-course-setup/images/mcs-trial-signin.png" />  </p>
+</li>
+<li>
+<p>Select <code>Start Free Trial</code>.</p>
+<p><img alt="Microsoft 365 Signup" src="../../../recruit/00-course-setup/images/mcs-start-trial.png" /></p>
+</li>
+</ol>
+<blockquote>
+<p>[!INFO] Trial Notes</p>
+<ol>
+<li>The free trial provides <strong>full Copilot Studio capabilities</strong>.</li>
+<li>You will receive email notifications about your trial expiration. You can extend the trial in 30-day increments (up to 90 days of agent runtime).  </li>
+<li>If your tenant administrator disabled self-service sign-up, you’ll see an error—contact your Microsoft 365 admin to re-enable it.</li>
+</ol>
+</blockquote>
+<h2 id="step-3-create-new-developer-environment">Step 3: Create new developer environment<a class="headerlink" href="#step-3-create-new-developer-environment" title="Permanent link">&para;</a></h2>
+<h3 id="sign-up-for-a-power-apps-developer-plan">Sign up for a Power Apps Developer Plan<a class="headerlink" href="#sign-up-for-a-power-apps-developer-plan" title="Permanent link">&para;</a></h3>
+<p>Using the same Microsoft 365 tenant in Step 1, sign up for a Power Apps Developer Plan to create a free development environment to build and test with Copilot Studio.</p>
+<ol>
+<li>
+<p>Sign up on the <a href="https://aka.ms/PowerAppsDevPlan">Power Apps Developer Plan website</a>.</p>
+<ul>
+<li>Enter your email address</li>
+<li>Tick the checkbox</li>
+<li>Select <strong>Start free</strong></li>
+</ul>
+<p><img alt="Sign up for Power Apps Developer Plan" src="../../../recruit/00-course-setup/images/0.3_01_SignUp.png" /></p>
+</li>
+<li>
+<p>After signing up for the Developer Plan, you'll be redirected to <a href="https://make.powerapps.com/">Power Apps</a>. The environment uses your name, for example <strong>Adele Vance's environment</strong>. If there's already an environment with that name, the developer new environment is named <strong>Adele Vance's (1)</strong> environment.</p>
+<p>Use this developer environment in Copilot Studio when completing the labs.</p>
+</li>
+</ol>
+<blockquote>
+<p>[!NOTE]
+If you are using an existing Microsoft 365 account and did not create one in Step 1, for example - using your own account in your work organization, your IT administrator (or the equivalent) team who manages your tenant/environments might have turned off the sign up process. In this case, please contact your administrator, or create a test tenant as per Step 1.</p>
+<p>If you are using an existing environment from your organization, ensure it is <strong>not</strong> a managed environment. Managed environment restrictions can prevent certain features — such as adding Power Automate flows as agent tools — from working correctly.</p>
+</blockquote>
+<h2 id="step-4-enable-ability-to-publish-with-the-copilot-studio-trial">Step 4: Enable Ability to Publish with the Copilot Studio Trial<a class="headerlink" href="#step-4-enable-ability-to-publish-with-the-copilot-studio-trial" title="Permanent link">&para;</a></h2>
+<p>The Copilot Studio trial recently changed and it does not allow publishing of agents by default. To enable publishing, you have to add yourself to the Copilot Studio Authors role in the Power Platform Admin Center.</p>
+<p>First, you need a security group to hold everyone you want to be able to publish. This is what you'll associate with the Copilot Studio Authors role.</p>
+<ol>
+<li>Navigate to <a href="https://admin.cloud.microsoft">admin.cloud.microsoft</a></li>
+<li>
+<p>Expand the <strong>Teams &amp; groups</strong> tab and select <strong>Active teams &amp; groups</strong></p>
+<p><img alt="Teams and groups" src="../../../recruit/00-course-setup/images/admin-teams-groups.png" /></p>
+</li>
+<li>
+<p>Select the <strong>Security groups</strong> tab and select <strong>Add a security group</strong></p>
+<p><img alt="Security Group" src="../../../recruit/00-course-setup/images/admin-securitygroup-tab.png" /></p>
+</li>
+<li>
+<p>Give the security group a name like <strong>AgentCreators</strong> and select the <strong>Next</strong> button.</p>
+<p><img alt="Security Group Name" src="../../../recruit/00-course-setup/images/admin-securitygroup-name.png" /></p>
+</li>
+<li>
+<p>Verify the name and select <strong>Create group</strong></p>
+<p><img alt="Create group" src="../../../recruit/00-course-setup/images/admin-creategroup.png" /></p>
+</li>
+<li>
+<p>Select your newly created security group from the list</p>
+<p><img alt="Select group" src="../../../recruit/00-course-setup/images/admin-selectgroup.png" /></p>
+</li>
+<li>
+<p>Select the <strong>members</strong> tab and select <strong>view all and manage members</strong></p>
+<p><img alt="Add members" src="../../../recruit/00-course-setup/images/admin-viewmembers.png" /></p>
+</li>
+<li>
+<p>Select <strong>add members</strong></p>
+<p><img alt="Add members" src="../../../recruit/00-course-setup/images/admin-addmember.png" /></p>
+</li>
+<li>
+<p>Select your name from the list and click <strong>Add</strong> then <strong>Add</strong> again</p>
+<p><img alt="Select yourself" src="../../../recruit/00-course-setup/images/admin-selectname.png" /></p>
+</li>
+<li>
+<p>Navigate to <strong>admin.powerplatform.com</strong></p>
+</li>
+<li>
+<p>Select the <strong>manage</strong> tab</p>
+<p><img alt="Manage" src="../../../recruit/00-course-setup/images/pp-admin-managetab.png" /></p>
+</li>
+<li>
+<p>Select the <strong>tenant settings</strong> tab</p>
+<p><img alt="Tenant Settings" src="../../../recruit/00-course-setup/images/pp-admin-tenantsettings.png" /></p>
+</li>
+<li>
+<p>Select the <strong>*copilot studio authors</strong> option</p>
+<p><img alt="Authors" src="../../../recruit/00-course-setup/images/pp-authors.png" /></p>
+</li>
+<li>
+<p>Select the <strong>pencil icon</strong></p>
+<p><img alt="Pencil" src="../../../recruit/00-course-setup/images/pp-pencil.png" /></p>
+</li>
+<li>
+<p>Select your security group from the list and click <strong>Done</strong></p>
+<p><img alt="Select Security Group" src="../../../recruit/00-course-setup/images/pp-securitygroup.png" /></p>
+</li>
+<li>
+<p>Verify your security group is there and click <strong>Save</strong></p>
+<p><img alt="Save" src="../../../recruit/00-course-setup/images/pp-save.png" /></p>
+</li>
+</ol>
+<hr />
+<h2 id="required-setup-everyone">🔧 Required Setup (Everyone)<a class="headerlink" href="#required-setup-everyone" title="Permanent link">&para;</a></h2>
+<p>The following steps are required regardless of whether you're using a trial or an existing environment.</p>
+<h2 id="step-5-create-new-sharepoint-site">Step 5: Create new SharePoint site<a class="headerlink" href="#step-5-create-new-sharepoint-site" title="Permanent link">&para;</a></h2>
+<p>A new SharePoint site needs to be created  which will be used in <a href="../06-create-agent-from-conversation/index.html#62-add-an-internal-knowledge-source-using-a-sharepoint-site">Lesson 06</a>.</p>
+<ol>
+<li>
+<p>Select the waffle icon on the top left hand side of Microsoft Copilot Studio to view the menu. Select SharePoint from the menu.</p>
+<p><img alt="Select SharePoint" src="../../../recruit/00-course-setup/images/0.4_01_SelectSharePoint.png" /></p>
+</li>
+<li>
+<p>SharePoint will load. Select <strong>+ Create  site</strong> to create a new SharePoint site.</p>
+<p><img alt="Create site" src="../../../recruit/00-course-setup/images/0.4_02_CreateSite.png" /></p>
+</li>
+<li>
+<p>A dialog will appear to guide you in creating a new SharePoint site. Select <strong>Team site</strong>.</p>
+<p><img alt="Team site" src="../../../recruit/00-course-setup/images/0.4_03_SelectTeamOrCommunicationSite.png" /></p>
+</li>
+<li>
+<p>In the next step, a list of Microsoft templates will load by default. Scroll down and select the <strong>IT help desk</strong> template.</p>
+<p><img alt="IT help desk template" src="../../../recruit/00-course-setup/images/0.4_04_SelectITHelpDeskTemplate.png" /></p>
+</li>
+<li>
+<p>Select <strong>Use template</strong> to create a new SharePoint site using the IT help desk template.</p>
+<p><img alt="Use template" src="../../../recruit/00-course-setup/images/0.4_05_SelectUseTemplate.png" /></p>
+</li>
+<li>
+<p>Enter information for your site. The following is an example:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Site name</td>
+<td>Contoso IT</td>
+</tr>
+<tr>
+<td>Site description</td>
+<td>Copilot Studio for Beginners</td>
+</tr>
+<tr>
+<td>Site address</td>
+<td>ContosoIT</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Site information" src="../../../recruit/00-course-setup/images/0.4_06_SiteDetails.png" /></p>
+</li>
+<li>
+<p>In the final step, a language can be selected for the SharePoint site. By default it will be <strong>English</strong>. Leave the Language as <strong>English</strong> and select <strong>Create site</strong>.</p>
+<p><img alt="Language and other options" src="../../../recruit/00-course-setup/images/0.4_07_LanguageOtherOptions.png" /></p>
+</li>
+<li>
+<p>The SharePoint site will provision for the next few seconds. In the mean time, you can choose to add other users to your site by entering their email address in the <strong>Add members</strong> field. When completed, select <strong>Finish</strong>.</p>
+<p><img alt="Select finish" src="../../../recruit/00-course-setup/images/0.4_08_SelectFinish.png" /></p>
+</li>
+<li>
+<p>The SharePoint site home page will next load. <strong>Copy</strong> the SharePoint site URL.</p>
+</li>
+<li>
+<p>This template provides pages with sample data about various IT policies and two sample lists (Tickets and Devices).</p>
+</li>
+</ol>
+<h3 id="use-devices-sharepoint-list">Use Devices SharePoint list<a class="headerlink" href="#use-devices-sharepoint-list" title="Permanent link">&para;</a></h3>
+<p>We will use the <strong>Devices</strong> list for in Mission 07.</p>
+<p><img alt="Devices list" src="../../../recruit/00-course-setup/images/devices-list.png" /></p>
+<h3 id="add-new-column">Add new column<a class="headerlink" href="#add-new-column" title="Permanent link">&para;</a></h3>
+<p>Scroll to the far right in the list and select the <strong>+ Add column</strong> button.  </p>
+<p><img alt="Add column" src="../../../recruit/00-course-setup/images/add-column.png" /></p>
+<p>Choose the <strong>hyperlink</strong> type, enter <strong>Image</strong> for the column name, and select add.</p>
+<h3 id="create-sample-data-in-devices-sharepoint-list">Create sample data in Devices SharePoint list<a class="headerlink" href="#create-sample-data-in-devices-sharepoint-list" title="Permanent link">&para;</a></h3>
+<p>You need to make sure you fill in this list with at least 4 sample data items and add one additional column to this list.  </p>
+<p>When adding sample data, make sure that the following fields are filled out:</p>
+<ul>
+<li>Device photo - use the images from the <a href="https://github.com/microsoft/agent-academy/tree/main/docs/recruit/00-course-setup/images/device-images">device images folder</a></li>
+<li>Title</li>
+<li>Status</li>
+<li>Manufacturer</li>
+<li>Model</li>
+<li>Asset Type</li>
+<li>Color</li>
+<li>Serial Number</li>
+<li>Purchase Date</li>
+<li>Purchase Price,</li>
+<li>Order #</li>
+<li>Image - use the following links</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surface Laptop 13</td>
+<td><a href="https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/recruit/00-course-setup/images/device-images/Surface-Laptop-13.png">https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/recruit/00-course-setup/images/device-images/Surface-Laptop-13.png</a></td>
+</tr>
+<tr>
+<td>Surface Laptop 15</td>
+<td><a href="https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/recruit/00-course-setup/images/device-images/Surface-Laptop-15.png">https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/recruit/00-course-setup/images/device-images/Surface-Laptop-15.png</a></td>
+</tr>
+<tr>
+<td>Surface Pro</td>
+<td><a href="https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/recruit/00-course-setup/images/device-images/Surface-Pro-12.png">https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/recruit/00-course-setup/images/device-images/Surface-Pro-12.png</a></td>
+</tr>
+<tr>
+<td>Surface Studio</td>
+<td><a href="https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/recruit/00-course-setup/images/device-images/Surface-Studio.png">https://raw.githubusercontent.com/microsoft/agent-academy/refs/heads/main/docs/recruit/00-course-setup/images/device-images/Surface-Studio.png</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="mission-complete">✅ Mission Complete<a class="headerlink" href="#mission-complete" title="Permanent link">&para;</a></h2>
+<p>You’ve successfully:</p>
+<ul>
+<li>Set up a Microsoft 365 dev environment  </li>
+<li>Activated your Copilot Studio trial  </li>
+<li>Created a SharePoint site for grounding agents  </li>
+<li>Populated the Devices list for use in future missions</li>
+</ul>
+<p>You're officially cleared to begin your <strong>Recruit-level agent training</strong> in <a href="../01-introduction-to-agents/index.html">Lesson 01</a>.  </p>
+<!-- markdownlint-disable-next-line MD033 -->
+<p><img src="https://m365-visitor-stats.azurewebsites.net/agent-academy/recruit/00-course-setup" alt="Analytics" /></p>
+    <div class="footer">
+        Copilot Studio Agent Academy &bull; Microsoft &bull;
+        <a href="https://aka.ms/agent-academy">aka.ms/agent-academy</a>
+    </div>
+</body>
+</html>
