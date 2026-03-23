@@ -19,6 +19,9 @@ node_modules/
 !.vscode/extensions.json
 !.vscode/*.code-snippets
 
+# Theme files
+*.thmx
+
 # VitePress build output
 docs/.vitepress/dist
 docs/.vitepress/cache
